@@ -1,5 +1,5 @@
 /**
- * intro.js — the loading animation from lucaslima.design, generalised from
+ * intro.js: the loading animation from lucaslima.design, generalised from
  * three words ("Senior Product Designer") to any number of words.
  *
  * Phases on .st-home[data-phase]: idle → go → run → done

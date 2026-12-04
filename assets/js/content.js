@@ -1,9 +1,9 @@
 /**
- * content.js — every word on the site lives here.
+ * content.js: every word on the site lives here.
  *
  * Edit this file to change text, add projects or swap in real images. Nothing
  * else needs to change. Sources: Hillary's CV and voice note, her hydrogel
- * research poster, the APE final presentation (The Eigen Team), the CAD
+ * research poster, the DE/NM final presentation (The Eigen Team), the CAD
  * final presentation "The Fast Rider!" (Group 6) and the AU Panther Shuttle
  * report + Arduino code (Team 6). Originals: source-docs/ and the shuttle
  * folder, both git-ignored.
@@ -22,7 +22,7 @@ export const PERSON = {
   headline: ['Hillary', 'Adjoa', 'Serwah', 'Ampong'],
   role: 'Mechanical Engineering student, Ashesi University',
   email: 'hillaryampong1@gmail.com',
-  // The CV lists "hillary.ampong@ahesi.edu.gh" — almost certainly a typo for ashesi.
+  // The CV lists "hillary.ampong@ahesi.edu.gh", almost certainly a typo for ashesi.
   schoolEmail: 'hillary.ampong@ashesi.edu.gh',
   linkedin: 'https://www.linkedin.com/in/hillary-ampong/',
   place: 'Ghana',
@@ -36,7 +36,7 @@ export const PERSON = {
 };
 
 /* --------------------------------------------------------------------------
-   Projects — each one gets a work card (if `featured`) and a case-study page
+   Projects: each one gets a work card (if `featured`) and a case-study page
    at work/<slug>.html.
    Sections follow the Spotify Wheel write-up: at-a-glance → see-it-in-action
    → how-it-works → process → reflection → team. `summary` is the one-liner
@@ -51,7 +51,7 @@ export const PROJECTS = [
     tagline: 'Knowing where every litre of a shared tank goes.',
     kind: 'IoT · Sensors · CAD',
     tags: 'Sensors, ESP32, SolidWorks',
-    blurb: 'A dual-channel flow monitor that tracks real-time water use from a shared polytank — two YF-S201 sensors, one ESP32, and an enclosure modelled in SolidWorks.',
+    blurb: 'A dual-channel flow monitor that tracks real-time water use from a shared polytank: two YF-S201 sensors, one ESP32, and an enclosure modelled in SolidWorks.',
     tint: ['#14263a', '#081019'],
     meta: {
       context: 'Ashesi University',
@@ -72,7 +72,7 @@ export const PROJECTS = [
         summary: 'A dual-channel water monitor for a shared polytank.',
         body: [
           'Korra is a smart water monitoring system for a shared polytank. Two YF-S201 flow sensors sit on separate lines and report to a single ESP32, so the people sharing the tank can see real-time consumption on each line instead of guessing who used what.',
-          'I assisted in assembling the dual-channel flow monitoring system, modelled the full assembly — components and enclosure housing — in SolidWorks, and helped make sure the team’s deliverables and reports were submitted on time.',
+          'I assisted in assembling the dual-channel flow monitoring system, modelled the full assembly (components and enclosure housing) in SolidWorks, and helped make sure the team’s deliverables and reports were submitted on time.',
         ],
       },
       {
@@ -90,7 +90,7 @@ export const PROJECTS = [
         summary: 'Rotor pulses → pulse counting → litres per line.',
         body: [
           'Each YF-S201 contains a small rotor and a Hall-effect sensor. As water flows through, the rotor spins and the sensor emits a train of pulses whose frequency rises with the flow rate.',
-          'The ESP32 counts pulses on two inputs at once, converts them into flow rate and accumulated volume, and keeps the two channels separate — so each line from the tank has its own record, in real time.',
+          'The ESP32 counts pulses on two inputs at once, converts them into flow rate and accumulated volume, and keeps the two channels separate, so each line from the tank has its own record, in real time.',
           'Running both channels through one microcontroller keeps the hardware compact while still giving per-line visibility, which is the whole point of a dual-channel design.',
         ],
         figure: { art: 'how-it-works', caption: 'Flow sensors and controller, highlighted.' },
@@ -99,7 +99,7 @@ export const PROJECTS = [
         id: 'process', title: 'Build Process',
         summary: 'Assembly, then an enclosure modelled around real parts.',
         body: [
-          'I helped assemble the system, then modelled the assembly in SolidWorks — starting from the sensors and controller and building the enclosure housing around them, so mating parts, cable routes and mounting points could be checked before anything was fabricated.',
+          'I helped assemble the system, then modelled the assembly in SolidWorks, starting from the sensors and controller and building the enclosure housing around them, so mating parts, cable routes and mounting points could be checked before anything was fabricated.',
           'Alongside the build, I kept an eye on the team’s deliverables and reports so they went in on time.',
         ],
         gallery: [
@@ -119,7 +119,7 @@ export const PROJECTS = [
         id: 'team', title: 'Team & Tools',
         summary: 'Who built it and what with.',
         facts: [
-          { k: 'My role', v: 'Team member — assembly, SolidWorks modelling, deliverables' },
+          { k: 'My role', v: 'Team member: assembly, SolidWorks modelling, deliverables' },
           { k: 'Hardware', v: 'ESP32, 2 × YF-S201 flow sensors' },
           { k: 'Software', v: 'SolidWorks' },
           { k: 'When', v: 'September – December 2025' },
@@ -258,13 +258,13 @@ export const PROJECTS = [
       { k: 'My role', v: ['Team Lead'] },
       { k: 'Output', v: ['Minimum viable product'] },
     ],
-    hero: { art: 'exploded', caption: 'The project as a stack: empathise, define, ideate, prototype — and the MVP on top.' },
+    hero: { art: 'exploded', caption: 'The project as a stack: empathise, define, ideate, prototype, and the MVP on top.' },
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
         summary: 'I led the team and helped design the MVP.',
         body: [
-          'Project Film Revival came out of my Foundations of Design and Entrepreneurship (FDE) course at Ashesi. I led the team through the course’s design process and helped design our minimum viable product — the smallest version of the idea we could put in front of real people to learn from.',
+          'Project Film Revival came out of my Foundations of Design and Entrepreneurship (FDE) course at Ashesi. I led the team through the course’s design process and helped design our minimum viable product: the smallest version of the idea we could put in front of real people to learn from.',
         ],
       },
       {
@@ -287,9 +287,9 @@ export const PROJECTS = [
       },
       {
         id: 'process', title: 'Building the MVP',
-        summary: 'Deciding what the MVP must include — and leave out.',
+        summary: 'Deciding what the MVP must include, and leave out.',
         body: [
-          'As team lead I kept the work moving between stages — dividing tasks, setting checkpoints and keeping decisions grounded in what we learned from the people we spoke to.',
+          'As team lead I kept the work moving between stages: dividing tasks, setting checkpoints and keeping decisions grounded in what we learned from the people we spoke to.',
           'On the MVP, I helped decide what it had to include to test our core assumption, and just as importantly what it could leave out.',
         ],
         gallery: [
@@ -302,7 +302,7 @@ export const PROJECTS = [
         id: 'reflection', title: 'What I Learned',
         summary: 'Leading people, not just a plan.',
         body: [
-          'Leading peers is different from leading a plan. The plan is the easy part; keeping a team aligned, motivated and honest about what the evidence says is the real work — and the part I learned most from.',
+          'Leading peers is different from leading a plan. The plan is the easy part; keeping a team aligned, motivated and honest about what the evidence says is the real work, and the part I learned most from.',
         ],
       },
       {
@@ -328,10 +328,11 @@ export const PROJECTS = [
     tags: 'MATLAB, ODE solvers, Statistical testing',
     blurb: 'With The Eigen Team, I modelled obesity-induced Type 2 diabetes mellitus in MATLAB, benchmarked 17 ODE solvers against ode15s using statistical tests and error analysis, and found ode23s to be the next best.',
     tint: ['#161a2b', '#090a12'],
-    // Source: APE final presentation “Obesity Induced Type 2 Diabetes Mellitus” (The Eigen Team, 28 April 2025)
+    // Source: DE/NM (Differential Equations and Numerical Methods) final presentation
+    // “Obesity Induced Type 2 Diabetes Mellitus” (The Eigen Team, 28 April 2025)
     coverHover: { src: 'assets/img/t2d/insulin-plot.webp' },
     meta: {
-      context: 'Ashesi · APE course',
+      context: 'Ashesi · DE/NM course',
       year: 'Apr 2025',
       discipline: 'Mathematical modelling',
       areas: ['ODE modelling', 'Solver benchmarking'],
@@ -349,7 +350,7 @@ export const PROJECTS = [
         summary: 'A MATLAB model of obesity-induced Type 2 diabetes, and a solver shoot-out.',
         body: [
           'Diabetes is a global health challenge, and mathematical modelling of glucose–insulin dynamics can guide better treatments.',
-          'For our APE final project, my team, The Eigen Team, used MATLAB to numerically solve a model of obesity-induced Type 2 diabetes mellitus involving several blood metabolites and hormones. We compared different solvers, then visualised the results through plots and animations.',
+          'For our Differential Equations and Numerical Methods (DE/NM) final project, my team, The Eigen Team, used MATLAB to numerically solve a model of obesity-induced Type 2 diabetes mellitus involving several blood metabolites and hormones. We compared different solvers, then visualised the results through plots and animations.',
         ],
         stats: [
           { v: '17', k: 'ODE solvers compared' },
@@ -425,7 +426,7 @@ export const PROJECTS = [
         facts: [
           { k: 'The Eigen Team', v: 'Maame Kraba Obosu, Hillary Ampong, Jennifer Emefa Agbedor, Ebubechukwu Ikeji' },
           { k: 'Tools', v: 'MATLAB: ode15s and 16 other ODE solvers' },
-          { k: 'Course', v: 'APE final project, Ashesi University' },
+          { k: 'Course', v: 'Differential Equations and Numerical Methods (DE/NM), Ashesi University' },
           { k: 'Presented', v: '28 April 2025' },
         ],
       },
@@ -553,14 +554,14 @@ export const PROJECTS = [
       },
       {
         id: 'reflection', title: 'Challenges & Lessons',
-        summary: 'No tutorial, no reference parts, and a team to coordinate.',
+        summary: 'Few videos to follow, missing references, and a team to coordinate.',
         body: [
-          'There was no comprehensive video to follow and no reference for many parts, so we worked from similar models and researched together. We broke complex geometry down into smaller parts, and kept the timeline adjustable when things slipped.',
+          'Only a few parts of the motorcycle had videos we could follow. For the rest, we found similar models and scaled them to fit our CAD model, and where a part had no reference at all, we researched it together. We broke complex geometry down into smaller parts, and kept the timeline adjustable when things slipped.',
         ],
         table: {
           head: ['Challenge', 'How we handled it'],
           rows: [
-            ['No comprehensive video to follow', 'Used similar models as references'],
+            ['Only a limited number of videos to follow, covering a few parts', 'Used similar models and scaled them to our CAD model'],
             ['Unavailable part references', 'Collaborative research'],
             ['Timeline disruptions', 'An adjustable timeline'],
             ['Complex geometries', 'Breaking complex parts down'],
@@ -595,9 +596,10 @@ export const PROJECTS = [
     tagline: 'A rocket-style shuttle to carry a 250 g lab module, and bring it home by parachute.',
     kind: 'CAD · Fabrication · Electronics',
     tags: 'SolidWorks, 3D printing, PCB design, Arduino',
-    blurb: 'For ENGR112, Team 6 designed a rocket-style shuttle to deliver an African Union lab module: SolidWorks CAD, 3D-printed and laser-cut parts, a custom PCB, servo-driven stabilising fins and parachute recovery. I designed key components, 3D printed them, and authored the final report.',
+    blurb: 'For an ENGR112 design scenario, Team 6 designed a rocket-style shuttle to deliver a lab module: SolidWorks CAD, 3D-printed and laser-cut parts, a custom PCB, servo-driven stabilising fins and parachute recovery. I designed key components, 3D printed them, and authored the final report.',
     tint: ['#2a1c12', '#100a06'],
-    // Source: “African Union Project Shuttle Report”, Team 6, ENGR112 (19 April 2024), plus the team's Arduino sketches
+    // Source: “African Union Project Shuttle Report”, Team 6, ENGR112 (19 April 2024), plus the team's Arduino sketches.
+    // The AU / ISS mission is the course's fictional design scenario: always present it as such.
     cover: { src: 'assets/img/shuttle/cover.webp', alt: 'The low-fidelity prototype beside the built shuttle' },
     meta: {
       context: 'Ashesi · ENGR112',
@@ -615,9 +617,9 @@ export const PROJECTS = [
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
-        summary: 'A design-competition shuttle for an African Union ISS lab module.',
+        summary: 'A course design competition, framed as a mission to the ISS.',
         body: [
-          'At its 37th summit, the African Union proposed launching a lab module to the International Space Station to support Africa’s development. The AU asked Ashesi University for shuttle prototypes that could deliver it, so the first-year Introduction to Engineering class turned it into a competition. The shuttle would be called the African Union Panther Shuttle (AUPS).',
+          'Introduction to Engineering set first-year students a design scenario: the African Union wants to send a research lab module to the International Space Station, and needs a shuttle that can deliver it. Teams competed to design the best prototype, which the brief called the African Union Panther Shuttle (AUPS). The scenario was a framing for the course competition, not a real AU project.',
           'Our team, Team 6 of Cohort B, took a shuttle from problem definition to a competition-day prototype through the seven stages of the design cycle. That meant SolidWorks models, 3D-printed and laser-cut parts, a custom PCB, Arduino code, and a lot of iteration. I designed key components in SolidWorks, 3D printed them with attention to accurate measurements, and authored the team’s final report.',
         ],
         stats: [
@@ -641,7 +643,7 @@ export const PROJECTS = [
         id: 'how-it-works', title: 'How It Works',
         summary: 'Fins that steer, a hatch that opens, a board that senses.',
         body: [
-          'The shuttle has to take off, stabilise itself, reach at least 250 ft, deliver a 250 g payload for the ISS’s robotic arms to grab, and return safely, with the payload recovered using an onboard GPS and a parachute. The fuel is a sugar and potassium hydroxide mixture, chosen to keep costs down.',
+          'The shuttle has to take off, stabilise itself, reach at least 250 ft, deliver a 250 g payload (in the scenario, for the ISS’s robotic arms to grab), and return safely, with the payload recovered using an onboard GPS and a parachute. The fuel is a sugar and potassium hydroxide mixture, chosen to keep costs down.',
           'Stability comes from fins. Three dynamic fins, 3D printed and glued to the propellers of MG90S servo motors, sit roughly 120° apart at the base, around the smaller PVC fuel tube. Two static fins near the top of the main PVC body control the airflow.',
           'Recovery is mechanical. Ropes from the parachute pass through holes in the nose and the PVC body and wrap around a gear. When the hatch servo’s propeller rotates, it releases them and the parachute and payload come free.',
           'All of it runs from a custom PCB built around an ATmega328P-AU, with an MPU6050 accelerometer and gyroscope, a BMP280 pressure sensor, an ATGM336H GPS module and antenna, telemetry for the ground station, a CH340C USB bridge, MG90S servos, and a rocker switch and push button.',
@@ -775,16 +777,23 @@ export const ABOUT = {
   title: 'I’m Hillary, a mechanical engineering student in Berekuso, Ghana.',
   // Paragraphs. [text, 'slug'] pairs inside a paragraph become links to case studies.
   body: [
-    ['I study Mechanical Engineering at Ashesi University and expect to graduate in 2027. I learn best with my hands on the problem — modelling parts in SolidWorks, 3D printing them, testing materials, or working on an engine in a workshop.'],
-    ['I’ve interned at J.A. Plant Pool, in the light-duty vehicle workshop, and in the Air Traffic Safety Department of the Ghana Civil Aviation Authority — where I learnt so many things.'],
+    ['I study Mechanical Engineering at Ashesi University and expect to graduate in 2027. I learn best with my hands on the problem: modelling parts in SolidWorks, 3D printing them, testing materials, or working on an engine in a workshop.'],
+    ['I’ve interned at J.A. Plant Pool, in the light-duty vehicle workshop, and in the Air Traffic Safety Department of the Ghana Civil Aviation Authority, where I learnt so many things.'],
     ['Outside class I serve as a peer coach and a student first responder, and I once moderated Engineering Chat and Chop for the Classes of ’28 and ’29.'],
     ['Some projects I’m proud of: ', ['research on hydrogels', 'hydrogel'], ', leading ', ['Project Film Revival', 'film-revival'], ', and a ', ['MATLAB model of Type 2 diabetes', 't2d-model'], '.'],
   ],
-  // Portrait for the About collage (from the APE team slide). Set to null to show the "HA" monogram instead.
+  // Portrait for the About collage (from the DE/NM team slide). Set to null to show the "HA" monogram instead.
   portrait: 'assets/img/hillary.webp',
 };
 
 export const EXPERIENCE = [
+  {
+    title: 'Ghana Civil Aviation Authority',
+    role: 'Intern · Air Traffic Safety Department',
+    desc: 'An internship in the Authority’s Air Traffic Safety Department.',
+    when: 'Aug 2026',
+    icon: 'tower', glyph: 'tower', tint: ['#14263a', '#081019'],
+  },
   {
     title: 'J.A. Plant Pool Ghana Ltd',
     role: 'Mechanical Engineering Intern · Light-duty vehicle workshop',
@@ -792,16 +801,16 @@ export const EXPERIENCE = [
     when: 'Jul – Aug 2025',
     icon: 'wrench', glyph: 'workshop', tint: ['#2b1712', '#100806'],
   },
-  {
-    title: 'Ghana Civil Aviation Authority',
-    role: 'Intern · Air Traffic Safety Department',
-    desc: 'An internship in the Authority’s Air Traffic Safety Department.',
-    when: '',   // TODO(Hillary): add the dates
-    icon: 'tower', glyph: 'tower', tint: ['#14263a', '#081019'],
-  },
 ];
 
 export const LEADERSHIP = [
+  {
+    title: 'Engineering Chat & Chop',
+    role: 'Moderator · Classes of ’28 and ’29',
+    desc: 'Moderated the programme for the engineering Classes of ’28 and ’29.',
+    when: 'Nov 2026',
+    icon: 'mic', glyph: 'chatchop', tint: ['#2a1d12', '#100b06'],
+  },
   {
     title: 'Peer Coach',
     role: 'Ashesi University · about 20 freshmen so far',
@@ -822,13 +831,6 @@ export const LEADERSHIP = [
     desc: 'A structured peer mentorship easing four Ghanaian freshmen’s social and cultural adjustment.',
     when: 'Jan 2025 – May 2026',
     icon: 'people', glyph: 'buddies', tint: ['#13232a', '#070f12'],
-  },
-  {
-    title: 'Engineering Chat & Chop',
-    role: 'Moderator · Classes of ’28 and ’29',
-    desc: 'Moderated the programme for the engineering Classes of ’28 and ’29.',
-    when: '',
-    icon: 'mic', glyph: 'chatchop', tint: ['#2a1d12', '#100b06'],
   },
 ];
 

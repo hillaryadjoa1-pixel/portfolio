@@ -1,5 +1,5 @@
 /**
- * works.js — slsh.studio's project-row hover.
+ * works.js: slsh.studio's project-row hover.
  *
  * A card only opens once the pointer has settled on it: it must stay on the
  * card for the "intent" window (160ms, the original default) without racing
@@ -9,7 +9,7 @@
  *
  * Before opening, each title word's open-state position is measured from an
  * invisible copy (.nm) wrapped to the narrower left column, and stored as
- * --dx / --dy so the words fly there individually — the original's p() routine.
+ * --dx / --dy so the words fly there individually (the original's p() routine).
  */
 
 const INTENT = 160, DWELL = 60, MAX_SPEED = 0.9; // px per ms

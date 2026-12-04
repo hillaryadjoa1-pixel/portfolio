@@ -215,6 +215,9 @@ test.describe('AU Panther Shuttle (from the Team 6 report)', () => {
     await settled(page);
     await expect(page.locator('.case-kicker')).toHaveText('African Union Panther Shuttle');
     await expect(page.locator('#at-a-glance .stat-row')).toContainText('250 ft');
+    // the AU / ISS mission was the course's design scenario, not a real AU project
+    await expect(page.locator('#at-a-glance')).toContainText('design scenario');
+    await expect(page.locator('#at-a-glance')).not.toContainText('37th summit');
     await expect(page.locator('#how-it-works .case-code code')).toContainText("wing1.write(X);");
     await expect(page.locator('#process .timeline li')).toHaveCount(7);
     await expect(page.locator('#process .case-table.pugh')).toHaveCount(5);

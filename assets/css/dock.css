@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sunrise dock + footer — replicated from diabrowser.com
+   Sunrise dock + footer: replicated from diabrowser.com
    The dock is a huge ellipse (page-coloured) whose top cap sits sticky at the
    bottom of the viewport, with a yellow halo rising behind it. dock.js drives
    three variables exactly as Dia does:
@@ -105,7 +105,7 @@
   pointer-events: auto;
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; max-width: 443px; height: 48px;
-  padding: 0 22px 0 24px;
+  padding: 0 24px;
   border-radius: 999px;
   background: var(--ink); color: var(--paper);
   font-size: 18px; font-weight: 400; line-height: 1.2; text-decoration: none;
@@ -117,9 +117,7 @@
   box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.18), 0 2px 4px 0 rgb(0 0 0 / 0.16), 0 18px 40px -10px rgb(0 0 0 / 0.34);
 }
 .dock-pill:active { transform: scale(0.98); }
-.dock-pill svg { width: 15px; height: 12px; opacity: 0.8; transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1); }
-.dock-pill:hover svg { transform: translateX(2px); }
-@media (min-width: 800px) { .dock-pill { width: 443px; height: 56px; font-size: 20px; } .dock-pill svg { width: 17px; height: 14px; } }
+@media (min-width: 800px) { .dock-pill { width: 443px; height: 56px; font-size: 20px; } }
 
 .dock-note {
   pointer-events: auto;

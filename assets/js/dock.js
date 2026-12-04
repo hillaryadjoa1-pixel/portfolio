@@ -1,10 +1,10 @@
 /**
- * dock.js — the Dia "sunrise" dock and footer.
+ * dock.js: the Dia "sunrise" dock and footer.
  *
  * Formulas are Dia's (diabrowser.com, chunk 5802):
  *   t      = min(clamp(scrollY / 200), clamp((end - scrollY) / 300))
  *            where `end` is the scroll position at which the boundary's
- *            bottom meets the viewport's bottom — so the arc is full at the
+ *            bottom meets the viewport's bottom, so the arc is full at the
  *            top of the page, settles while you read, and rises again just
  *            before the footer.
  *   arc    = 1 - 0.2 * t        pill = 1 - 0.15 * t

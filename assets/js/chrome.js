@@ -1,5 +1,5 @@
 /**
- * chrome.js — markup shared by every page: navigation (with the theme toggle
+ * chrome.js: markup shared by every page: navigation (with the theme toggle
  * as its last item), the sunrise dock and the footer. Rendered once from here so the home
  * page and all case studies stay identical.
  */
@@ -12,7 +12,6 @@ const ICONS = {
   contact: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
 };
 const icon = (k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
-const ARROW = '<svg aria-hidden="true" viewBox="0 0 15 12" fill="none"><path d="M9 1l5 5-5 5M14 6H1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /**
  * Tabs link to their pages; a tab whose section is on the current page also
@@ -54,7 +53,7 @@ export function dockMarkup({ href, label, note }) {
     </div>
     <div class="dock-cta">
       <div class="dock-cta-inner">
-        <a class="dock-pill" href="${href}">${label}${ARROW}</a>
+        <a class="dock-pill" href="${href}">${label}</a>
         ${note ? `<p class="dock-note">${note}</p>` : ''}
       </div>
     </div>

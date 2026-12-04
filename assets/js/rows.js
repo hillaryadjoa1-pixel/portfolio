@@ -1,5 +1,5 @@
 /**
- * rows.js — hover rows with a floating image preview.
+ * rows.js: hover rows with a floating image preview.
  *
  * The rows themselves are lucaslima.design's ".st-row" (ink fill wipes up,
  * title nudges right) and, on the About page, his compact ".simple-row". New here: hovering a row reveals its image on the

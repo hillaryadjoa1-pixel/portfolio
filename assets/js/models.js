@@ -1,5 +1,5 @@
 /**
- * models.js — the parts that make up each project's exploded view.
+ * models.js: the parts that make up each project's exploded view.
  *
  * Every model is a list of parts, bottom to top. A part has:
  *   name    id used by the section states below
@@ -10,11 +10,11 @@
  * `assembled` lists the parts drawn in the closed-up picture (internal parts
  * are left out, exactly like the Spotify Wheel's assembled render).
  * `states` maps a case-study section id to what the exploded view shows while
- * that section is being read — same vocabulary as Spotify Wheel's exploded.js:
+ * that section is being read, using the same vocabulary as Spotify Wheel's exploded.js:
  *   mode: 'assembled' | 'focus', primary / secondary / ghost / lift: [names], caption
  *
  * These are illustrative models drawn for the site (marked as such in the UI),
- * not CAD exports. Swap in real renders later if you like — see README.
+ * not CAD exports. Swap in real renders later if you like (see README).
  */
 
 const A = 'assembled';
@@ -269,7 +269,7 @@ export const MODELS = {
   },
 
   /* -------------------------------------------------------------- Shuttle */
-  // African Union Panther Shuttle (Team 6): proportions from the report —
+  // African Union Panther Shuttle (Team 6): proportions from the report:
   // 70 cm × 6 cm PVC body, three servo-driven dynamic fins 120° apart at the
   // base, two static fins near the top, 3D-printed nose and base.
   shuttle: {

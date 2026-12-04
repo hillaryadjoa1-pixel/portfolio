@@ -1,5 +1,5 @@
 /**
- * nav.js — theme toggle + the andrewquarcoo.pages.dev navigation.
+ * nav.js: theme toggle + the andrewquarcoo.pages.dev navigation.
  *
  * Expandable tabs: clicking a tab expands it; if its section is on this page
  * (data-target) it scrolls there, otherwise it navigates. Scrolling expands

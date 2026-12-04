@@ -1,5 +1,5 @@
 /**
- * iso.js — a tiny isometric SVG renderer.
+ * iso.js: a tiny isometric SVG renderer.
  *
  * Draws boxes, open trays, cylinders (along x, y or z), cones, fins and spheres in a 30°
  * isometric projection, with simple three-tone shading. It powers both the

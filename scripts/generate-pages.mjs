@@ -22,11 +22,11 @@ const shell = (p) => `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(p.title)} — Hillary Ampong</title>
+  <title>${esc(p.title)} | Hillary Ampong</title>
   <meta name="description" content="${esc(p.blurb)}">
   <meta name="theme-color" content="#f4f4f2">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="${esc(p.title)} — Hillary Ampong">
+  <meta property="og:title" content="${esc(p.title)} | Hillary Ampong">
   <meta property="og:description" content="${esc(p.blurb)}">
   <meta property="og:image" content="../assets/img/og.png">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
@@ -55,7 +55,7 @@ const shell = (p) => `<!doctype html>
   <div data-render="nav"></div>
   <div data-sunrise-boundary>
     <main id="main" class="case" data-render="case" tabindex="-1">
-      <noscript><p>${esc(p.title)} — ${esc(p.blurb)}</p></noscript>
+      <noscript><p>${esc(p.title)}: ${esc(p.blurb)}</p></noscript>
     </main>
   </div>
   <div data-render="footer"></div>

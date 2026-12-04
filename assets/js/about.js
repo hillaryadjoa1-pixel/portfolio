@@ -1,11 +1,11 @@
 /**
- * about.js — renders about.html from content.js, after lucaslima.design/about:
+ * about.js: renders about.html from content.js, after lucaslima.design/about:
  * crumb + headline, body copy, a collage card (click to enlarge), Experience /
  * Leadership / Education lists in his "Career" style, a grouped toolkit like
  * his "Tech stack", and the giant name mark whose letters slide up.
  */
 import { PERSON, PROJECTS, ABOUT, EXPERIENCE, LEADERSHIP, EDUCATION, TOOLKIT, projectBySlug } from './content.js';
-import { projectArt, glyphArt, frame, GLYPHS, asset } from './art.js';
+import { projectArt, glyphArt, asset } from './art.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -35,7 +35,6 @@ const FLAG = '<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="t
 
 function collageMarkup() {
   const art = (slug, look, aspect) => projectArt(projectBySlug(slug), look, { aspect, tag: '', foot: '', brackets: false, fit: 0.78 });
-  const glyph = (name, tint) => frame({ draw: (pen) => GLYPHS[name](pen), tint, fit: 0.66, brackets: false });
   const portrait = ABOUT.portrait
     ? `<img src="${asset(ABOUT.portrait)}" alt="${esc(PERSON.short)}" style="object-position:50% 30%">`
     : `<div class="mono-tile"><div>HA<small>${esc(PERSON.short.toUpperCase())}</small></div></div>`;
@@ -44,7 +43,7 @@ function collageMarkup() {
     [6, 16, 23, 42, -8, -1, -0.4, `<img src="${asset('assets/img/hydrogel/lab.webp')}" alt="" style="object-position:88% 40%">`],
     [38, 2, 22, 36, 4, 0, -1, `<img src="${asset('assets/img/motorcycle/assembly-2.webp')}" alt="" style="background:#fff;object-fit:contain">`],
     [67, 17, 24, 43, 9, 1, -0.3, `<img src="${art('film-revival', 'exploded', 3 / 4)}" alt="">`],
-    [16, 55, 22, 34, -11, -1, 1, `<img src="${glyph('workshop', ['#2b1712', '#100806'])}" alt="">`],
+    [16, 55, 22, 34, -11, -1, 1, `<img src="${art('shuttle', 'assembled', 274 / 316)}" alt="">`],
     [27, 26, 44, 32, 0, 0, 0, `<img src="${art('korra', 'exploded', 44 / 32 * 1245 / 930)}" alt="">`],
     [43, 57, 21, 37, 2, 0, 1, portrait],
   ];
@@ -58,7 +57,7 @@ function collageMarkup() {
   const iconHTML = icons.map(([kind, l, t, w, h, r, sx, sy, bg, fg, ic]) => kind === 'flag'
     ? `<span class="tile flag" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--r:${r}deg;--sx:${sx};--sy:${sy}">${FLAG}</span>`
     : `<span class="tile icon" style="left:${l}%;top:${t}%;width:${w}%;aspect-ratio:1;--r:${r}deg;--sx:${sx};--sy:${sy};background:${bg};color:${fg}">${icon(ic, '')}</span>`).join('');
-  return `<div class="collage" role="img" aria-label="A collage: Hillary, her hydrogel lab work, the Fast Rider motorcycle model, project models, tools and the Ghana flag">${tileHTML}${iconHTML}</div>`;
+  return `<div class="collage" role="img" aria-label="A collage: Hillary, her hydrogel lab work, the Fast Rider motorcycle model, the Panther Shuttle rocket, project models, tools and the Ghana flag">${tileHTML}${iconHTML}</div>`;
 }
 
 /* ---------------------------------------------------------------- lists */

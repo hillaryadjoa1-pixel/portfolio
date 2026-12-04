@@ -72,6 +72,8 @@ test.describe('navigation (Andrew Quarcoo pattern)', () => {
     await expect(work).toHaveClass(/active/);
     await expect.poll(() => page.evaluate(() => document.getElementById('work').getBoundingClientRect().top)).toBeLessThan(200);
     await expect.poll(() => work.locator('.tab-text').evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(20);
+    // let the smooth scroll (and the spy's 100ms debounce) finish, or the spy re-expands the tab
+    await expect.poll(async () => { const a = await page.evaluate(() => scrollY); await page.waitForTimeout(250); return a === await page.evaluate(() => scrollY); }).toBe(true);
     await page.mouse.click(8, 300);   // empty left gutter
     await expect(work).not.toHaveClass(/active/);
   });
@@ -215,7 +217,8 @@ test.describe('sunrise dock + footer (Dia)', () => {
     let v = await vars();
     expect(v.t).toBe(0); expect(v.arc).toBe(1); expect(v.halo).toBeCloseTo(0.7, 2);
     await page.evaluate(() => scrollTo(0, 100));
-    await expect.poll(async () => (await vars()).t).toBeCloseTo(0.5, 2);
+    // Dia: t = scrollY / 200 near the top (use the real scrollY; layout can settle it a pixel off)
+    await expect.poll(async () => (await vars()).t - (await page.evaluate(() => scrollY)) / 200).toBeCloseTo(0, 3);
     await page.evaluate(() => scrollTo(0, 1200));
     await expect.poll(async () => (await vars()).t).toBe(1);
     v = await vars();

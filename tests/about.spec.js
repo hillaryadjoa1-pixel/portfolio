@@ -6,7 +6,7 @@ test.describe('about page (lucaslima.design/about)', () => {
     const errors = watchErrors(page);
     await page.goto('about.html');
     await settled(page);
-    await expect(page).toHaveTitle('About — Hillary Ampong');
+    await expect(page).toHaveTitle('About | Hillary Ampong');
     await expect(page.locator('.about-crumb')).toHaveText('About');
     await expect(page.locator('h1.about-title')).toContainText('I’m Hillary');
     await expect(page.locator('.about-page > p')).toHaveCount(4);

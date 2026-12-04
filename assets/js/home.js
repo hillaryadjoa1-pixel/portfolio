@@ -1,5 +1,5 @@
 /**
- * home.js — renders the home page's lists from content.js:
+ * home.js: renders the home page's lists from content.js:
  * selected-work cards (slsh) and side-build rows. (About lives on about.html.)
  */
 import { PERSON, PROJECTS, SIDE_BUILDS, projectBySlug } from './content.js';
@@ -26,7 +26,7 @@ function cardMarkup(p) {
         <img src="${cover}" alt="${esc(alt)}" draggable="false" decoding="async" loading="lazy">
         <img class="alt" src="${second}" alt="" aria-hidden="true" draggable="false" decoding="async" loading="lazy">
       </div></div>
-      <span class="k">${p.index} — ${esc(p.kind)}</span>
+      <span class="k">${p.index} / ${esc(p.kind)}</span>
       <h3 class="n">${words(p.title)}</h3>
       <div class="n nm" aria-hidden="true">${words(p.title)}</div>
       <div class="d">

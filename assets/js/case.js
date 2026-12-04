@@ -1,5 +1,5 @@
 /**
- * case.js — builds a case-study page from content.js.
+ * case.js: builds a case-study page from content.js.
  *
  * Left rail (Amos Cimpean layout), pinned while the body scrolls: kicker, serif title, meta grid, the
  * Spotify Wheel "On this page" sections as +/− accordions, the exploded view,
@@ -85,7 +85,7 @@ export function renderCase(slug) {
     <dl class="case-meta">
       <div class="case-meta-row">
         <div><dt>Context</dt><dd>${esc(m.context)}</dd></div>
-        <div><dt>Year</dt><dd>${esc(m.year || '—')}</dd></div>
+        ${m.year ? `<div><dt>Year</dt><dd>${esc(m.year)}</dd></div>` : ''}
         <div><dt>Discipline</dt><dd>${esc(m.discipline)}</dd></div>
       </div>
       <div class="case-meta-row">
@@ -131,7 +131,7 @@ export function renderCase(slug) {
     </aside>
   </article>`;
 
-  document.title = `${p.title} — Hillary Ampong`;
+  document.title = `${p.title} | Hillary Ampong`;
   return { project: p, next };
 }
 

@@ -54,3 +54,18 @@ test('keyboard focus opens a work card', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator('.slshwr').first()).toHaveAttribute('data-open', '1');
 });
+
+test('no em dashes anywhere a visitor can read them', async ({ page }) => {
+  await skipIntro(page);
+  for (const url of [...PAGES, 'about.html', '404.html']) {
+    await page.goto(url);
+    await page.waitForTimeout(300);
+    const text = await page.evaluate(() => [
+      document.title,
+      document.body.innerText,
+      ...[...document.querySelectorAll('[alt], [aria-label], meta[content], [data-cap]')]
+        .map((e) => e.getAttribute('alt') || e.getAttribute('aria-label') || e.getAttribute('content') || e.dataset.cap),
+    ].join('\n'));
+    expect(text, url).not.toContain('—');
+  }
+});

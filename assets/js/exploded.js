@@ -1,5 +1,5 @@
 /**
- * exploded.js — section-aware exploded view.
+ * exploded.js: section-aware exploded view.
  *
  * A straight port of ryan01989.github.io/spotifyWheel/media/exploded/exploded.js:
  * the parts that belong to the section being read light up, the rest dim and

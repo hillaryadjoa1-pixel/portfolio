@@ -1,4 +1,4 @@
-# Hillary Ampong — Portfolio
+# Hillary Ampong: Portfolio
 
 Portfolio site for **Hillary Adjoa Serwah Ampong**, Mechanical Engineering student at Ashesi University.
 
@@ -20,10 +20,10 @@ npm run build      # copy the public site into _site/ (what gets deployed)
 | Option | Verdict |
 |---|---|
 | **Static HTML/CSS/JS** ✅ | Everything here is presentation and interaction. There's no data or auth, so a framework would only add a build step and weight. Every effect is ~100 lines of readable JS. |
-| **GitHub Pages** ✅ (default) | Free and lives next to the code. Serves straight from the repo — no build needed. |
+| **GitHub Pages** ✅ (default) | Free and lives next to the code. Serves straight from the repo, with no build needed. |
 | **Cloudflare Pages** ✅ (also works) | Faster global CDN, preview URLs per branch and built-in analytics. Build command `npm run build`, output directory `_site`. Pick this for a custom domain with Cloudflare DNS. |
 
-Either host is fine. Run `npm test` before pushing — there is no CI.
+Either host is fine. Run `npm test` before pushing; there is no CI.
 
 ---
 
@@ -77,19 +77,17 @@ The hydrogel, T2D and motorcycle case studies come from Hillary's own material:
 | Document | Used for |
 |---|---|
 | Research poster, *Is the natural alternative always better?* (Standard Deviants) | Hydrogel: method, results, figures 1–4, lab photo, diagrams, references. Published as `assets/docs/hydrogel-poster.pdf`. |
-| APE final presentation, *Obesity Induced Type 2 Diabetes Mellitus* (The Eigen Team, 28 Apr 2025) | T2D: model, solver benchmark, statistical and error tables, plots, lessons. Hillary's portrait (About page). |
+| DE/NM (Differential Equations and Numerical Methods) final presentation, *Obesity Induced Type 2 Diabetes Mellitus* (The Eigen Team, 28 Apr 2025) | T2D: model, solver benchmark, statistical and error tables, plots, lessons. Hillary's portrait (About page). |
 | CAD final presentation, *The Fast Rider!* (Group 6) | Motorcycle: parts and subassembly renders, timeline, SolidWorks features, challenges, assembly and motion study. Published as `assets/docs/fast-rider-cad-presentation.pdf`. |
 | *African Union Project Shuttle Report* (Team 6, ENGR112, 19 Apr 2024), plus the team's Arduino sketches, Proteus project and SolidWorks files | Shuttle: the AU brief, specifications, 7-stage design cycle, all five Pugh charts (re-typed as tables; a test re-checks every total), electronics, a code excerpt, challenges and lessons; the sketch, the low-fidelity prototype, the PCB layout, the Proteus simulation and a cropped photo of the built shuttle. |
 
-The originals live in `source-docs/` and `Shuttle report files. Team 6/`, both **git-ignored**. The APE deck contains teammates' personal photos and the shuttle report lists student ID numbers, so neither is ever published (a test checks that no 8-digit ID reaches the shuttle page). The shuttle photo is cropped from a team photo, with the edge of a teammate's face blurred. The SolidWorks files use the post-2015 format, so they can't be rendered without SolidWorks, and the shuttle's exploded view is drawn from the report's dimensions instead. Images were extracted at full resolution with `pdfimages` and re-encoded to WebP. Canva placeholder charts ("Item 1–5") and stock photos in the decks were deliberately left out.
+The originals live in `source-docs/` and `Shuttle report files. Team 6/`, both **git-ignored**. The DE/NM deck contains teammates' personal photos and the shuttle report lists student ID numbers, so neither is ever published (a test checks that no 8-digit ID reaches the shuttle page). The shuttle photo is cropped from a team photo, with the edge of a teammate's face blurred. The SolidWorks files use the post-2015 format, so they can't be rendered without SolidWorks, and the shuttle's exploded view is drawn from the report's dimensions instead. Images were extracted at full resolution with `pdfimages` and re-encoded to WebP. Canva placeholder charts ("Item 1–5") and stock photos in the decks were deliberately left out.
 
 ### Things to confirm with Hillary
-- **GCAA internship dates.** Not on the CV, so the row shows none.
 - **Ashesi email.** The CV says `@ahesi.edu.gh`; the site uses `@ashesi.edu.gh`.
 - **Project Film Revival.** What problem it tackled, the MVP itself, team and dates. The copy stays general until then, and the images are illustrations.
 - **Korra Smart Water Sensor.** Photos or CAD screenshots would replace the illustrations.
-- **Shuttle.** SolidWorks screenshots (from `Exploded view.SLDASM` or `Drawing.SLDDRW`) would be a great addition. The pressure-sensor Pugh chart says "MS6511", but its reference is the MS5611, so the site uses MS5611.
-- **"APE".** The course is named as in the deck; the full course name could be added.
+- **Shuttle.** SolidWorks screenshots (from `Exploded view.SLDASM` or `Drawing.SLDDRW`) would be a great addition. The pressure-sensor Pugh chart says "MS6511", but its reference is the MS5611, so the site uses MS5611. The African Union / ISS mission is the course's fictional design scenario (the report words it as fact); the site always presents it as a scenario.
 - **Motorcycle challenges table.** The deck lists challenges and solutions as two columns; the site pairs each challenge with its most likely solution.
 - **Teammates.** Names appear as they do on the poster and slides. Only Hillary's photo is used.
 - **Phone number.** Deliberately left off the public site.
@@ -142,7 +140,7 @@ assets/js/
   art.js                   generated illustrations (covers, media, row images)
   exploded.js              section-aware exploded view
 scripts/                   generate-pages, build, og
-tests/                     Playwright specs (desktop + mobile) — run with npm test
+tests/                     Playwright specs (desktop + mobile); run with npm test
 ```
 
 ## Accessibility and robustness

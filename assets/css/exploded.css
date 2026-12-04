@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Exploded view — ported from ryan01989.github.io/spotifyWheel
+   Exploded view: ported from ryan01989.github.io/spotifyWheel
    (media/exploded/exploded.css). The rig is identical: every part is its own
    layer; exploded.js sets data-role (primary / secondary / dim / ghost) and a
    translate per layer, and swaps to a single "assembled" picture with a

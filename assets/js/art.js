@@ -1,5 +1,5 @@
 /**
- * art.js — generated artwork.
+ * art.js: generated artwork.
  *
  * Until real photos are added, every image slot on the site (work-card covers,
  * case-study media, row previews) is drawn here from the same isometric models

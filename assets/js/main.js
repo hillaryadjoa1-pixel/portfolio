@@ -1,5 +1,5 @@
 /**
- * main.js — entry point for every page.
+ * main.js: entry point for every page.
  * <body data-page="home"> or <body data-page="case" data-project="slug">.
  */
 import { PERSON, projectBySlug } from './content.js';
@@ -28,7 +28,7 @@ function reveal() {
   els.forEach((el) => io.observe(el));
 }
 
-/** Nav, footer, and — on pages that have one — the sunrise dock with its CTA. */
+/** Nav, footer, and (on pages that have one) the sunrise dock with its CTA. */
 function chrome(cta) {
   document.querySelector('[data-render="nav"]').outerHTML = navMarkup(base, page);
   if (cta) document.querySelector('[data-render="dock"]').outerHTML = dockMarkup(cta);

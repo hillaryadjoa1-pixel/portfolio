@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Navigation — replicated from andrewquarcoo.pages.dev
+   Navigation: replicated from andrewquarcoo.pages.dev
    1. Expandable tabs: a centred pill of icon buttons; the active tab grows to
       show its label (max-width 0 → 200px over 0.6s, expo-out).
    2. Theme toggle, as the last item in the pill.

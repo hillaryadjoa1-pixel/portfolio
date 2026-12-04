@@ -1,5 +1,5 @@
 /**
- * dots.js — the interactive dot-grid background from lucaslima.design.
+ * dots.js: the interactive dot-grid background from lucaslima.design.
  * A 50px grid of 1px dots that scrolls with the page; dots near the pointer
  * are pushed away, and pressing pulls them in (eased). Fine pointers only.
  * Constants are the originals.
