@@ -1,9 +1,9 @@
 /**
  * home.js — renders the home page's lists from content.js:
- * selected-work cards (slsh), side-build rows, and the about rows.
+ * selected-work cards (slsh) and side-build rows. (About lives on about.html.)
  */
-import { PERSON, PROJECTS, SIDE_BUILDS, EXPERIENCE, LEADERSHIP, EDUCATION, TOOLKIT, projectBySlug } from './content.js';
-import { projectArt, glyphArt } from './art.js';
+import { PERSON, PROJECTS, SIDE_BUILDS, projectBySlug } from './content.js';
+import { projectArt } from './art.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (t) => t.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
@@ -70,19 +70,4 @@ export function renderHome() {
       })
     ).join('');
   }
-
-  const list = (sel, items) => {
-    const el = document.querySelector(sel);
-    if (!el) return;
-    el.innerHTML = items.map((it, i) => rowMarkup({ ...it, v: it.when }, i, {
-      img: it.image || glyphArt(it),
-      cap: `${it.title} · ${it.when}`,
-    })).join('');
-  };
-  list('[data-render="experience"]', EXPERIENCE);
-  list('[data-render="leadership"]', LEADERSHIP);
-  list('[data-render="education"]', EDUCATION);
-
-  const kit = document.querySelector('[data-render="toolkit"]');
-  if (kit) kit.innerHTML = TOOLKIT.map((t) => `<li class="st-io">${esc(t.name)}<span>${esc(t.level)}</span></li>`).join('');
 }

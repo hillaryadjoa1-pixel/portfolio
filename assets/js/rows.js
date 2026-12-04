@@ -2,7 +2,7 @@
  * rows.js — hover rows with a floating image preview.
  *
  * The rows themselves are lucaslima.design's ".st-row" (ink fill wipes up,
- * title nudges right). New here: hovering a row reveals its image on the
+ * title nudges right) and, on the About page, his compact ".simple-row". New here: hovering a row reveals its image on the
  * right-hand side. One shared preview element follows the pointer with a
  * spring, tilts slightly with horizontal speed, and crossfades between rows
  * instead of blinking out when you move from one row to the next.
@@ -10,7 +10,7 @@
 
 export function initRowPreview() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const rows = [...document.querySelectorAll('.st-row[data-img]')];
+  const rows = [...document.querySelectorAll('.st-row[data-img], .simple-row[data-img]')];
   if (!rows.length) return;
 
   const el = document.createElement('div');
@@ -32,9 +32,11 @@ export function initRowPreview() {
   const place = (row, px, py) => {
     const r = row.getBoundingClientRect();
     const { w, h } = size();
-    // right-hand side of the row, just inside the date / "view" column
-    const anchor = Math.min(r.right - w - 48, innerWidth - w - 24);
-    target.x = Math.max(r.left + r.width * 0.5, anchor) + (px - (r.left + r.width / 2)) * 0.05;
+    // right-hand side of the row: just inside the date column on full-width
+    // rows, or beside the column for narrow lists (About) when there's room
+    const outside = row.closest('[data-preview="outside"]') && r.right + 48 + w <= innerWidth - 24;
+    const anchor = outside ? r.right + 48 : Math.min(r.right - w - 48, innerWidth - w - 24);
+    target.x = (outside ? anchor : Math.max(r.left + r.width * 0.5, anchor)) + (px - (r.left + r.width / 2)) * 0.05;
     // stay attached to the row, leaning a little toward the pointer
     const cy = r.top + r.height / 2;
     target.y = Math.min(Math.max(cy - h / 2 + (py - cy) * 0.35, 12), innerHeight - h - 12);

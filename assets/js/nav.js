@@ -1,13 +1,13 @@
 /**
  * nav.js — theme toggle + the andrewquarcoo.pages.dev navigation.
  *
- * Expandable tabs: clicking a tab expands it and scrolls to its section;
- * scrolling expands whichever tab's section holds the middle of the viewport;
- * clicking anywhere outside the pill collapses it again. The left side rail
- * mirrors the same state. On case pages the tabs are plain links home.
+ * Expandable tabs: clicking a tab expands it; if its section is on this page
+ * (data-target) it scrolls there, otherwise it navigates. Scrolling expands
+ * whichever tab's section holds the middle of the viewport; on pages where the
+ * current page has its own tab (About, or Work on a case study) that tab is
+ * the resting state. Clicking outside the pill collapses it again. The left
+ * side rail (home only) mirrors the section in view.
  */
-
-const SECTION_FOR_TAB = ['intro', 'work', 'about', 'contact'];
 
 export function initTheme() {
   const root = document.documentElement;
@@ -30,9 +30,12 @@ export function initTheme() {
   resolve();
 }
 
-export function initNav({ home }) {
+const PAGE_TAB = { home: null, about: 2, case: 1 };
+
+export function initNav({ page }) {
   const tabs = [...document.querySelectorAll('.tab-button')];
   const rail = [...document.querySelectorAll('.side-rail button')];
+  const pageTab = PAGE_TAB[page] ?? null;
   let active = null;
 
   const setActive = (i) => {
@@ -41,7 +44,6 @@ export function initNav({ home }) {
       t.classList.toggle('active', k === i);
       if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
     });
-    rail.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
   };
 
   const scrollToId = (id) => {
@@ -52,19 +54,15 @@ export function initNav({ home }) {
     window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  if (!home) {
-    // case pages: "Work" stays expanded, the tabs simply link home
-    setActive(1);
-    return;
-  }
-
   tabs.forEach((t, i) => t.addEventListener('click', (e) => {
-    e.preventDefault();
+    const id = t.dataset.target;
     setActive(i);
-    scrollToId(SECTION_FOR_TAB[i]);
-    history.replaceState(null, '', i === 0 ? location.pathname : `#${SECTION_FOR_TAB[i]}`);
+    if (!id || !document.getElementById(id)) return;   // a real link: let it navigate
+    e.preventDefault();
+    scrollToId(id);
+    if (page === 'home') history.replaceState(null, '', id === 'intro' ? location.pathname : `#${id}`);
   }));
-  rail.forEach((b, i) => b.addEventListener('click', () => { setActive(i); scrollToId(SECTION_FOR_TAB[i]); }));
+  rail.forEach((b) => b.addEventListener('click', () => scrollToId(b.dataset.target)));
 
   // click outside collapses (Andrew's behaviour)
   document.addEventListener('click', (e) => {
@@ -74,19 +72,28 @@ export function initNav({ home }) {
     }
   });
 
-  // scroll spy: the section containing the middle of the viewport
-  const spy = () => {
+  // scroll spy over the sections that exist on this page
+  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const sectionInView = (ids) => {
     const mid = scrollY + innerHeight / 2;
-    let found = 0;
-    SECTION_FOR_TAB.forEach((id, i) => {
+    let found = null;
+    ids.forEach((id) => {
       const el = document.getElementById(id);
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + scrollY;
-      if (mid >= top) found = i;
+      if (el && mid >= el.getBoundingClientRect().top + scrollY) found = id;
     });
-    // at the very bottom the footer is "contact" even if it is short
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) found = SECTION_FOR_TAB.length - 1;
-    if (found !== active) setActive(found);
+    return atBottom() && ids.includes('contact') ? 'contact' : found;
+  };
+  const tabIds = tabs.map((t) => t.dataset.target).filter((id) => id && document.getElementById(id));
+  const railIds = rail.map((b) => b.dataset.target);
+
+  const spy = () => {
+    const id = sectionInView(tabIds);
+    const i = id ? tabs.findIndex((t) => t.dataset.target === id) : pageTab;
+    if (i !== active && i !== null) setActive(i);
+    if (rail.length) {
+      const r = sectionInView(railIds) || railIds[0];
+      rail.forEach((b) => b.setAttribute('aria-current', String(b.dataset.target === r)));
+    }
   };
   let t = 0;
   window.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(spy, 100); }, { passive: true });

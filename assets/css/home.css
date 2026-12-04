@@ -167,16 +167,3 @@ a.st-row { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .rp-frame, .row-preview.on .rp-frame { transform: none; clip-path: inset(0 round 14px); }
 }
-
-/* ---------------- toolkit list (about) ---------------- */
-.toolkit {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: 40px;
-  margin: 0 var(--gutter);
-}
-.toolkit li {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 16px 0; border-bottom: 1px solid var(--rule);
-  font-size: 18px; font-weight: 500; letter-spacing: -0.02em;
-}
-.toolkit li span { font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); }
-

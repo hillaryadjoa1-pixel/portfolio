@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { skipIntro, settled, watchErrors, SLUGS } from './helpers.js';
 
-const PAGES = ['./', ...SLUGS.map((s) => `work/${s}.html`)];
+const PAGES = ['./', 'about.html', ...SLUGS.map((s) => `work/${s}.html`)];
 
 test('no horizontal scrolling and no script errors on any page', async ({ page }) => {
   const errors = watchErrors(page);

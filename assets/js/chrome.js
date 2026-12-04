@@ -14,31 +14,36 @@ const ICONS = {
 const icon = (k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 const ARROW = '<svg aria-hidden="true" viewBox="0 0 15 12" fill="none"><path d="M9 1l5 5-5 5M14 6H1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-export function navMarkup(base) {
-  const tab = (i, href, k, label) =>
-    `<a class="tab-button" data-tab="${i}" href="${href}">${icon(k)}<span class="tab-text">${label}</span></a>`;
+/**
+ * Tabs link to their pages; a tab whose section is on the current page also
+ * carries data-target so nav.js scrolls to it instead of navigating.
+ */
+export function navMarkup(base, page) {
+  const tab = (i, href, k, label, target) =>
+    `<a class="tab-button" data-tab="${i}" href="${href}"${target ? ` data-target="${target}"` : ''}>${icon(k)}<span class="tab-text">${label}</span></a>`;
+  const home = page === 'home';
   return `
   <nav class="site-nav st-hr" style="--i:0" aria-label="Site">
     <div class="expandable-tabs">
-      ${tab(0, `${base}index.html`, 'home', 'Home')}
-      ${tab(1, `${base}index.html#work`, 'work', 'Work')}
+      ${tab(0, `${base}index.html`, 'home', 'Home', home && 'intro')}
+      ${tab(1, `${base}index.html#work`, 'work', 'Work', home && 'work')}
       <div class="tab-separator" aria-hidden="true"></div>
-      ${tab(2, `${base}index.html#about`, 'about', 'About')}
-      ${tab(3, `${base}index.html#contact`, 'contact', 'Contact')}
+      ${tab(2, `${base}about.html`, 'about', 'About')}
+      ${tab(3, '#contact', 'contact', 'Contact', 'contact')}
     </div>
   </nav>
   <button class="theme-toggle st-hr" style="--i:2" type="button" aria-label="Toggle theme">
     <svg class="i-sun" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
     <svg class="i-moon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
   </button>
-  <nav class="side-rail st-hr" style="--i:3" aria-label="Sections">
+  ${home ? `<nav class="side-rail st-hr" style="--i:3" aria-label="Sections">
     <ul>
-      <li><button type="button" aria-label="Go to intro"></button></li>
-      <li><button type="button" aria-label="Go to work"></button></li>
-      <li><button type="button" aria-label="Go to about"></button></li>
-      <li><button type="button" aria-label="Go to contact"></button></li>
+      <li><button type="button" data-target="intro" aria-label="Go to intro"></button></li>
+      <li><button type="button" data-target="work" aria-label="Go to selected work"></button></li>
+      <li><button type="button" data-target="builds" aria-label="Go to side builds"></button></li>
+      <li><button type="button" data-target="contact" aria-label="Go to contact"></button></li>
     </ul>
-  </nav>`;
+  </nav>` : ''}`;
 }
 
 /** The sunrise dock. `cta` = { href, label, note } */
@@ -92,7 +97,7 @@ export function footerMarkup(base) {
   <footer class="site-footer" id="contact" role="contentinfo">
     <div class="footer-grid">
       <nav class="footer-links" aria-label="Footer links">
-        ${col(0, 'Navigate', [[`${base}index.html`, 'Home'], [`${base}index.html#work`, 'Work'], [`${base}index.html#about`, 'About'], [`mailto:${PERSON.email}`, 'Contact']])}
+        ${col(0, 'Navigate', [[`${base}index.html`, 'Home'], [`${base}index.html#work`, 'Work'], [`${base}about.html`, 'About'], [`mailto:${PERSON.email}`, 'Contact']])}
         ${col(1, 'Projects', PROJECTS.map((p) => [`${base}work/${p.slug}.html`, p.title.replace('Hydrogel Absorption & Mechanics', 'Hydrogel Research')]))}
         ${col(2, 'Connect', [[`mailto:${PERSON.email}`, 'Email'], [PERSON.linkedin, 'LinkedIn', true], [`mailto:${PERSON.schoolEmail}`, 'Ashesi email']])}
         <div class="footer-mark fr" style="--n:3">${markSVG()}</div>

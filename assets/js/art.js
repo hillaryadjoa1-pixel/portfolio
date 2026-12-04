@@ -144,6 +144,7 @@ export function projectArt(project, look = 'exploded', extra = {}) {
     tag: extra.tag ?? `[ ${project.index} ]  ${project.title}`,
     foot: extra.foot ?? (look === 'assembled' ? 'Fig. assembled · illustrative' : 'Fig. exploded · illustrative'),
     fit: extra.fit ?? (look === 'assembled' ? 0.56 : 0.7),
+    brackets: extra.brackets ?? true,
   });
 }
 

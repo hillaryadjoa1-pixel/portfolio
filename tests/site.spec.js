@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { skipIntro, settled, SLUGS } from './helpers.js';
 
-const PAGES = ['./', ...SLUGS.map((s) => `work/${s}.html`)];
+const PAGES = ['./', 'about.html', ...SLUGS.map((s) => `work/${s}.html`)];
 
 test('every internal link resolves', async ({ page, request }) => {
   await skipIntro(page);

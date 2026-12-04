@@ -12,11 +12,13 @@ import { initRowPreview } from './rows.js';
 import { initWorks } from './works.js';
 import { initDock, initFooter } from './dock.js';
 import { renderCase, initCase } from './case.js';
+import { renderAbout, initAbout } from './about.js';
 
 const root = document.documentElement;
 const body = document.body;
 const page = body.dataset.page;
 const base = page === 'case' ? '../' : '';
+const SAY_HELLO = { href: `mailto:${PERSON.email}`, label: 'Get in touch', note: `<a href="mailto:${PERSON.email}">${PERSON.email}</a>` };
 
 function reveal() {
   const els = document.querySelectorAll('.st-io:not(.in)');
@@ -27,15 +29,18 @@ function reveal() {
 }
 
 function chrome(cta) {
-  document.querySelector('[data-render="nav"]').outerHTML = navMarkup(base);
+  document.querySelector('[data-render="nav"]').outerHTML = navMarkup(base, page);
   document.querySelector('[data-render="dock"]').outerHTML = dockMarkup(cta);
   document.querySelector('[data-render="footer"]').outerHTML = footerMarkup(base);
 }
 
 if (page === 'home') {
-  chrome({ href: `mailto:${PERSON.email}`, label: 'Get in touch', note: `<a href="mailto:${PERSON.email}">${PERSON.email}</a>` });
+  chrome(SAY_HELLO);
   renderLede(document.querySelector('.st-lede'));
   renderHome();
+} else if (page === 'about') {
+  chrome(SAY_HELLO);
+  renderAbout();
 } else if (page === 'case') {
   const slug = body.dataset.project;
   const p = projectBySlug(slug);
@@ -51,7 +56,8 @@ if (page === 'home') {
 // each feature starts on its own, so one failure can't take the rest down
 const start = (name, fn) => { try { fn(); } catch (err) { console.error(`[${name}]`, err); } };
 start('theme', initTheme);
-start('nav', () => initNav({ home: page === 'home' }));
+start('nav', () => initNav({ page }));
+if (page === 'about') start('about', initAbout);
 start('dots', initDots);
 start('works', initWorks);
 start('rows', initRowPreview);

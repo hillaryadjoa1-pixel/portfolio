@@ -538,85 +538,97 @@ export const PROJECTS = [
 ];
 
 /* --------------------------------------------------------------------------
-   Home-page rows. Each row gets a floating image on hover; `glyph` picks a
-   generated illustration (see GLYPHS in art.js) unless you give `image`.
+   Side builds are listed as hover rows on the home page. Everything below is
+   the About page (about.html), laid out after lucaslima.design/about.
+   Rows: `icon` picks a small line icon (ICONS in about.js); `glyph` picks the
+   generated hover image (GLYPHS in art.js) unless you give `image`.
    -------------------------------------------------------------------------- */
 export const SIDE_BUILDS = ['motorcycle', 'shuttle'];   // projects listed as rows rather than cards
+
+export const ABOUT = {
+  title: 'I’m Hillary, a mechanical engineering student in Berekuso, Ghana.',
+  // Paragraphs. [text, 'slug'] pairs inside a paragraph become links to case studies.
+  body: [
+    ['I study Mechanical Engineering at Ashesi University and expect to graduate in 2027. I learn best with my hands on the problem — modelling parts in SolidWorks, 3D printing them, testing materials, or working on an engine in a workshop.'],
+    ['I’ve interned at J.A. Plant Pool, in the light-duty vehicle workshop, and in the Air Traffic Safety Department of the Ghana Civil Aviation Authority — where I learnt so many things.'],
+    ['Outside class I serve as a peer coach and a student first responder, and I once moderated Engineering Chat and Chop for the Classes of ’28 and ’29.'],
+    ['Some projects I’m proud of: ', ['research on hydrogels', 'hydrogel'], ', leading ', ['Project Film Revival', 'film-revival'], ', and a ', ['MATLAB model of Type 2 diabetes', 't2d-model'], '.'],
+  ],
+  // Put a real photo here (e.g. 'assets/img/hillary.jpg') and it replaces the monogram tile in the collage.
+  portrait: null,
+};
 
 export const EXPERIENCE = [
   {
     title: 'J.A. Plant Pool Ghana Ltd',
-    role: 'Mechanical Engineering Intern',
-    desc: 'Light-duty vehicle workshop: servicing, repairs, oil and filter changes, system checks and troubleshooting alongside the mechanics.',
+    role: 'Mechanical Engineering Intern · Light-duty vehicle workshop',
+    desc: 'Servicing and repairing light-duty vehicles: oil and filter changes, system checks and troubleshooting alongside the mechanics.',
     when: 'Jul – Aug 2025',
-    glyph: 'workshop', tint: ['#2b1712', '#100806'],
+    icon: 'wrench', glyph: 'workshop', tint: ['#2b1712', '#100806'],
   },
   {
     title: 'Ghana Civil Aviation Authority',
-    role: 'Intern, Air Traffic Safety Department',
-    desc: 'An internship in the Authority’s Air Traffic Safety Department — and one I learnt a great deal from.',
-    when: 'Internship',
-    glyph: 'tower', tint: ['#14263a', '#081019'],
+    role: 'Intern · Air Traffic Safety Department',
+    desc: 'An internship in the Authority’s Air Traffic Safety Department.',
+    when: '',   // TODO(Hillary): add the dates
+    icon: 'tower', glyph: 'tower', tint: ['#14263a', '#081019'],
   },
 ];
 
 export const LEADERSHIP = [
   {
     title: 'Peer Coach',
-    role: 'Ashesi University',
-    desc: 'Guiding about 20 freshmen so far through the move from high school to university, pointing them to the Writing and Math centres and helping them build study strategies.',
+    role: 'Ashesi University · about 20 freshmen so far',
+    desc: 'Guiding freshmen through the move from high school to university, pointing them to the Writing and Math centres and helping them build study strategies.',
     when: 'Oct 2025 – Present',
-    glyph: 'books', tint: ['#1c2330', '#0a0d12'],
+    icon: 'compass', glyph: 'books', tint: ['#1c2330', '#0a0d12'],
   },
   {
     title: 'Student First Responder',
     role: 'Ashesi University',
     desc: 'Peer education on consent and bystander intervention, and a confidential bridge to International Programs and Campus Cohesion for incident referrals.',
     when: 'Jul 2025 – Present',
-    glyph: 'firstaid', tint: ['#2a1414', '#100707'],
+    icon: 'cross', glyph: 'firstaid', tint: ['#2a1414', '#100707'],
   },
   {
     title: 'Buddy Up Volunteer',
-    role: 'Ashesi University',
-    desc: 'Supported four Ghanaian freshmen through a structured peer mentorship, easing their social and cultural adjustment.',
+    role: 'Ashesi University · four freshmen',
+    desc: 'A structured peer mentorship easing four Ghanaian freshmen’s social and cultural adjustment.',
     when: 'Jan 2025 – May 2026',
-    glyph: 'buddies', tint: ['#13232a', '#070f12'],
+    icon: 'people', glyph: 'buddies', tint: ['#13232a', '#070f12'],
   },
   {
     title: 'Engineering Chat & Chop',
-    role: 'Moderator',
+    role: 'Moderator · Classes of ’28 and ’29',
     desc: 'Moderated the programme for the engineering Classes of ’28 and ’29.',
-    when: 'Moderator',
-    glyph: 'chatchop', tint: ['#2a1d12', '#100b06'],
+    when: '',
+    icon: 'mic', glyph: 'chatchop', tint: ['#2a1d12', '#100b06'],
   },
 ];
 
 export const EDUCATION = [
   {
     title: 'Ashesi University',
-    role: 'BSc. Mechanical Engineering',
-    desc: 'Berekuso, Eastern Region.',
-    when: 'Expected Jun 2027',
-    glyph: 'campus', tint: ['#2a1712', '#100906'],
+    role: 'BSc. Mechanical Engineering · Berekuso, Eastern Region',
+    desc: 'BSc. Mechanical Engineering.',
+    when: 'Expected 2027',
+    icon: 'building', glyph: 'campus', tint: ['#2a1712', '#100906'],
   },
   {
     title: 'Ghana Christian International High School',
-    role: 'O Level and A Level',
-    desc: 'Sota, Greater Accra Region.',
+    role: 'O Level and A Level · Sota, Greater Accra',
+    desc: 'O Level and A Level.',
     when: '2019 – 2023',
-    glyph: 'school', tint: ['#14262a', '#081012'],
+    icon: 'book', glyph: 'school', tint: ['#14262a', '#081012'],
   },
 ];
 
+// Grouped like Lucas Lima's "Tech stack".
 export const TOOLKIT = [
-  { name: 'SolidWorks', level: 'CAD' },
-  { name: 'MATLAB', level: 'Modelling' },
-  { name: '3D printing', level: 'Fabrication' },
-  { name: 'C', level: 'Entry level' },
-  { name: 'Python', level: 'Entry level' },
-  { name: 'Microsoft Office', level: 'Intermediate' },
-  { name: 'English', level: 'Advanced' },
-  { name: 'Workshop tools', level: 'Hands-on' },
+  { group: 'Design & fabrication', items: [['SolidWorks', 'cube'], ['3D printing', 'printer'], ['Workshop tools', 'wrench']] },
+  { group: 'Modelling & programming', items: [['MATLAB', 'wave'], ['Python · entry level', 'braces'], ['C · entry level', 'terminal']] },
+  { group: 'Productivity', items: [['Microsoft Office · intermediate', 'doc']] },
+  { group: 'Languages', items: [['English · advanced', 'speech']] },
 ];
 
 export const projectBySlug = (slug) => PROJECTS.find((p) => p.slug === slug);

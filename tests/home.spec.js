@@ -58,11 +58,7 @@ test.describe('home page', () => {
     await expect(page.locator('.st-lede')).toContainText('mechanical engineering');
     await expect(page.locator('.works > li')).toHaveCount(4);
     await expect(page.locator('[data-render="side"] .st-row')).toHaveCount(2);
-    await expect(page.locator('[data-render="experience"] .st-row')).toHaveCount(2);
-    await expect(page.locator('[data-render="leadership"] .st-row')).toHaveCount(4);
-    await expect(page.locator('[data-render="education"] .st-row')).toHaveCount(2);
-    await expect(page.locator('[data-render="experience"]')).toContainText('Ghana Civil Aviation Authority');
-    await expect(page.locator('[data-render="experience"]')).toContainText('J.A. Plant Pool');
+    await expect(page.locator('#about')).toHaveCount(0);   // about lives on about.html now
   });
 });
 
@@ -85,9 +81,10 @@ test.describe('navigation (Andrew Quarcoo pattern)', () => {
     await page.goto('./');
     await settled(page);
     await expect(page.locator('.tab-button[data-tab="0"]')).toHaveClass(/active/);
-    await page.evaluate(() => document.getElementById('about').scrollIntoView());
-    await expect(page.locator('.tab-button[data-tab="2"]')).toHaveClass(/active/);
-    await expect(page.locator('.side-rail li:nth-child(3) button')).toHaveAttribute('aria-current', 'true');
+    await page.evaluate(() => document.getElementById('work').scrollIntoView());
+    await expect(page.locator('.tab-button[data-tab="1"]')).toHaveClass(/active/);
+    await page.evaluate(() => document.getElementById('builds').scrollIntoView());
+    await expect(page.locator('.side-rail button[data-target="builds"]')).toHaveAttribute('aria-current', 'true');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator('.tab-button[data-tab="3"]')).toHaveClass(/active/);
   });
@@ -160,9 +157,9 @@ test.describe('selected work (slsh.studio hover)', () => {
 test.describe('rows with image preview (Lucas Lima + new pop-up)', () => {
   test('hovering a row reveals its image on the right-hand side', async ({ page }) => {
     await skipIntro(page);
-    await page.goto('./#about');
+    await page.goto('./#builds');
     await settled(page);
-    const row = page.locator('[data-render="experience"] .st-row').first();
+    const row = page.locator('[data-render="side"] .st-row').first();
     await row.scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     await row.hover();
@@ -179,9 +176,9 @@ test.describe('rows with image preview (Lucas Lima + new pop-up)', () => {
 
   test('moving between rows swaps the image; leaving hides it', async ({ page }) => {
     await skipIntro(page);
-    await page.goto('./#about');
+    await page.goto('./#builds');
     await settled(page);
-    const rows = page.locator('[data-render="leadership"] .st-row');
+    const rows = page.locator('[data-render="side"] .st-row');
     await rows.first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     await rows.nth(0).hover();
@@ -232,6 +229,7 @@ test.describe('sunrise dock + footer (Dia)', () => {
     await expect(page.locator('.site-footer')).toHaveClass(/in/);
     await expect(page.locator('.site-footer .fr').first()).toHaveCSS('opacity', '1');
     await expect(page.locator('.footer-links a[href^="work/"]')).toHaveCount(6);
+    await expect(page.locator('.footer-links a[href="about.html"]')).toHaveCount(1);
     await expect(page.locator('.footer-links a[href*="linkedin.com/in/hillary-ampong"]')).toHaveCount(1);
   });
 });
