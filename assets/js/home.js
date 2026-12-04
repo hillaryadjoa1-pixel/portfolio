@@ -3,7 +3,7 @@
  * selected-work cards (slsh) and side-build rows. (About lives on about.html.)
  */
 import { PERSON, PROJECTS, SIDE_BUILDS, projectBySlug } from './content.js';
-import { projectArt } from './art.js';
+import { projectArt, asset } from './art.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const words = (t) => t.split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
@@ -16,9 +16,9 @@ export function renderLede(el) {
 }
 
 function cardMarkup(p) {
-  const cover = p.cover?.src || projectArt(p, 'exploded', { aspect: 1.25 });
+  const cover = p.cover ? asset(p.cover.src) : projectArt(p, 'exploded', { aspect: 1.25 });
   const alt = p.cover?.alt || `${p.title}: illustrative exploded view`;
-  const second = p.coverHover?.src || projectArt(p, 'assembled', { aspect: 1.25 });
+  const second = p.coverHover ? asset(p.coverHover.src) : projectArt(p, 'assembled', { aspect: 1.25 });
   return `
   <li class="st-io">
     <a class="slshwr" data-open="0" href="work/${p.slug}.html">
@@ -65,7 +65,7 @@ export function renderHome() {
     side.innerHTML = SIDE_BUILDS.map(projectBySlug).map((p, i) =>
       rowMarkup({ title: p.title, desc: p.blurb.split('. ')[0].replace(/\.?$/, '.'), v: 'View →' }, i, {
         href: `work/${p.slug}.html`,
-        img: p.cover?.src || projectArt(p, 'exploded', { fit: 0.62 }),
+        img: p.cover ? asset(p.cover.src) : projectArt(p, 'exploded', { fit: 0.62 }),
         cap: [p.kind, p.meta.year].filter(Boolean).join(' · '),
       })
     ).join('');

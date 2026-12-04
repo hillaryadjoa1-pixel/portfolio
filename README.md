@@ -1,6 +1,6 @@
 # Hillary Ampong — Portfolio
 
-Portfolio site for **Hillary Adjoa Serwaah Ampong**, Mechanical Engineering student at Ashesi University.
+Portfolio site for **Hillary Adjoa Serwah Ampong**, Mechanical Engineering student at Ashesi University.
 
 Plain **HTML, CSS and vanilla JavaScript** (ES modules). No framework, no bundler, no build step needed to view it. It deploys to **GitHub Pages** or **Cloudflare Pages**.
 
@@ -58,26 +58,39 @@ Each reference site was reverse-engineered from its production source (HTML, CSS
 2. Add a model for its exploded view in `assets/js/models.js` (same `slug`). It's optional: without one, the rail simply has no exploded view.
 3. Run `npm run pages` to create `work/<slug>.html`, then `npm test`.
 
-### Adding photos (replacing the generated illustrations)
-Until real images exist, every image slot is drawn from the project's isometric model and labelled *illustrative*. To use a real photo or slide:
+### Adding photos
+Real images live in `assets/img/<project>/` as WebP (~1600px max). Write paths from the site root; pages in `/work/` add the `../` themselves.
 
-1. Put the file in `assets/img/` (e.g. `assets/img/hydrogel/poster.jpg`). JPG/WebP, ~2000px wide max.
-2. In `content.js`, replace an `art: '…'` entry with a `src`:
-   ```js
-   { src: '../assets/img/hydrogel/poster.jpg', alt: 'Research poster', caption: 'Our poster' }
-   ```
-   (Case-study paths start with `../` because those pages live in `/work/`.)
-3. For a work card cover, add `cover: { src: 'assets/img/hydrogel/cover.jpg', alt: '…' }` (and optionally `coverHover` for the image shown when the card opens).
-4. For an experience/leadership row, add `image: 'assets/img/…'`.
-5. For Hillary's portrait in the About collage, set `ABOUT.portrait: 'assets/img/hillary.jpg'`. It replaces the "HA" monogram tile.
+```js
+{ src: 'assets/img/hydrogel/fig1-swelling.webp', alt: 'Swelling ratio over time', caption: 'Figure 1 …', fit: 'contain' }
+```
+- `fit: 'contain'` shows charts, tables and CAD renders whole on white instead of cropping them. `bg: '#000'` changes that backdrop.
+- Work cards: `cover: { src, alt }` and optionally `coverHover: { src }` (shown when the card opens).
+- Rows: `image: 'assets/img/…'`. About collage portrait: `ABOUT.portrait`.
+- Anything without a `src` falls back to the generated isometric illustration (labelled *illustrative*).
+
+Case-study sections can contain, in reading order: `body`, `stats`, `list`, `timeline`, `media`, `parts` (+`partsTitle`), `figure`, `gallery` (`{ cols, items }`), `parts2`, `table` (+`tableTitle`), `after`, `facts`, `links`, `refs`.
+
+### Source documents
+The hydrogel, T2D and motorcycle case studies come from Hillary's own material:
+
+| Document | Used for |
+|---|---|
+| Research poster, *Is the natural alternative always better?* (Standard Deviants) | Hydrogel: method, results, figures 1–4, lab photo, diagrams, references. Published as `assets/docs/hydrogel-poster.pdf`. |
+| APE final presentation, *Obesity Induced Type 2 Diabetes Mellitus* (The Eigen Team, 28 Apr 2025) | T2D: model, solver benchmark, statistical and error tables, plots, lessons. Hillary's portrait (About page). |
+| CAD final presentation, *The Fast Rider!* (Group 6) | Motorcycle: parts and subassembly renders, timeline, SolidWorks features, challenges, assembly and motion study. Published as `assets/docs/fast-rider-cad-presentation.pdf`. |
+
+The originals live in `source-docs/`, which is **git-ignored**. The APE deck contains teammates' personal photos, so it is never published. Images were extracted at full resolution with `pdfimages` and re-encoded to WebP. Canva placeholder charts ("Item 1–5") and stock photos in the decks were deliberately left out.
 
 ### Things to confirm with Hillary
-- **GCAA internship dates.** They aren't on the CV, so the row says "Internship".
+- **GCAA internship dates.** Not on the CV, so the row shows none.
 - **Ashesi email.** The CV says `@ahesi.edu.gh`; the site uses `@ashesi.edu.gh`.
-- **Project Film Revival.** What problem it tackled, the MVP itself, team size and dates. The copy is deliberately general until then.
-- **MATLAB T2D project.** Which numerical methods were compared, plus any plots (great "See it in Action" images).
-- **Hydrogel study.** The poster image and the actual tests used.
-- **Phone number.** Deliberately left off the public site. Add it to `PERSON` if she wants it shown.
+- **Project Film Revival.** What problem it tackled, the MVP itself, team and dates. The copy stays general until then, and the images are illustrations.
+- **Korra Smart Water Sensor and Engineering Shuttle.** Photos or CAD screenshots would replace the illustrations.
+- **"APE".** The course is named as in the deck; the full course name could be added.
+- **Motorcycle challenges table.** The deck lists challenges and solutions as two columns; the site pairs each challenge with its most likely solution.
+- **Teammates.** Names appear as they do on the poster and slides. Only Hillary's photo is used.
+- **Phone number.** Deliberately left off the public site.
 
 ---
 

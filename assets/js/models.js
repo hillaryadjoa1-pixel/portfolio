@@ -102,7 +102,7 @@ export const MODELS = {
       { name: 'sample', ez: 92, shapes: [
         { k: 'cyl', z: 22, r: 28, h: 20, c: '#55bcd9', o: 0.95 },
         { k: 'cyl', z: 20, r: 37, h: 25, c: '#a6e2f2', o: 0.38 },
-        { k: 'label', x: 37, y: 0, z: 34, text: 'Hydrogel sample (swollen)', reach: 88 },
+        { k: 'label', x: 37, y: 0, z: 34, text: 'Sample: PVA–borax or starch', reach: 88 },
       ] },
       { name: 'platen-high', ez: 136, shapes: [
         { k: 'cyl', z: 47, r: 46, h: 10, c: '#b9bfc6' },
@@ -118,8 +118,8 @@ export const MODELS = {
     states: {
       'at-a-glance': asm(),
       'see-it-in-action': asm(),
-      'how-it-works': { mode: 'focus', primary: ['sample'], caption: 'Swelling: water uptake and retention' },
-      process: { mode: 'focus', primary: ['platen-low', 'sample', 'platen-high', 'loadcell'], secondary: ['frame'], caption: 'Mechanical testing of swollen samples' },
+      'how-it-works': { mode: 'focus', primary: ['sample'], caption: 'Swelling: water uptake, EWC and retention' },
+      process: { mode: 'focus', primary: ['platen-low', 'sample', 'platen-high', 'loadcell'], secondary: ['frame'], caption: 'Compression test → Young’s modulus, resilience' },
       reflection: asm(),
       team: asm(),
     },
@@ -176,7 +176,7 @@ export const MODELS = {
     parts: [
       { name: 'solver', ez: 0, shapes: [
         { k: 'box', w: 176, d: 124, h: 11, c: '#23272e', top: '#2c323b' },
-        { k: 'topText', x: 0, y: 0, z: 11, text: 'MATLAB · NUMERICAL SOLVERS', c: '#9fb4c4', size: 9 },
+        { k: 'topText', x: 0, y: 0, z: 11, text: 'MATLAB · ode15s + 16 SOLVERS', c: '#9fb4c4', size: 9 },
         { k: 'label', x: 88, y: 0, z: 5, text: 'Solver comparison', reach: 30 },
       ] },
       { name: 'glucose', ez: 46, shapes: [
@@ -191,8 +191,8 @@ export const MODELS = {
       ] },
       { name: 'beta', ez: 130, shapes: [
         { k: 'box', z: 27, w: 156, d: 108, h: 8, c: '#e0a458' },
-        { k: 'topText', x: 0, y: 0, z: 35, text: 'β-CELL FUNCTION', c: '#4a2c07', size: 11 },
-        { k: 'label', x: 78, y: 0, z: 31, text: 'Insulin-producing capacity', reach: 40 },
+        { k: 'topText', x: 0, y: 0, z: 35, text: 'GLUT-4 · GLUT-2', c: '#4a2c07', size: 11 },
+        { k: 'label', x: 78, y: 0, z: 31, text: 'Glucose transport', reach: 40 },
       ] },
       { name: 'obesity', ez: 174, shapes: [
         { k: 'box', z: 35, w: 156, d: 108, h: 8, c: '#d9653b' },
@@ -204,8 +204,8 @@ export const MODELS = {
     states: {
       'at-a-glance': asm(),
       'see-it-in-action': asm(),
-      'how-it-works': { mode: 'focus', primary: ['glucose', 'insulin', 'beta', 'obesity'], caption: 'Coupled quantities in the model' },
-      process: { mode: 'focus', primary: ['solver'], ghost: ['glucose', 'insulin', 'beta', 'obesity'], caption: 'Comparing numerical methods in MATLAB' },
+      'how-it-works': { mode: 'focus', primary: ['glucose', 'insulin', 'beta', 'obesity'], caption: 'Coupled ODEs: glucose, insulin and transport' },
+      process: { mode: 'focus', primary: ['solver'], ghost: ['glucose', 'insulin', 'beta', 'obesity'], caption: '17 solvers benchmarked against ode15s' },
       reflection: asm(),
       team: asm(),
     },
@@ -226,7 +226,7 @@ export const MODELS = {
         { k: 'cyl', axis: 'y', x: 0, y: -5, z: 40, r: 5, h: 10, c: '#c4c9cf' },
         { k: 'cyl', axis: 'y', x: 0, y: 5, z: 28, r: 24, h: 9, c: '#9ea5ad' },
         { k: 'cyl', axis: 'y', x: 0, y: 14, z: 28, r: 5, h: 50, c: '#c4c9cf' },
-        { k: 'label', x: 20, y: 10, z: 28, text: 'Crankshaft', reach: 84 },
+        { k: 'label', x: 20, y: 10, z: 28, text: 'Flywheel + crank', reach: 84 },
       ] },
       { name: 'conrod', ez: 112, shapes: [
         { k: 'cyl', axis: 'y', x: 0, y: -4, z: 40, r: 9, h: 8, c: '#b5bcc4' },

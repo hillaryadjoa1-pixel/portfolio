@@ -108,3 +108,52 @@ test('lightbox opens on a media click and closes with Escape', async ({ page }) 
   await page.keyboard.press('Escape');
   await expect(page.locator('.lightbox')).not.toHaveClass(/open/);
 });
+
+test.describe('real project material (from the PDFs)', () => {
+  test('hydrogel: lab photo hero, four poster figures, poster download and references', async ({ page, request }) => {
+    await page.goto('work/hydrogel.html');
+    await settled(page);
+    await expect(page.locator('.case-hero img')).toHaveAttribute('src', '../assets/img/hydrogel/lab.webp');
+    await expect(page.locator('#process .gallery img')).toHaveCount(4);
+    await expect(page.locator('#at-a-glance .stat-row > div')).toHaveCount(4);
+    await expect(page.locator('#how-it-works')).toContainText('10% PVA and 10% borax (2:1)');
+    await expect(page.locator('#reflection')).toContainText('natural hydrogel proved tougher');
+    await expect(page.locator('#team')).toContainText('Reuben Kwadwo Kwako Asare Badu');
+    await expect(page.locator('.refs li')).toHaveCount(3);
+    const pdf = await request.get(await page.locator('.case-links a').first().evaluate((a) => a.href));
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()['content-type']).toContain('pdf');
+  });
+
+  test('T2D: solver benchmark facts, tables and lessons', async ({ page }) => {
+    await page.goto('work/t2d-model.html');
+    await settled(page);
+    await expect(page.locator('#at-a-glance .stat-row')).toContainText('17');
+    await expect(page.locator('#process')).toContainText('Kolmogorov–Smirnov');
+    await expect(page.locator('#process .gallery img')).toHaveCount(6);
+    await expect(page.locator('#reflection .case-list li')).toHaveCount(4);
+    await expect(page.locator('#reflection')).toContainText('ode23s');
+    await expect(page.locator('#team')).toContainText('The Eigen Team');
+  });
+
+  test('motorcycle: parts and subassembly grids, timeline, feature and challenge tables', async ({ page }) => {
+    await page.goto('work/motorcycle.html');
+    await settled(page);
+    await expect(page.locator('#how-it-works .parts-grid li')).toHaveCount(5);
+    await expect(page.locator('#process .parts-grid')).toHaveCount(2);
+    await expect(page.locator('#process .timeline li')).toHaveCount(5);
+    await expect(page.locator('#process .case-table tbody tr')).toHaveCount(10);
+    await expect(page.locator('#reflection .case-table tbody tr')).toHaveCount(5);
+    await expect(page.locator('#at-a-glance')).toContainText('20 cedis');
+    // part renders zoom in the lightbox like any media
+    await page.locator('#process .parts-grid img').first().scrollIntoViewIfNeeded();
+    await page.locator('#process .parts-grid img').first().click();
+    await expect(page.locator('.lightbox')).toHaveClass(/open/);
+  });
+
+  test('about collage uses Hillary’s portrait', async ({ page }) => {
+    await page.goto('about.html');
+    await settled(page);
+    await expect(page.locator('.collage img[src="assets/img/hillary.webp"]')).toHaveCount(1);
+  });
+});

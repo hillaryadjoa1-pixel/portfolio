@@ -2,19 +2,22 @@
  * content.js — every word on the site lives here.
  *
  * Edit this file to change text, add projects or swap in real images. Nothing
- * else needs to change. Sources: Hillary's CV and voice note (Dec 2026).
+ * else needs to change. Sources: Hillary's CV and voice note, her hydrogel
+ * research poster, the APE final presentation (The Eigen Team) and the CAD
+ * final presentation "The Fast Rider!" (Group 6). Originals: source-docs/.
  *
  * Images: wherever you see `art: '…'`, the site draws an illustration from the
  * project's model. To use a real photo instead, put the file in assets/img/
- * and replace `art: '…'` with `src: '../assets/img/your-file.jpg'` (paths in
- * project entries are relative to the /work/ pages; `cover`/`row` images on
- * the home page use 'assets/img/…'). See README → "Adding photos".
+ * and use `src: 'assets/img/your-file.webp'`. Paths are always written from
+ * the site root; pages inside /work/ fix them up automatically. Add
+ * `fit: 'contain'` for charts, tables and renders that must not be cropped.
+ * See README → "Adding photos".
  */
 
 export const PERSON = {
-  name: 'Hillary Adjoa Serwaah Ampong',
+  name: 'Hillary Adjoa Serwah Ampong',
   short: 'Hillary Ampong',
-  headline: ['Hillary', 'Adjoa', 'Serwaah', 'Ampong'],
+  headline: ['Hillary', 'Adjoa', 'Serwah', 'Ampong'],
   role: 'Mechanical Engineering student, Ashesi University',
   email: 'hillaryampong1@gmail.com',
   // The CV lists "hillary.ampong@ahesi.edu.gh" — almost certainly a typo for ashesi.
@@ -128,80 +131,104 @@ export const PROJECTS = [
     index: '02',
     featured: true,
     title: 'Hydrogel Absorption & Mechanics',
-    tagline: 'How much water can a gel hold — and what does that do to its strength?',
+    tagline: 'Is the natural alternative always better?',
     kind: 'Research · Materials',
-    tags: 'Materials research, Statistics, Poster',
-    blurb: 'A three-person study of how hydrogels absorb and retain water, and how that changes their mechanical properties — presented as a research poster funded by Ashesi’s Department of Engineering.',
+    tags: 'Materials research, Compression testing, Statistics',
+    blurb: 'As the Standard Deviants, a team of three, we compared a synthetic (PVA–borax) and a natural (starch-based) hydrogel for water absorption, retention and mechanical strength, with agriculture in mind. Funded by Ashesi’s Department of Engineering.',
     tint: ['#0f2d35', '#071417'],
+    // Source: research poster “Is the natural alternative always better?” (Standard Deviants)
+    cover: { src: 'assets/img/hydrogel/lab.webp', alt: 'Hillary and a teammate preparing hydrogel samples in the lab' },
+    coverHover: { src: 'assets/img/hydrogel/poster.webp' },
     meta: {
       context: 'Ashesi University',
       year: 'Nov – Dec 2024',
       discipline: 'Materials research',
-      areas: ['Absorption', 'Mechanics'],
-      role: ['Team Member', 'Testing + analysis'],
+      areas: ['Absorption & retention', 'Compression testing'],
+      role: ['Team Member', 'Standard Deviants'],
     },
     credits: [
-      { k: 'Team', v: ['Team of three'] },
+      { k: 'Team', v: ['Standard Deviants', '(team of three)'] },
       { k: 'Funded by', v: ['Ashesi Dept. of', 'Engineering'] },
       { k: 'Output', v: ['Research poster'] },
     ],
-    hero: { art: 'exploded', caption: 'Test stack, exploded: frame, platens, swollen sample, load cell.' },
+    hero: { src: 'assets/img/hydrogel/lab.webp', alt: 'Hillary and a teammate preparing hydrogel samples at a lab bench', caption: 'In the lab: preparing the hydrogel samples.' },
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
-        summary: 'Water uptake, retention and mechanical strength.',
+        summary: 'Synthetic vs natural hydrogels: water uptake, retention and strength.',
         body: [
-          'Hydrogels are polymer networks that can soak up many times their own weight in water. That is what makes them useful — and it also changes how they behave under load.',
-          'Our team of three set out to measure both sides: how hydrogels absorb and retain water, and what happens to their mechanical properties as they do. We compared swelling rates and mechanical strength with statistical tests and presented the findings in a research poster funded by Ashesi University’s Department of Engineering.',
+          'Hydrogels have become valuable in agriculture for their ability to absorb and release water many times their weight. They hold water around a plant’s roots and release it, along with fertiliser, over time. But hydrogels vary: natural ones, like those made from starch, are valued for being biodegradable and environmentally friendly, while synthetic ones, like PVA-based hydrogels, offer consistent absorption and retention, as well as customisability.',
+          'Our team, the Standard Deviants, asked whether the natural alternative is always better. We compared the water absorption, retention and mechanical properties of a synthetic and a natural hydrogel, and presented our findings in a research poster funded by Ashesi University’s Department of Engineering.',
+        ],
+        stats: [
+          { v: '2', k: 'hydrogel formulations' },
+          { v: '12.5 mL', k: 'per sample' },
+          { v: '24 h', k: 'drying at 40 °C' },
+          { v: '5%', k: 'significance level' },
         ],
       },
       {
         id: 'see-it-in-action', title: 'See it in Action',
-        summary: 'The experiment, one stage at a time.',
+        summary: 'The poster, the lab, and the science behind it.',
         media: [
-          { art: 'assembled', caption: 'Test stack, assembled' },
-          { art: 'how-it-works', caption: 'Swelling sample' },
-          { art: 'process', caption: 'Mechanical testing' },
-          { art: 'exploded', caption: 'Rig, exploded' },
+          { src: 'assets/img/hydrogel/poster.webp', alt: 'The full research poster', caption: 'The poster: “Is the natural alternative always better?”', fit: 'contain' },
+          { src: 'assets/img/hydrogel/lab.webp', alt: 'Preparing samples in the lab', caption: 'Preparing samples at the bench' },
+          { src: 'assets/img/hydrogel/crosslinking.webp', alt: 'Diagram: water entering a cross-linked polymer to form a hydrogel', caption: 'Water swells a dry cross-linked polymer into a hydrogel', fit: 'contain' },
+          { src: 'assets/img/hydrogel/agriculture.webp', alt: 'Diagram: hydrogels absorbing water and releasing fertiliser in soil', caption: 'Why it matters: absorbing water and releasing fertiliser in soil', fit: 'contain', bg: '#000' },
         ],
       },
       {
         id: 'how-it-works', title: 'Method',
-        summary: 'Track swelling over time, then test under load.',
+        summary: 'Two formulations, dried, soaked, weighed, then compressed.',
         body: [
-          'Absorption and retention were followed over time: how quickly the samples took up water, and how much of it they held on to.',
-          'Mechanical tests then looked at how the swollen material responded to load. Because hydrogels vary from sample to sample, we treated the comparison statistically rather than trusting single readings.',
+          'We hypothesised that the synthetic hydrogel would absorb water faster and in greater amounts per mass, and would be stiffer and tougher than the natural one.',
+          'We prepared six 12.5 mL samples of two formulations: a synthetic hydrogel of 10% PVA and 10% borax (2:1), and a natural one of 15% starch, 10% borax and 5% PVA (2:1:0.5).',
+          'After a 24-hour incubation at 40 °C to dry them, the samples were submerged in equal volumes of water until the first signs of breakdown appeared. Mass measurements tracked each sample’s swelling rate, peak swelling ratio, equilibrium water content (EWC) and water retention capacity (WRC).',
+          'Compression tests then provided stress–strain data for calculating Young’s modulus, resilience, proportional limit and elastic strain limit. We used true stress and true strain, rather than engineering stress and strain, to calculate the elastic moduli, proportional limits and resilience.',
         ],
-        figure: { art: 'how-it-works', caption: 'The sample is the whole story: it swells, then it is tested.' },
+        figure: { src: 'assets/img/hydrogel/crosslinking.webp', alt: 'Polymer cross-linking diagram', caption: 'As the dry, cross-linked polymer absorbs water, the network swells into a hydrogel.', fit: 'contain' },
       },
       {
-        id: 'process', title: 'Analysis & Poster',
-        summary: 'Statistical tests, then one poster.',
+        id: 'process', title: 'Analysis',
+        summary: 'Two-sample t-tests on every property.',
         body: [
-          'We used statistical tests to compare swelling rates and mechanical strength, so that the differences we reported were differences in the material rather than noise in the measurements.',
-          'The results were distilled into a single research poster, funded by the Department of Engineering.',
+          'We used two-sample t-tests at the 5% significance level to look for differences in swelling ratio, water uptake, EWC and WRC between the natural and synthetic hydrogels. The same tests compared their proportional limits, Young’s moduli and resilience.',
         ],
-        gallery: [
-          { art: 'how-it-works', caption: 'Absorption' },
-          { art: 'process', caption: 'Mechanics' },
-          { art: 'assembled', caption: 'Set-up' },
+        gallery: {
+          cols: 2,
+          items: [
+            { src: 'assets/img/hydrogel/fig1-swelling.webp', alt: 'Line chart of swelling ratio over time', caption: 'Figure 1: average swelling ratio of the synthetic and natural samples over time.', fit: 'contain' },
+            { src: 'assets/img/hydrogel/fig2-swelling-uptake.webp', alt: 'Bar chart of peak swelling ratio and water uptake', caption: 'Figure 2: average peak swelling ratio and peak water uptake, synthetic (red) vs natural (blue).', fit: 'contain' },
+            { src: 'assets/img/hydrogel/fig3-retention.webp', alt: 'Bar chart of water retention capacity and equilibrium water content', caption: 'Figure 3: average water retention capacity and equilibrium water content (%), synthetic (red) vs bio-based (blue).', fit: 'contain' },
+            { src: 'assets/img/hydrogel/fig4-mechanical.webp', alt: 'Bar chart of proportional limit, Young’s modulus and resilience', caption: 'Figure 4: average proportional limit, Young’s modulus and resilience (kPa), synthetic (red) vs natural (blue).', fit: 'contain' },
+          ],
+        },
+      },
+      {
+        id: 'reflection', title: 'Findings',
+        summary: 'Synthetic absorbs more; natural is tougher.',
+        body: [
+          'Our statistical tests revealed significant differences in the hydrophilic properties of the natural and synthetic hydrogels. As hypothesised, the synthetic hydrogel had higher peak swelling ratios and swelled faster.',
+          'Contrary to our second hypothesis, the natural hydrogel proved tougher, with a greater elastic modulus, proportional limit and resilience.',
+          'So is the natural alternative always better? It depends on the job. Synthetic hydrogels absorbed water faster and held more, which makes them ideal for water-retention applications; natural hydrogels were mechanically tougher and more durable. These insights can guide hydrogel selection for specific agricultural needs, balancing efficiency and sustainability.',
         ],
       },
       {
-        id: 'reflection', title: 'What I Learned',
-        summary: 'Consistency first; results second.',
-        body: [
-          'Working with a soft, wet, variable material teaches patience: the interesting results only appear once the measurement process is consistent. It was also my first time taking a question all the way to a poster as part of a research team.',
-        ],
-      },
-      {
-        id: 'team', title: 'Team & Tools',
-        summary: 'Three researchers, one poster.',
+        id: 'team', title: 'Team & Credits',
+        summary: 'The Standard Deviants, funded by Ashesi Engineering.',
         facts: [
-          { k: 'My role', v: 'Team member — testing, analysis, poster' },
-          { k: 'Team', v: 'Three students' },
-          { k: 'Methods', v: 'Swelling / retention tests, mechanical tests, statistical comparison' },
+          { k: 'Team: Standard Deviants', v: 'Hillary Adjoa Serwah Ampong, Reuben Kwadwo Kwako Asare Badu, Autumn O’Cannor Gyamfua Essilfie' },
+          { k: 'Funding', v: 'Department of Engineering, Ashesi University, Ghana' },
+          { k: 'Methods', v: 'Swelling and retention tests, compression testing, two-sample t-tests' },
           { k: 'When', v: 'November – December 2024' },
+        ],
+        links: [
+          { href: 'assets/docs/hydrogel-poster.pdf', label: 'Download the research poster (PDF, 1.6 MB)' },
+        ],
+        refs: [
+          'Paggi, U. (2017). Mechanical properties of hydrogels for pillars fabrication and biological applications [Undergraduate thesis, Università degli Studi di Padova].',
+          'Riedo, C., Caldera, F., Poli, T., & Chiantore, O. (n.d.). Poly(vinylalcohol)-borate hydrogels with improved features for the cleaning of cultural heritage surfaces. Heritage Science, 3(1). https://doi.org/10.1186/s40494-015-0053-2',
+          'Song, B., & Sanborn, B. (n.d.). Relationship of compressive stress-strain response of engineering materials obtained at constant engineering and true strain rates. Sandia National Laboratories. SAND2018-1933J.',
         ],
       },
     ],
@@ -294,80 +321,110 @@ export const PROJECTS = [
     index: '04',
     featured: true,
     title: 'Modelling Type 2 Diabetes',
-    tagline: 'Writing a disease as equations — and choosing how to solve them.',
+    tagline: 'Seventeen ODE solvers, one stiff model, and the solver that held up.',
     kind: 'MATLAB · Numerical methods',
-    tags: 'MATLAB, Differential equations, Numerical methods',
-    blurb: 'A group project using MATLAB to model obesity-induced Type 2 diabetes and compare different methods for solving the model’s equations.',
+    tags: 'MATLAB, ODE solvers, Statistical testing',
+    blurb: 'With The Eigen Team, I modelled obesity-induced Type 2 diabetes mellitus in MATLAB, benchmarked 17 ODE solvers against ode15s using statistical tests and error analysis, and found ode23s to be the next best.',
     tint: ['#161a2b', '#090a12'],
+    // Source: APE final presentation “Obesity Induced Type 2 Diabetes Mellitus” (The Eigen Team, 28 April 2025)
+    coverHover: { src: 'assets/img/t2d/insulin-plot.webp' },
     meta: {
-      context: 'Ashesi University',
-      year: '',   // TODO(Hillary): add the semester
+      context: 'Ashesi · APE course',
+      year: 'Apr 2025',
       discipline: 'Mathematical modelling',
-      areas: ['Modelling', 'Numerics'],
-      role: ['Group member', 'MATLAB'],
+      areas: ['ODE modelling', 'Solver benchmarking'],
+      role: ['Team Member', 'The Eigen Team'],
     },
     credits: [
+      { k: 'Team', v: ['The Eigen Team', '(four members)'] },
       { k: 'Built in', v: ['MATLAB'] },
-      { k: 'Topic', v: ['Obesity-induced', 'Type 2 diabetes'] },
-      { k: 'Focus', v: ['Comparing solvers'] },
+      { k: 'Presented', v: ['28 April 2025'] },
     ],
-    hero: { art: 'exploded', caption: 'The model as layers: solver at the base, the quantities it tracks above.' },
+    hero: { src: 'assets/img/t2d/insulin-plot.webp', alt: 'MATLAB plot of insulin concentration over 12 hours', caption: 'Insulin concentration (g/cm³) over a simulated 12 hours, from our MATLAB model.', fit: 'contain' },
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
-        summary: 'A MATLAB model of obesity-induced Type 2 diabetes.',
+        summary: 'A MATLAB model of obesity-induced Type 2 diabetes, and a solver shoot-out.',
         body: [
-          'Type 2 diabetes develops as the body’s handling of glucose and insulin drifts out of balance, and obesity is one of its strongest risk factors.',
-          'In this group project we used MATLAB to model obesity-induced Type 2 diabetes as a system of equations, then compared different methods for solving them.',
+          'Diabetes is a global health challenge, and mathematical modelling of glucose–insulin dynamics can guide better treatments.',
+          'For our APE final project, my team, The Eigen Team, used MATLAB to numerically solve a model of obesity-induced Type 2 diabetes mellitus involving several blood metabolites and hormones. We compared different solvers, then visualised the results through plots and animations.',
+        ],
+        stats: [
+          { v: '17', k: 'ODE solvers compared' },
+          { v: '5', k: 'statistical tests per pair' },
+          { v: '5', k: 'error metrics' },
+          { v: '12 h', k: 'simulated window' },
         ],
       },
       {
         id: 'see-it-in-action', title: 'See it in Action',
-        summary: 'The model, layer by layer.',
+        summary: 'Plots and animated MATLAB figures from the model.',
         media: [
-          { art: 'assembled', caption: 'The model, stacked' },
-          { art: 'how-it-works', caption: 'The coupled quantities' },
-          { art: 'process', caption: 'The solver layer' },
-          { art: 'exploded', caption: 'All layers, separated' },
+          { src: 'assets/img/t2d/insulin-plot.webp', alt: 'Insulin over time', caption: 'Insulin over 12 hours', fit: 'contain' },
+          { src: 'assets/img/t2d/anim-1.webp', alt: 'Animated MATLAB figure, frame', caption: 'Animated solution, variable 1', fit: 'contain' },
+          { src: 'assets/img/t2d/anim-3.webp', alt: 'Animated MATLAB figure, frame', caption: 'Animated solution, variable 2', fit: 'contain' },
+          { src: 'assets/img/t2d/anim-2.webp', alt: 'Animated MATLAB figure, frame', caption: 'Animated solution, variable 3', fit: 'contain' },
         ],
       },
       {
         id: 'how-it-works', title: 'The Model',
-        summary: 'Coupled quantities, driven by obesity.',
+        summary: 'Coupled ODEs for glucose, insulin and more, solved with ode15s.',
         body: [
-          'Models of this kind link quantities such as blood glucose, insulin and the body’s capacity to produce insulin, with obesity acting on the system through insulin resistance.',
-          'Because the equations are coupled, a change in one quantity ripples through the others — which is exactly why they are solved numerically rather than by hand.',
+          'The model is a system of coupled ordinary differential equations. Its parameters describe how glucose moves through the body: a meal source, early elimination, consumption through GLUT-4 and production through GLUT-2. The rates are given per day and converted to hours.',
+          'We set initial values for each quantity the model tracks, including glucose and insulin, and collected them into one initial-state vector. We then simulated a 12-hour window, solved the system with ode15s, and plotted each variable over time.',
         ],
-        figure: { art: 'how-it-works', caption: 'What the model tracks.' },
+        gallery: {
+          cols: 2,
+          items: [
+            { src: 'assets/img/t2d/code-1.webp', alt: 'MATLAB code: parameters and initial conditions', caption: 'Parameters, initial conditions and the 12-hour time span', fit: 'contain' },
+            { src: 'assets/img/t2d/code-2.webp', alt: 'MATLAB code: equations, ode15s call and plotting', caption: 'The ODE system, the ode15s call, and plotting', fit: 'contain' },
+          ],
+        },
       },
       {
         id: 'process', title: 'Comparing Solvers',
-        summary: 'Same model, different numerical methods.',
+        summary: '17 solvers vs ode15s: 5 statistical tests, then 5 error metrics.',
         body: [
-          'We implemented the model in MATLAB and solved it with different numerical methods, comparing how their results and behaviour differed.',
-          'Choosing a method is a trade-off between accuracy, stability and computational cost; seeing those trade-offs play out on a real biological model made them concrete.',
+          'Using ode15s as the reference solution, we compared it with 16 other MATLAB ODE solvers, 17 in total. For each pair we ran five statistical tests: the t-test, the F-test for variances, the Wilcoxon signed-rank test, the Kolmogorov–Smirnov test and the Ansari–Bradley test.',
+          'Wherever a test detected a statistically significant difference, we followed up with five error metrics: mean absolute error (MAE), mean squared error (MSE), root mean squared error (RMSE), maximum absolute error (MaxAE) and mean absolute percentage error (MAPE). MAPE put the solvers into categories, and the average of MSE, MAE, RMSE and MaxAE picked the best.',
+          'The error analysis put those differences in perspective. In the examples below, mean absolute errors were on the order of 10⁻²⁰ and MAPE rounded to 0.0000%: statistically detectable, but numerically tiny.',
         ],
-        gallery: [
-          { art: 'how-it-works', caption: 'Model' },
-          { art: 'process', caption: 'Solvers' },
-          { art: 'assembled', caption: 'Together' },
+        gallery: {
+          cols: 2,
+          items: [
+            { src: 'assets/img/t2d/solver-plan.webp', alt: 'Benchmark, error analysis, pick the best', caption: 'The plan: benchmark against ode15s, analyse errors, pick the best', fit: 'contain' },
+            { src: 'assets/img/t2d/stats-ode23s.webp', alt: 'Statistical test table: ode15s vs ode23s', caption: 'Statistical tests: ode15s vs ode23s', fit: 'contain' },
+            { src: 'assets/img/t2d/stats-ode23t.webp', alt: 'Statistical test table: ode15s vs ode23t', caption: 'Statistical tests: ode15s vs ode23t', fit: 'contain' },
+            { src: 'assets/img/t2d/stats-ode23tb.webp', alt: 'Statistical test table: ode15s vs ode23tb', caption: 'Statistical tests: ode15s vs ode23tb', fit: 'contain' },
+            { src: 'assets/img/t2d/errors-1.webp', alt: 'Error metrics table', caption: 'Error metrics where a difference was detected', fit: 'contain' },
+            { src: 'assets/img/t2d/errors-2.webp', alt: 'Error metrics table', caption: 'Error metrics, a second comparison', fit: 'contain' },
+          ],
+        },
+      },
+      {
+        id: 'reflection', title: 'Findings & Lessons',
+        summary: 'ode23s came second; stiff equations defeat explicit solvers.',
+        body: [
+          'We found ode23s to be the next best solver after our original choice, ode15s, which delivered superior accuracy. Visualisations like phase planes and animations brought the model to life.',
+        ],
+        list: [
+          'Stiffness: the glucose–insulin ODEs are stiff, which causes numerical instability in explicit solvers.',
+          'Solver limits: explicit solvers like Euler and RK4 failed to converge, so implicit solvers like ode15s were necessary.',
+          'Computational cost: the simulations were resource-intensive and slowed MATLAB down on standard hardware.',
+          'Next time: run the simulations on more powerful hardware, such as a high-performance computing cluster.',
+        ],
+        after: [
+          'Looking ahead, integrating real patient data and optimising solvers for real-time use could transform diabetes management.',
         ],
       },
       {
-        id: 'reflection', title: 'What I Learned',
-        summary: 'Engineering is modelling.',
-        body: [
-          'This project sat between mechanical engineering and medicine, and it showed me how much of engineering is really modelling: deciding what to include, writing it down as equations, and checking that the numbers can be trusted.',
-        ],
-      },
-      {
-        id: 'team', title: 'Team & Tools',
-        summary: 'Group project in MATLAB.',
+        id: 'team', title: 'Team & Credits',
+        summary: 'The Eigen Team, April 2025.',
         facts: [
-          { k: 'Format', v: 'Group project' },
-          { k: 'Tools', v: 'MATLAB' },
-          { k: 'Focus', v: 'Modelling + numerical methods' },
-          { k: 'Topic', v: 'Obesity-induced Type 2 diabetes' },
+          { k: 'The Eigen Team', v: 'Maame Kraba Obosu, Hillary Ampong, Jennifer Emefa Agbedor, Ebubechukwu Ikeji' },
+          { k: 'Tools', v: 'MATLAB: ode15s and 16 other ODE solvers' },
+          { k: 'Course', v: 'APE final project, Ashesi University' },
+          { k: 'Presented', v: '28 April 2025' },
         ],
       },
     ],
@@ -378,78 +435,151 @@ export const PROJECTS = [
     index: '05',
     featured: false,
     title: 'Motorcycle System Design',
-    tagline: 'One engine, a dozen parts, and everything has to line up.',
+    tagline: '“The Fast Rider!” A complete motorcycle, modelled part by part in SolidWorks.',
     kind: 'CAD · SolidWorks',
-    tags: 'SolidWorks, Assemblies, Team design',
-    blurb: 'A group design project modelling a motorcycle in SolidWorks. I modelled the engine and its subassembly and worked on integrating it into the full team assembly.',
-    tint: ['#20232a', '#0b0c0f'],
+    tags: 'SolidWorks, Assemblies, Motion study',
+    blurb: 'Group 6’s CAD final project: a complete motorcycle modelled in SolidWorks, from individual parts to five subassemblies, a main assembly and a motion study of the engine. I modelled the engine and its subassembly.',
+    tint: ['#1c2738', '#0a0f16'],
+    // Source: CAD final presentation “The Fast Rider!” (Group 6)
+    cover: { src: 'assets/img/motorcycle/assembly-1.webp', alt: 'The Fast Rider motorcycle, main SolidWorks assembly' },
     meta: {
-      context: 'Ashesi University',
+      context: 'Ashesi · CAD course',
       year: 'Oct – Dec 2024',
       discipline: 'Mechanical design',
-      areas: ['CAD', 'Integration'],
-      role: ['Team Member', 'Engine subassembly'],
+      areas: ['Part modelling', 'Assembly + motion'],
+      role: ['Team Member', 'Engine + subassembly'],
     },
     credits: [
+      { k: 'Team', v: ['Group 6 (six members)'] },
       { k: 'Modelled in', v: ['SolidWorks'] },
-      { k: 'My part', v: ['Engine + subassembly'] },
-      { k: 'Format', v: ['Group design project'] },
+      { k: 'Presented', v: ['19 December'] },
     ],
-    hero: { art: 'exploded', caption: 'Engine subassembly, exploded: crankcase to cylinder head.' },
+    hero: { src: 'assets/img/motorcycle/assembly-1.webp', alt: 'Main assembly of the Fast Rider in SolidWorks', caption: 'The Fast Rider: the main assembly in SolidWorks.', fit: 'contain' },
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
-        summary: 'I modelled the engine for a team motorcycle in SolidWorks.',
+        summary: 'A whole motorcycle in SolidWorks; my part was the engine.',
         body: [
-          'For this group design project we modelled a complete motorcycle in SolidWorks. I was responsible for the engine and its subassembly, and collaborated on system integration during the final team assembly and presentation.',
+          'For our CAD final project, Group 6 designed “The Fast Rider!”, a complete motorcycle modelled in SolidWorks. We built it from individual parts up to subassemblies, a full main assembly, and a motion study of the engine.',
+          'I modelled the engine and its subassembly, and collaborated on system integration during the final team assembly and presentation.',
+          'We pitched the bike as a campus ride service: quick trips to Berekuso and back for students, at 20 cedis a trip, with convenience, speed, affordability and reliability as the selling points.',
+        ],
+        stats: [
+          { v: '16', k: 'named parts, plus engine components' },
+          { v: '5', k: 'subassemblies' },
+          { v: '6', k: 'weeks, 5 Nov – 19 Dec' },
+          { v: '6', k: 'team members' },
         ],
       },
       {
         id: 'see-it-in-action', title: 'See it in Action',
-        summary: 'The engine, assembled and apart.',
+        summary: 'The main assembly and the engine motion study.',
         media: [
-          { art: 'assembled', caption: 'Engine, assembled' },
-          { art: 'how-it-works', caption: 'The moving parts' },
-          { art: 'process', caption: 'The housing parts' },
-          { art: 'exploded', caption: 'Full explode' },
+          { src: 'assets/img/motorcycle/assembly-1.webp', alt: 'Main assembly, side view', caption: 'Main assembly, three-quarter view', fit: 'contain' },
+          { src: 'assets/img/motorcycle/assembly-2.webp', alt: 'Main assembly, front view', caption: 'Main assembly, front view', fit: 'contain' },
+          { src: 'assets/img/motorcycle/motion-engine.webp', alt: 'Motion study of the engine with a transparent block', caption: 'Motion study of the engine', fit: 'contain' },
+          { src: 'assets/img/motorcycle/solidworks-wip.webp', alt: 'SolidWorks window with the motorcycle in progress', caption: 'Work in progress in SolidWorks', fit: 'contain' },
         ],
       },
       {
-        id: 'how-it-works', title: 'How It Works',
-        summary: 'Piston → rod → crank: linear motion to rotation.',
+        id: 'how-it-works', title: 'The Engine',
+        summary: 'Piston, rod, flywheel, valves: the parts I worked on.',
         body: [
-          'An engine is a chain of mechanisms. The piston’s straight-line motion becomes rotation through the connecting rod and crankshaft, while the cylinder and crankcase hold everything in precise alignment.',
-          'Modelling it means getting each of those relationships right — every mate is a claim about how two real parts meet.',
+          'An engine is a chain of mechanisms. The piston’s straight-line motion becomes rotation through the connecting rod and crank, while the valves, gear chain and sprockets keep everything in time, all held in alignment by the engine block.',
+          'Modelling it means getting each of those relationships right, because every mate is a claim about how two real parts meet. The motion study let us check that the engine actually moves the way it should.',
         ],
-        figure: { art: 'how-it-works', caption: 'The slider–crank at the heart of the engine.' },
+        parts: [
+          { src: 'assets/img/motorcycle/piston.webp', label: 'Piston' },
+          { src: 'assets/img/motorcycle/connecting-rod.webp', label: 'Connecting rod' },
+          { src: 'assets/img/motorcycle/valve.webp', label: 'Valve' },
+          { src: 'assets/img/motorcycle/flywheel.webp', label: 'Flywheel' },
+          { src: 'assets/img/motorcycle/gear-chain.webp', label: 'Gear chain' },
+        ],
+        figure: { src: 'assets/img/motorcycle/motion-engine.webp', alt: 'Engine motion study', caption: 'Motion study of the engine: a transparent block shows the moving internals.', fit: 'contain' },
       },
       {
         id: 'process', title: 'Build Process',
-        summary: 'CAD best practice so it all fit together.',
+        summary: 'Parts → subassemblies → main assembly, over six weeks.',
         body: [
-          'I applied CAD best practices — clear references, well-defined sketches and deliberate mates — so parts aligned and stayed compatible within the full motorcycle assembly.',
-          'Integration happened during the final team assembly, where my engine subassembly had to fit together with the parts modelled by the rest of the team.',
+          'We worked in stages: first individual parts and their drawings, then subassemblies, then the full motorcycle.',
         ],
-        gallery: [
-          { art: 'how-it-works', caption: 'Internals' },
-          { art: 'process', caption: 'Housing' },
-          { art: 'assembled', caption: 'Complete' },
+        timeline: [
+          { when: '5 – 16 Nov', what: 'Part making: modelling and drawing every part' },
+          { when: '17 Nov – 2 Dec', what: 'Subassemblies and drawings' },
+          { when: '3 – 7 Dec', what: 'Main assembly of all the subassemblies' },
+          { when: '8 – 18 Dec', what: 'Buffer period: wrapping up and building the slides' },
+          { when: '19 Dec', what: 'Presentation' },
+        ],
+        partsTitle: 'Parts made',
+        parts: [
+          { src: 'assets/img/motorcycle/chassis.webp', label: 'Chassis' },
+          { src: 'assets/img/motorcycle/rim.webp', label: 'Rim' },
+          { src: 'assets/img/motorcycle/tyre.webp', label: 'Tyre' },
+          { src: 'assets/img/motorcycle/disk-brake.webp', label: 'Disk brake' },
+          { src: 'assets/img/motorcycle/exhaust.webp', label: 'Exhaust' },
+          { src: 'assets/img/motorcycle/headlight.webp', label: 'Headlight' },
+          { src: 'assets/img/motorcycle/handlebars.webp', label: 'Handlebars' },
+          { src: 'assets/img/motorcycle/mirror.webp', label: 'Mirror' },
+          { src: 'assets/img/motorcycle/seat.webp', label: 'Seat' },
+          { src: 'assets/img/motorcycle/mudguard.webp', label: 'Mudguard' },
+          { src: 'assets/img/motorcycle/foot-peg.webp', label: 'Foot peg' },
+        ],
+        parts2Title: 'Subassemblies',
+        parts2: [
+          { src: 'assets/img/motorcycle/sub-frame.webp', label: 'Frame' },
+          { src: 'assets/img/motorcycle/sub-wheel.webp', label: 'Wheel' },
+          { src: 'assets/img/motorcycle/sub-engine.webp', label: 'Engine' },
+          { src: 'assets/img/motorcycle/sub-engine-block.webp', label: 'Engine block' },
+          { src: 'assets/img/motorcycle/sub-rear-shock.webp', label: 'Rear shock absorber' },
+        ],
+        tableTitle: 'Key SolidWorks features used',
+        table: {
+          head: ['Feature', 'What we used it for'],
+          rows: [
+            ['Loft and Sweep', 'Creating intricate curves and complex shapes'],
+            ['Extrude Base and Cut', 'Adding or removing material along a straight path'],
+            ['Fillet', 'Rounding edges and transitions for smoothness and aesthetics'],
+            ['Wrap', 'Mapping sketches onto curved surfaces to emboss, deboss or cut'],
+            ['Linear, Circular & Curve Patterns', 'Repeating features along a line, around an axis, or along a curve'],
+            ['Mirror', 'Copying features or bodies symmetrically across a plane'],
+            ['Reference Geometry', 'Planes, axes and points for precise sketching and alignment'],
+            ['Parametric Modeling', 'Precise, parameter-driven design changes'],
+            ['Assembly Mates', 'Standard (coincident, parallel, perpendicular, concentric), advanced (width) and mechanical (gears, cams)'],
+            ['Motion Analysis', 'Testing and simulating the moving parts'],
+          ],
+        },
+      },
+      {
+        id: 'reflection', title: 'Challenges & Lessons',
+        summary: 'No tutorial, no reference parts, and a team to coordinate.',
+        body: [
+          'There was no comprehensive video to follow and no reference for many parts, so we worked from similar models and researched together. We broke complex geometry down into smaller parts, and kept the timeline adjustable when things slipped.',
+        ],
+        table: {
+          head: ['Challenge', 'How we handled it'],
+          rows: [
+            ['No comprehensive video to follow', 'Used similar models as references'],
+            ['Unavailable part references', 'Collaborative research'],
+            ['Timeline disruptions', 'An adjustable timeline'],
+            ['Complex geometries', 'Breaking complex parts down'],
+            ['Team coordination', 'Frequent updates'],
+          ],
+        },
+        after: [
+          'What we took away: scaling mastery, problem-solving, time management, teamwork and communication, more advanced SolidWorks skills, and the habit of always having a backup plan.',
         ],
       },
       {
-        id: 'reflection', title: 'What I Learned',
-        summary: 'A model is only good if it fits with everyone else’s.',
-        body: [
-          'A part that looks right on its own can still fail in the assembly. Designing for integration from the start — shared references, agreed interfaces — is what made the final model come together.',
-        ],
-      },
-      {
-        id: 'team', title: 'Team & Tools',
-        summary: 'Group project, SolidWorks.',
+        id: 'team', title: 'Team & Credits',
+        summary: 'Group 6.',
         facts: [
-          { k: 'My role', v: 'Engine and subassembly; system integration' },
-          { k: 'Tools', v: 'SolidWorks' },
-          { k: 'When', v: 'October – December 2024' },
+          { k: 'Group 6', v: 'Hillary, Sedem, Rachel, Yoofi, Sarah, Roger' },
+          { k: 'My role', v: 'Engine and its subassembly; system integration' },
+          { k: 'Tools', v: 'SolidWorks: parts, drawings, assemblies, motion analysis' },
+          { k: 'Presented', v: '19 December 2024' },
+        ],
+        links: [
+          { href: 'assets/docs/fast-rider-cad-presentation.pdf', label: 'Download the final presentation (PDF, 4.8 MB)' },
         ],
       },
     ],
@@ -554,8 +684,8 @@ export const ABOUT = {
     ['Outside class I serve as a peer coach and a student first responder, and I once moderated Engineering Chat and Chop for the Classes of ’28 and ’29.'],
     ['Some projects I’m proud of: ', ['research on hydrogels', 'hydrogel'], ', leading ', ['Project Film Revival', 'film-revival'], ', and a ', ['MATLAB model of Type 2 diabetes', 't2d-model'], '.'],
   ],
-  // Put a real photo here (e.g. 'assets/img/hillary.jpg') and it replaces the monogram tile in the collage.
-  portrait: null,
+  // Portrait for the About collage (from the APE team slide). Set to null to show the "HA" monogram instead.
+  portrait: 'assets/img/hillary.webp',
 };
 
 export const EXPERIENCE = [

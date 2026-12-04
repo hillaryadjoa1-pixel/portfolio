@@ -3,3 +3,6 @@ _site/
 test-results/
 playwright-report/
 .DS_Store
+
+# original PDFs (the APE deck contains teammates’ photos — keep private)
+source-docs/

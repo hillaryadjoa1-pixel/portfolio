@@ -2,7 +2,7 @@
   "name": "hillary-ampong-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of Hillary Adjoa Serwaah Ampong — static HTML, CSS and vanilla JS.",
+  "description": "Portfolio of Hillary Adjoa Serwah Ampong — static HTML, CSS and vanilla JS.",
   "type": "module",
   "scripts": {
     "pages": "node scripts/generate-pages.mjs",

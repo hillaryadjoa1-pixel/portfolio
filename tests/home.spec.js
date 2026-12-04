@@ -9,8 +9,8 @@ test.describe('home page', () => {
     await settled(page);
     await expect(page).toHaveTitle(/Hillary Ampong/);
     const h1 = page.locator('h1.st-big');
-    await expect(h1).toHaveAttribute('aria-label', 'Hillary Adjoa Serwaah Ampong');
-    await expect(h1.locator('.st-wi')).toHaveText(['Hillary', 'Adjoa', 'Serwaah', 'Ampong']);
+    await expect(h1).toHaveAttribute('aria-label', 'Hillary Adjoa Serwah Ampong');
+    await expect(h1.locator('.st-wi')).toHaveText(['Hillary', 'Adjoa', 'Serwah', 'Ampong']);
     await expect(page.locator('.st-home')).toHaveAttribute('data-phase', 'done');
     expect(errors).toEqual([]);
   });

@@ -9,7 +9,7 @@
  */
 import { PROJECTS, projectBySlug } from './content.js';
 import { MODELS } from './models.js';
-import { imageFor, projectArt } from './art.js';
+import { imageFor, projectArt, asset } from './art.js';
 import { buildExploded } from './exploded.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -18,23 +18,49 @@ const SPY_LINE = 0.35;
 function media(spec, p, aspect, cls = '') {
   const src = imageFor(spec, p, aspect);
   const alt = spec.alt || spec.caption || p.title;
-  return `<div class="media-card ${spec.src ? '' : 'brackets'} ${cls}"><img class="zoomable" src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async" data-cap="${esc(spec.caption || '')}"></div>`;
+  const kind = spec.src ? (spec.fit === 'contain' ? 'contain' : 'photo') : 'brackets';
+  const style = spec.bg ? ` style="--bg:${esc(spec.bg)}"` : '';
+  return `<div class="media-card ${kind} ${cls}"${style}><img class="zoomable" src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async" data-cap="${esc(spec.caption || '')}"></div>`;
 }
 
+const prose = (paras) => `<div class="case-prose">${paras.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+const sub = (t) => (t ? `<h3 class="case-sub">${esc(t)}</h3>` : '');
+const partsGrid = (items, title) => `${sub(title)}<ul class="parts-grid">${items.map((it) =>
+  `<li><figure><div class="part-card"><img class="zoomable" src="${asset(it.src)}" alt="${esc(it.label)}" loading="lazy" decoding="async" data-cap="${esc(it.label)}"></div><figcaption>${esc(it.label)}</figcaption></figure></li>`).join('')}</ul>`;
+
 function readingTime(p) {
-  const text = p.sections.flatMap((s) => [...(s.body || []), ...(s.facts || []).map((f) => f.v)]).join(' ');
-  const glance = (p.sections[0].body || []).join(' ');
+  const words = (s) => [...(s.body || []), ...(s.list || []), ...(s.after || []), ...(s.facts || []).map((f) => f.v)];
+  const text = p.sections.flatMap(words).join(' ');
+  const glance = words(p.sections[0]).join(' ');
   const mins = (t) => Math.max(1, Math.round(t.split(/\s+/).length / 200));
   return { glance: mins(glance), full: Math.max(mins(text), 2) };
 }
 
+/** Each section renders whichever blocks it has, in a fixed reading order. */
 function sectionMarkup(s, p, i) {
   let inner = '';
-  if (s.body) inner += `<div class="case-prose">${s.body.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
+  if (s.body) inner += prose(s.body);
+  if (s.stats) inner += `<dl class="stat-row">${s.stats.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>`;
+  if (s.list) inner += `<ul class="case-list">${s.list.map((t) => {
+    const [head, ...rest] = t.split(': ');
+    return `<li>${rest.length ? `<b>${esc(head)}:</b> ${esc(rest.join(': '))}` : esc(t)}</li>`;
+  }).join('')}</ul>`;
+  if (s.timeline) inner += `<ol class="timeline">${s.timeline.map((t) => `<li><span class="when">${esc(t.when)}</span><span class="what">${esc(t.what)}</span></li>`).join('')}</ol>`;
   if (s.media) inner += `<div class="demo-grid">${s.media.map((m) => `<figure>${media(m, p, 4 / 3)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`;
+  if (s.parts) inner += partsGrid(s.parts, s.partsTitle);
   if (s.figure) inner += `<figure class="case-fig">${media(s.figure, p, 16 / 9)}<figcaption>${esc(s.figure.caption)}</figcaption></figure>`;
-  if (s.gallery) inner += `<div class="gallery">${s.gallery.map((m) => `<figure>${media(m, p, 1)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`;
+  if (s.gallery) {
+    const g = Array.isArray(s.gallery) ? { cols: 3, items: s.gallery } : s.gallery;
+    const aspect = g.cols === 2 ? 4 / 3 : 1;
+    inner += `<div class="gallery" style="--cols:${g.cols}">${g.items.map((m) => `<figure>${media(m, p, aspect)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`;
+  }
+  if (s.parts2) inner += partsGrid(s.parts2, s.parts2Title);
+  if (s.table) inner += `${sub(s.tableTitle)}<div class="case-table-wrap"><table class="case-table"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (s.after) inner += prose(s.after);
   if (s.facts) inner += `<dl class="facts">${s.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>`;
+  if (s.links) inner += `<ul class="case-links">${s.links.map((l) => `<li><a href="${asset(l.href)}" target="_blank" rel="noopener">${esc(l.label)}<span aria-hidden="true"> ↗</span></a></li>`).join('')}</ul>`;
+  if (s.refs) inner += `${sub('References')}<ol class="refs">${s.refs.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>`;
   return `<section class="case-section" id="${s.id}" aria-labelledby="h-${s.id}">
     <h2 id="h-${s.id}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(s.title)}</h2>${inner}</section>`;
 }
@@ -94,7 +120,7 @@ export function renderCase(slug) {
       <p class="case-next-label">Next project</p>
       <a href="${next.slug}.html">
         <div><p class="case-next-name">${esc(next.title)}</p><p class="case-next-desc">${esc(next.tagline)}</p></div>
-        <div class="media-card brackets"><img src="${next.cover?.src || projectArt(next, 'exploded', { aspect: 1.6 })}" alt="${esc(next.title)}" loading="lazy" decoding="async"></div>
+        <div class="media-card ${next.cover ? 'photo' : 'brackets'}"><img src="${next.cover ? asset(next.cover.src) : projectArt(next, 'exploded', { aspect: 1.6 })}" alt="${esc(next.title)}" loading="lazy" decoding="async"></div>
       </a>
     </aside>
   </article>`;

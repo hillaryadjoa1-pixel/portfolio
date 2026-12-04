@@ -159,8 +159,12 @@ export function glyphArt(item) {
   });
 }
 
+/** Content paths are written from the site root; pages in /work/ need "../" in front. */
+const BASE = typeof document !== 'undefined' && document.body?.dataset.page === 'case' ? '../' : '';
+export const asset = (src) => (/^(?:[a-z]+:|\/|\.\.\/)/i.test(src) ? src : BASE + src);
+
 /** Resolve an image source: a real path wins, otherwise draw one at the slot's aspect ratio. */
 export function imageFor(spec, project, aspect) {
-  if (spec && spec.src) return spec.src;
+  if (spec && spec.src) return asset(spec.src);
   return projectArt(project, (spec && spec.art) || 'exploded', { ...spec, aspect });
 }
