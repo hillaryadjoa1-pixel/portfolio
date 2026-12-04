@@ -1,7 +1,7 @@
 /**
  * case.js — builds a case-study page from content.js.
  *
- * Left rail (Amos Cimpean layout): kicker, serif title, meta grid, the
+ * Left rail (Amos Cimpean layout), pinned while the body scrolls: kicker, serif title, meta grid, the
  * Spotify Wheel "On this page" sections as +/− accordions, the exploded view,
  * and credits. The section being read is scroll-spied: its accordion opens and
  * the exploded view follows. Clicking a heading jumps to that section.
@@ -23,13 +23,15 @@ function media(spec, p, aspect, cls = '') {
   return `<div class="media-card ${kind} ${cls}"${style}><img class="zoomable" src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async" data-cap="${esc(spec.caption || '')}"></div>`;
 }
 
+const table = (t) => `${sub(t.title)}<div class="case-table-wrap"><table class="case-table${t.head.length > 3 ? ' pugh' : ''}"><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map((r) => `<tr${r[0] === 'Total' ? ' class="total"' : ''}>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 const prose = (paras) => `<div class="case-prose">${paras.map((t) => `<p>${esc(t)}</p>`).join('')}</div>`;
 const sub = (t) => (t ? `<h3 class="case-sub">${esc(t)}</h3>` : '');
 const partsGrid = (items, title) => `${sub(title)}<ul class="parts-grid">${items.map((it) =>
   `<li><figure><div class="part-card"><img class="zoomable" src="${asset(it.src)}" alt="${esc(it.label)}" loading="lazy" decoding="async" data-cap="${esc(it.label)}"></div><figcaption>${esc(it.label)}</figcaption></figure></li>`).join('')}</ul>`;
 
 function readingTime(p) {
-  const words = (s) => [...(s.body || []), ...(s.list || []), ...(s.after || []), ...(s.facts || []).map((f) => f.v)];
+  const words = (s) => [...(s.body || []), ...(s.list || []), ...(s.after || []), ...(s.tablesIntro ? [s.tablesIntro] : []), ...(s.facts || []).map((f) => f.v)];
   const text = p.sections.flatMap(words).join(' ');
   const glance = words(p.sections[0]).join(' ');
   const mins = (t) => Math.max(1, Math.round(t.split(/\s+/).length / 200));
@@ -48,6 +50,7 @@ function sectionMarkup(s, p, i) {
   if (s.timeline) inner += `<ol class="timeline">${s.timeline.map((t) => `<li><span class="when">${esc(t.when)}</span><span class="what">${esc(t.what)}</span></li>`).join('')}</ol>`;
   if (s.media) inner += `<div class="demo-grid">${s.media.map((m) => `<figure>${media(m, p, 4 / 3)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`;
   if (s.parts) inner += partsGrid(s.parts, s.partsTitle);
+  if (s.code) inner += `<figure class="case-code"><pre><code>${esc(s.code.text)}</code></pre><figcaption>${esc(s.code.caption)}</figcaption></figure>`;
   if (s.figure) inner += `<figure class="case-fig">${media(s.figure, p, 16 / 9)}<figcaption>${esc(s.figure.caption)}</figcaption></figure>`;
   if (s.gallery) {
     const g = Array.isArray(s.gallery) ? { cols: 3, items: s.gallery } : s.gallery;
@@ -55,8 +58,9 @@ function sectionMarkup(s, p, i) {
     inner += `<div class="gallery" style="--cols:${g.cols}">${g.items.map((m) => `<figure>${media(m, p, aspect)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`;
   }
   if (s.parts2) inner += partsGrid(s.parts2, s.parts2Title);
-  if (s.table) inner += `${sub(s.tableTitle)}<div class="case-table-wrap"><table class="case-table"><thead><tr>${s.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
-    <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => (k ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (s.table) inner += table({ title: s.tableTitle, ...s.table });
+  if (s.tablesIntro) inner += prose([s.tablesIntro]);
+  if (s.tables) inner += s.tables.map(table).join('');
   if (s.after) inner += prose(s.after);
   if (s.facts) inner += `<dl class="facts">${s.facts.map((f) => `<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}</dl>`;
   if (s.links) inner += `<ul class="case-links">${s.links.map((l) => `<li><a href="${asset(l.href)}" target="_blank" rel="noopener">${esc(l.label)}<span aria-hidden="true"> ↗</span></a></li>`).join('')}</ul>`;
@@ -89,6 +93,7 @@ export function renderCase(slug) {
         <div style="grid-column: span 2"><dt>Role</dt><dd>${m.role.map((a) => `<span>${esc(a)}</span>`).join('')}</dd></div>
       </div>
     </dl>
+    <div class="case-nav-row">
     <div class="case-toc">
       <p class="case-toc-title">On this page</p>
       ${p.sections.map((s, i) => `
@@ -104,6 +109,7 @@ export function renderCase(slug) {
     <figure class="xv case-xv" aria-label="Exploded view">
       <figcaption><span class="xv-cap">Assembled</span><span class="xv-tag">Illustrative model</span></figcaption>
     </figure>
+    </div>
     <dl class="case-credits">
       ${p.credits.map((c) => `<div class="case-credit"><dt>${esc(c.k)}</dt><dd>${c.v.map((v) => `<span>${esc(v)}</span>`).join('')}</dd></div>`).join('')}
     </dl>
@@ -178,17 +184,61 @@ export function initCase(project) {
   const model = MODELS[project.slug];
   if (fig && model) buildExploded(fig, model);
 
-  // sticky-bottom rail: pin at 112px if it fits, otherwise where its bottom clears the dock
+  // pinned rail: as tall as the window (above the dock, on pages that have one). The exploded view gets
+  // whatever height is left, and the rail gives things up in order until the
+  // model has room: credits (the Team section repeats them), then the second
+  // meta row, then it sets the section list and model side by side.
   const rail = document.querySelector('.case-rail');
   const dock = document.querySelector('[data-dock]');
+  const row = rail.querySelector('.case-nav-row');
+  const toc = rail.querySelector('.case-toc');
+  const panels = [...rail.querySelectorAll('.case-acc-panel')];
+  const MODES = [[], ['no-credits'], ['no-credits', 'compact'], ['no-credits', 'compact', 'split']];
+  const ALL = ['no-credits', 'compact', 'split'];
+  const ENOUGH = 260;   // px of model height we are happy with
+  const outer = (el) => {
+    if (!el || el.offsetParent === null) return 0;
+    const cs = getComputedStyle(el);
+    return el.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+  };
+  const measure = (mode) => {
+    rail.classList.remove(...ALL);
+    rail.classList.add(...mode);
+    // budget the section list as if its tallest panel were open, so the model
+    // keeps one size while the scroll spy opens and closes panels
+    const open = panels.reduce((sum, p) => sum + p.offsetHeight, 0);
+    const tallest = Math.max(0, ...panels.map((p) => p.firstElementChild.scrollHeight));
+    const head = [...rail.children].filter((el) => el !== row).reduce((sum, el) => sum + outer(el), 0);
+    const caption = outer(fig.querySelector('figcaption')) + parseFloat(getComputedStyle(fig).marginTop);
+    const split = mode.includes('split');
+    const height = rail.clientHeight - head - caption - (split ? 0 : outer(toc) - open + tallest);
+    const width = split ? fig.clientWidth : row.clientWidth;
+    const ar = parseFloat(getComputedStyle(fig).getPropertyValue('--xv-ar')) || 0.8;
+    return { mode, height: Math.floor(height), shown: Math.min(height, width / ar) };
+  };
   const fitRail = () => {
-    const dockH = dock && !narrow.matches ? dock.getBoundingClientRect().height : 0;
-    const top = Math.min(112, innerHeight - rail.offsetHeight - dockH - 12);
-    rail.style.setProperty('--rail-top', `${Math.round(top)}px`);
+    if (narrow.matches) { rail.classList.remove(...ALL); fig?.style.removeProperty('--xv-h'); return; }
+    const dockH = dock ? dock.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--rail-bottom', `${Math.round(dockH + 24)}px`);
+    if (!fig) return;
+    const options = MODES.map(measure);
+    const pick = options.find((o) => o.shown >= ENOUGH) || options.reduce((a, b) => (b.shown > a.shown ? b : a));
+    rail.classList.remove(...ALL);
+    rail.classList.add(...pick.mode);
+    fig.style.setProperty('--xv-h', `${Math.max(160, Math.min(620, pick.height))}px`);
   };
   addEventListener('resize', fitRail);
-  new ResizeObserver(fitRail).observe(rail);
+  document.fonts?.ready.then(fitRail);
   fitRail();
+
+  // if the rail has to scroll (very short windows), keep the current section in view
+  addEventListener('scroll', () => {
+    if (rail.scrollHeight <= rail.clientHeight + 1) return;
+    const cur = rail.querySelector('.case-acc-item.current');
+    if (!cur) return;
+    const r = cur.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    if (r.top < rr.top || r.bottom > rr.bottom) rail.scrollTo({ top: rail.scrollTop + (r.top - rr.top) - 24, behavior: 'smooth' });
+  }, { passive: true });
 
   initLightbox();
 }

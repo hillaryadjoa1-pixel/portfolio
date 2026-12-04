@@ -1,7 +1,7 @@
 /**
  * iso.js — a tiny isometric SVG renderer.
  *
- * Draws boxes, open trays, cylinders (along x, y or z) and spheres in a 30°
+ * Draws boxes, open trays, cylinders (along x, y or z), cones, fins and spheres in a 30°
  * isometric projection, with simple three-tone shading. It powers both the
  * exploded views on case pages and the generated cover artwork, so every
  * illustration on the site shares one visual language.
@@ -140,6 +140,34 @@ export function cyl(pen, { x = 0, y = 0, z = 0, r, h, c, axis = 'z', hole, o }) 
   if (hole) pen.poly(ring(end[0], end[1], end[2], hole, axis), shade(c, -0.45), edge(c));
 }
 
+/** Vertical frustum / cone: bottom radius r, top radius r2 (0 for a point), sitting on z. */
+export function cone(pen, { x = 0, y = 0, z = 0, r, r2: top = 0, h, c, o }) {
+  const e = edge(c) + ' ' + op(o);
+  const a = ring(x, y, z, r, 'z');
+  const b = top > 0 ? ring(x, y, z + h, top, 'z') : [P(x, y, z + h)];
+  const gid = nextId('g');
+  const [sx0] = P(x - r * 1.4, y + r * 1.4, z), [sx1] = P(x + r * 1.4, y - r * 1.4, z);
+  pen.defs.push(
+    `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${r2(sx0)}" x2="${r2(sx1)}" y1="0" y2="0">` +
+    `<stop offset="0" stop-color="${shade(c, -0.05)}"/><stop offset="0.55" stop-color="${shade(c, 0.12)}"/><stop offset="1" stop-color="${shade(c, -0.3)}"/></linearGradient>`
+  );
+  pen.poly(hull(a.concat(b)), `url(#${gid})`, e);
+  if (top > 0) pen.poly(b, shade(c, 0.2), e);
+}
+
+/**
+ * A fin in the radial plane at `angle` degrees around a vertical body axis
+ * through (x, y): root along radius r from z to z + root, tip at radius r + span
+ * from z + sweep to z + sweep + tip.
+ */
+export function fin(pen, { x = 0, y = 0, z = 0, r, span, root, tip, sweep = 0, angle, c }) {
+  const t = (angle * Math.PI) / 180, ux = Math.cos(t), uy = Math.sin(t);
+  const at = (rad, zz) => P(x + ux * rad, y + uy * rad, zz);
+  // faces turned toward the viewer (+x, +y) read lighter
+  const facing = Math.abs(ux - uy) / Math.SQRT2;
+  pen.poly([at(r, z), at(r, z + root), at(r + span, z + sweep + tip), at(r + span, z + sweep)], shade(c, 0.12 - 0.3 * (1 - facing)), edge(c));
+}
+
 /** Shaded sphere centred at (x, y, z). */
 export function sphere(pen, { x = 0, y = 0, z = 0, r, c, o }) {
   const [cx, cy] = P(x, y, z);
@@ -173,7 +201,7 @@ export function label(pen, { x = 0, y = 0, z = 0, text, side = 'r', reach = 70 }
   );
 }
 
-const PRIMS = { box, tray, cyl, sphere, topText, label };
+const PRIMS = { box, tray, cyl, cone, fin, sphere, topText, label };
 
 /** Draw a list of shape specs ({ k: 'box', ...opts }) with an optional z lift. */
 export function drawShapes(pen, shapes, dz = 0) {

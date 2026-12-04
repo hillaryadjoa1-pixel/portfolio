@@ -57,7 +57,6 @@ const shell = (p) => `<!doctype html>
     <main id="main" class="case" data-render="case" tabindex="-1">
       <noscript><p>${esc(p.title)} — ${esc(p.blurb)}</p></noscript>
     </main>
-    <div data-render="dock"></div>
   </div>
   <div data-render="footer"></div>
 </body>

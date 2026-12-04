@@ -33,7 +33,7 @@ Each reference site was reverse-engineered from its production source (HTML, CSS
 
 | Feature | Reference | How it works here |
 |---|---|---|
-| **Navigation**: centred pill of icon tabs; the active tab expands to show its label; scroll-spy; click outside collapses; left side-rail bars; theme toggle | andrewquarcoo.pages.dev | `assets/js/nav.js`, `assets/css/nav.css`. Same easing (`cubic-bezier(.16,1,.3,1)`), same 0 → 200px label reveal. |
+| **Navigation**: centred pill of icon tabs; the active tab expands to show its label; scroll-spy; click outside collapses; theme toggle | andrewquarcoo.pages.dev | `assets/js/nav.js`, `assets/css/nav.css`. Same easing (`cubic-bezier(.16,1,.3,1)`), same 0 → 200px label reveal. |
 | **Loading animation**: the name's words fill the screen stacked, rise out of masks, then scale and slide into the one-line headline. Plays once per session. | lucaslima.design | `assets/js/intro.js`. The original's phase machine (`idle → go → run → done`) and timings, generalised from 3 words to 4. The headline is auto-fitted to the line width. |
 | **Hero**: big uppercase name and a word-by-word blurred lede. The email (left), "design and code" tag (right) and expertise list were removed as asked. | lucaslima.design | `index.html`, `assets/css/home.css` |
 | **Interactive dot grid** background | lucaslima.design | `assets/js/dots.js` (original constants) |
@@ -43,7 +43,7 @@ Each reference site was reverse-engineered from its production source (HTML, CSS
 | **Selected work cards**: after a short hover dwell the image slides left, each title word flies to its measured spot, and the tags and description fade in | slsh.studio | `assets/js/works.js`, `assets/css/works.css`. Same intent (160ms) and dwell (60ms) defaults, `--dx/--dy` word measurement and easing. |
 | **Sunrise dock**: a huge page-coloured ellipse whose top sits sticky at the viewport bottom with a yellow halo behind it. Full at the top, flattens to 80% while you read, rises again before the footer. The CTA pill persists. | diabrowser.com | `assets/js/dock.js`, `assets/css/dock.css`. Dia's exact formulas: `t = min(y/200, (end−y)/300)`, `arc = 1−0.2t`, `pill = 1−0.15t`, halo 0.7→0 over 0–180px with spring parallax. |
 | **Footer**: mono uppercase link columns, a circle mark and a staggered reveal at 25% visibility. The mark "acts": rings draw in, the tick ring turns with scroll and the inner rings lean toward the cursor. | diabrowser.com | `assets/js/chrome.js`, `assets/js/dock.js` |
-| **Case-study layout**: sticky left rail (kicker, serif title, meta grid, `+/−` accordions, credits) beside rounded media cards with corner brackets | amoscimpean.com/work/marble-imaging | `assets/js/case.js`, `assets/css/case.css`. The rail is "sticky-bottom", so on short screens the section list and exploded view stay visible. |
+| **Case-study layout**: a left rail (kicker, serif title, meta grid, `+/−` accordions, exploded view, credits) pinned for the whole read while only the right-hand media column scrolls; no dock on case pages | amoscimpean.com/work/marble-imaging | `assets/js/case.js`, `assets/css/case.css`. The rail fills the window height and gives things up in order so the exploded view always fits: credits, then the second meta row, then it sets the section list and model side by side. |
 | **Section structure + left-rail sections**: At a Glance → See it in Action → How It Works → Build Process → What I Learned → Team & Tools, moved into the left rail as scroll-spied `+/−` accordions | ryan01989.github.io/spotifyWheel | `assets/js/case.js` |
 | **Exploded view**: highlights the parts for the section being read; dims and ghosts the rest and steps them away; dissolves to the assembled device | ryan01989.github.io/spotifyWheel | `assets/js/exploded.js` (same GAP/LIFT/spy-line constants and two-step dissolve), `assets/css/exploded.css`. Parts are drawn as isometric SVG by `assets/js/iso.js` from `assets/js/models.js`. |
 
@@ -79,14 +79,16 @@ The hydrogel, T2D and motorcycle case studies come from Hillary's own material:
 | Research poster, *Is the natural alternative always better?* (Standard Deviants) | Hydrogel: method, results, figures 1–4, lab photo, diagrams, references. Published as `assets/docs/hydrogel-poster.pdf`. |
 | APE final presentation, *Obesity Induced Type 2 Diabetes Mellitus* (The Eigen Team, 28 Apr 2025) | T2D: model, solver benchmark, statistical and error tables, plots, lessons. Hillary's portrait (About page). |
 | CAD final presentation, *The Fast Rider!* (Group 6) | Motorcycle: parts and subassembly renders, timeline, SolidWorks features, challenges, assembly and motion study. Published as `assets/docs/fast-rider-cad-presentation.pdf`. |
+| *African Union Project Shuttle Report* (Team 6, ENGR112, 19 Apr 2024), plus the team's Arduino sketches, Proteus project and SolidWorks files | Shuttle: the AU brief, specifications, 7-stage design cycle, all five Pugh charts (re-typed as tables; a test re-checks every total), electronics, a code excerpt, challenges and lessons; the sketch, the low-fidelity prototype, the PCB layout, the Proteus simulation and a cropped photo of the built shuttle. |
 
-The originals live in `source-docs/`, which is **git-ignored**. The APE deck contains teammates' personal photos, so it is never published. Images were extracted at full resolution with `pdfimages` and re-encoded to WebP. Canva placeholder charts ("Item 1–5") and stock photos in the decks were deliberately left out.
+The originals live in `source-docs/` and `Shuttle report files. Team 6/`, both **git-ignored**. The APE deck contains teammates' personal photos and the shuttle report lists student ID numbers, so neither is ever published (a test checks that no 8-digit ID reaches the shuttle page). The shuttle photo is cropped from a team photo, with the edge of a teammate's face blurred. The SolidWorks files use the post-2015 format, so they can't be rendered without SolidWorks, and the shuttle's exploded view is drawn from the report's dimensions instead. Images were extracted at full resolution with `pdfimages` and re-encoded to WebP. Canva placeholder charts ("Item 1–5") and stock photos in the decks were deliberately left out.
 
 ### Things to confirm with Hillary
 - **GCAA internship dates.** Not on the CV, so the row shows none.
 - **Ashesi email.** The CV says `@ahesi.edu.gh`; the site uses `@ashesi.edu.gh`.
 - **Project Film Revival.** What problem it tackled, the MVP itself, team and dates. The copy stays general until then, and the images are illustrations.
-- **Korra Smart Water Sensor and Engineering Shuttle.** Photos or CAD screenshots would replace the illustrations.
+- **Korra Smart Water Sensor.** Photos or CAD screenshots would replace the illustrations.
+- **Shuttle.** SolidWorks screenshots (from `Exploded view.SLDASM` or `Drawing.SLDDRW`) would be a great addition. The pressure-sensor Pugh chart says "MS6511", but its reference is the MS5611, so the site uses MS5611.
 - **"APE".** The course is named as in the deck; the full course name could be added.
 - **Motorcycle challenges table.** The deck lists challenges and solutions as two columns; the site pairs each challenge with its most likely solution.
 - **Teammates.** Names appear as they do on the poster and slides. Only Hillary's photo is used.
@@ -122,7 +124,7 @@ work/<slug>.html           case-study shells (generated by npm run pages)
 404.html                   self-contained not-found page
 assets/css/
   base.css                 tokens (light/dark), reset, entrance helpers
-  nav.css                  Andrew-style nav, side rail, theme toggle
+  nav.css                  Andrew-style nav, theme toggle
   home.css                 hero, intro, section heads, rows, row preview
   works.css                slsh-style work cards
   dock.css                 Dia sunrise dock + footer

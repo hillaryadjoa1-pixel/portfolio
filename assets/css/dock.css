@@ -152,6 +152,7 @@
 }
 /* the arc's ellipse hangs 100px below the dock (as on Dia), so clear it */
 @media (min-width: 800px) { .site-footer { padding-top: 132px; } }
+body[data-page="case"] .site-footer { padding-top: 72px; border-top: 1px solid var(--rule); margin-top: 0; }
 
 /* closing line above the dock (Dia: "Ready for a better day?") */
 .closing {

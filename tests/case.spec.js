@@ -11,7 +11,7 @@ for (const slug of SLUGS) {
     await expect(page.locator('.case-section')).toHaveCount(6);
     await expect(page.locator('.xv .xv-layer').first()).toBeAttached();
     await expect(page.locator('.tab-button[data-tab="1"]')).toHaveClass(/active/);   // "Work" stays open
-    await expect(page.locator('.dock-pill')).toHaveText(/Close/);
+    await expect(page.locator('[data-dock], .dock-pill')).toHaveCount(0);   // no Close button / next-project dock
     // every image is a real, decodable picture (decoded fresh, so lazy loading can't stall this)
     const broken = await page.evaluate(() => Promise.all([...document.images].map((img) => new Promise((resolve) => {
       const probe = new Image();
@@ -51,14 +51,66 @@ test.describe('case rail (Amos layout + Spotify Wheel sections)', () => {
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('rail stays in view while reading (sticky-bottom)', async ({ page }) => {
-    await page.goto('work/motorcycle.html');
+  for (const slug of SLUGS) {
+    test(`"${slug}": the left rail stays put while only the right side scrolls`, async ({ page }) => {
+      await page.goto(`work/${slug}.html`);
+      await settled(page);
+      await page.waitForTimeout(1000);   // entrance animations
+      const at = async () => ({
+        rail: (await page.locator('.case-rail').boundingBox()).y,
+        title: (await page.locator('.case-title').boundingBox()).y,
+        body: (await page.locator('.case-hero').boundingBox()).y,
+      });
+      const before = await at();
+      // scroll within the case study itself (past its end the footer arrives and the rail leaves with the page)
+      const end = await page.evaluate(() => document.querySelector('.case').getBoundingClientRect().bottom + scrollY - innerHeight);
+      for (const y of [0.2, 0.55, 0.95].map((f) => Math.round(end * f))) {
+        await page.evaluate((v) => scrollTo(0, v), y);
+        await page.waitForTimeout(500);
+        const now = await at();
+        expect(now.rail).toBeCloseTo(before.rail, 0);
+        expect(now.title).toBeCloseTo(before.title, 0);
+        expect(now.body).toBeLessThan(before.body - Math.min(300, y / 2));
+      }
+      // the model is fully visible in the window, whichever rail layout fits
+      const windowBottom = page.viewportSize().height;
+      const xv = await page.locator('.case-xv .xv-stage').boundingBox();
+      expect(xv.height).toBeGreaterThan(150);
+      expect(xv.y).toBeGreaterThan(0);
+      expect(xv.y + xv.height).toBeLessThanOrEqual(windowBottom + 2);
+      if (await page.locator('.case-credits').isVisible()) {
+        const credits = await page.locator('.case-credits').boundingBox();
+        expect(credits.y + credits.height).toBeLessThanOrEqual(windowBottom + 2);
+      }
+    });
+  }
+
+  test('the rail adapts to the window: full on tall screens, condensed on short ones', async ({ browser }) => {
+    for (const [h, keepsCredits] of [[1500, true], [700, false]]) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: h } });
+      await page.goto('work/korra.html');
+      await settled(page);
+      await page.waitForTimeout(600);
+      expect(await page.locator('.case-credits').isVisible()).toBe(keepsCredits);
+      const xv = await page.locator('.case-xv .xv-stage').boundingBox();
+      const windowBottom = h;
+      expect(xv.height).toBeGreaterThan(150);
+      expect(xv.y + xv.height).toBeLessThanOrEqual(windowBottom + 2);
+      await page.close();
+    }
+  });
+
+  test('the exploded view keeps one size while the scroll spy opens and closes sections', async ({ page }) => {
+    await page.goto('work/hydrogel.html');
     await settled(page);
-    await page.evaluate(() => scrollTo(0, 1800));
-    await page.waitForTimeout(300);
-    const xv = await page.locator('.case-xv .xv-stage').boundingBox();
-    expect(xv.y).toBeGreaterThan(0);
-    expect(xv.y + xv.height).toBeLessThan(900);
+    const size = () => page.locator('.case-xv .xv-stage').evaluate((el) => Math.round(el.getBoundingClientRect().width));
+    await page.waitForTimeout(800);
+    const first = await size();
+    for (const id of ['how-it-works', 'process', 'team']) {
+      await page.evaluate((i) => { const el = document.getElementById(i); scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); }, id);
+      await page.waitForTimeout(700);
+      expect(await size()).toBe(first);
+    }
   });
 });
 
@@ -89,12 +141,11 @@ test.describe('exploded view (Spotify Wheel rig)', () => {
     expect(ty).toBeLessThan(0);     // moved up, out of the way
   });
 
-  test('Close returns to the work section of the home page', async ({ page }) => {
+  test('the end of a case study offers the next project (there is no Close dock)', async ({ page }) => {
     await page.goto('work/t2d-model.html');
     await settled(page);
-    await page.locator('.dock-pill').click();
-    await expect(page).toHaveURL(/index\.html#work$/);
-    await expect.poll(() => page.evaluate(() => document.getElementById('work').getBoundingClientRect().top)).toBeLessThan(250);
+    await page.locator('.case-next a').click();
+    await expect(page).toHaveURL(/work\/motorcycle\.html$/);
   });
 });
 
@@ -155,5 +206,51 @@ test.describe('real project material (from the PDFs)', () => {
     await page.goto('about.html');
     await settled(page);
     await expect(page.locator('.collage img[src="assets/img/hillary.webp"]')).toHaveCount(1);
+  });
+});
+
+test.describe('AU Panther Shuttle (from the Team 6 report)', () => {
+  test('brief, stats, code excerpt, Pugh charts and honest challenges', async ({ page }) => {
+    await page.goto('work/shuttle.html');
+    await settled(page);
+    await expect(page.locator('.case-kicker')).toHaveText('African Union Panther Shuttle');
+    await expect(page.locator('#at-a-glance .stat-row')).toContainText('250 ft');
+    await expect(page.locator('#how-it-works .case-code code')).toContainText("wing1.write(X);");
+    await expect(page.locator('#process .timeline li')).toHaveCount(7);
+    await expect(page.locator('#process .case-table.pugh')).toHaveCount(5);
+    await expect(page.locator('#reflection .case-list li')).toHaveCount(6);
+    await expect(page.locator('#team')).toContainText('Ayishatu Mohammed');
+    // student ID numbers from the report must never reach the page
+    expect(await page.locator('body').innerText()).not.toMatch(/\b\d{8}\b/);
+  });
+
+  test('every Pugh-chart total equals the weighted sum of its scores', async ({ page }) => {
+    await page.goto('work/shuttle.html');
+    await settled(page);
+    const tables = await page.locator('.case-table.pugh').evaluateAll((ts) => ts.map((t) =>
+      [...t.querySelectorAll('tbody tr')].map((tr) => [...tr.children].map((c) => c.textContent.trim()))));
+    const num = (s) => Number(s.replace('−', '-').replace('+', ''));
+    for (const rows of tables) {
+      const body = rows.filter((r) => r[0] !== 'Total');
+      const total = rows.find((r) => r[0] === 'Total');
+      for (let col = 2; col < total.length; col++) {
+        const sum = body.reduce((acc, r) => acc + num(r[1]) * num(r[col]), 0);
+        expect(sum, `${rows[0][0]}… column ${col}`).toBe(num(total[col]));
+      }
+    }
+  });
+
+  test('exploded rocket: assembled at the top, electronics in How It Works, hatch in Challenges', async ({ page }) => {
+    await page.goto('work/shuttle.html');
+    await settled(page);
+    const fig = page.locator('.case-xv');
+    await expect(fig).toHaveClass(/is-assembled/);
+    const go = (id) => page.evaluate((i) => { const el = document.getElementById(i); scrollTo(0, el.getBoundingClientRect().top + scrollY - 100); }, id);
+    await go('how-it-works');
+    await expect(fig.locator('[data-part="electronics"]')).toHaveAttribute('data-role', 'primary');
+    await expect(fig.locator('[data-part="nose"]')).toHaveAttribute('data-role', 'dim');
+    await go('reflection');
+    await expect(fig.locator('[data-part="hatch"]')).toHaveAttribute('data-role', 'primary');
+    await expect(fig.locator('[data-part="hatch"]')).toHaveAttribute('data-lift', '');
   });
 });

@@ -28,9 +28,10 @@ function reveal() {
   els.forEach((el) => io.observe(el));
 }
 
+/** Nav, footer, and — on pages that have one — the sunrise dock with its CTA. */
 function chrome(cta) {
   document.querySelector('[data-render="nav"]').outerHTML = navMarkup(base, page);
-  document.querySelector('[data-render="dock"]').outerHTML = dockMarkup(cta);
+  if (cta) document.querySelector('[data-render="dock"]').outerHTML = dockMarkup(cta);
   document.querySelector('[data-render="footer"]').outerHTML = footerMarkup(base);
 }
 
@@ -44,12 +45,8 @@ if (page === 'home') {
 } else if (page === 'case') {
   const slug = body.dataset.project;
   const p = projectBySlug(slug);
-  const next = renderCase(slug)?.next;
-  chrome({
-    href: '../index.html#work',
-    label: 'Close',
-    note: next ? `Next: <a href="${next.slug}.html">${next.title} →</a>` : '',
-  });
+  renderCase(slug);
+  chrome();   // case studies have no dock: the left rail stays put, only the body scrolls
   if (p) initCase(p);
 }
 

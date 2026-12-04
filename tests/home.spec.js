@@ -83,10 +83,15 @@ test.describe('navigation (Andrew Quarcoo pattern)', () => {
     await expect(page.locator('.tab-button[data-tab="0"]')).toHaveClass(/active/);
     await page.evaluate(() => document.getElementById('work').scrollIntoView());
     await expect(page.locator('.tab-button[data-tab="1"]')).toHaveClass(/active/);
-    await page.evaluate(() => document.getElementById('builds').scrollIntoView());
-    await expect(page.locator('.side-rail button[data-target="builds"]')).toHaveAttribute('aria-current', 'true');
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await expect(page.locator('.tab-button[data-tab="3"]')).toHaveClass(/active/);
+  });
+
+  test('there is no side rail', async ({ page }) => {
+    await skipIntro(page);
+    await page.goto('./');
+    await settled(page);
+    await expect(page.locator('.side-rail')).toHaveCount(0);
   });
 
   test('nav pill is centred (no transform clash with the entrance animation)', async ({ page }) => {
@@ -96,6 +101,15 @@ test.describe('navigation (Andrew Quarcoo pattern)', () => {
     await page.waitForTimeout(900);
     const r = await page.locator('.site-nav').boundingBox();
     expect(Math.abs(r.x + r.width / 2 - 720)).toBeLessThan(3);
+  });
+
+  test('theme toggle is the last item in the nav pill and never expands', async ({ page }) => {
+    await skipIntro(page);
+    await page.goto('./');
+    await settled(page);
+    await expect(page.locator('.expandable-tabs > :last-child')).toHaveClass(/theme-toggle/);
+    await page.locator('.theme-toggle').click();
+    await expect(page.locator('.theme-toggle')).not.toHaveClass(/active/);
   });
 
   test('theme toggle switches and persists', async ({ page }) => {

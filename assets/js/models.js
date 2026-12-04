@@ -269,50 +269,67 @@ export const MODELS = {
   },
 
   /* -------------------------------------------------------------- Shuttle */
+  // African Union Panther Shuttle (Team 6): proportions from the report —
+  // 70 cm × 6 cm PVC body, three servo-driven dynamic fins 120° apart at the
+  // base, two static fins near the top, 3D-printed nose and base.
   shuttle: {
     parts: [
-      { name: 'wheels-back', ez: 0, shapes: [
-        { k: 'cyl', axis: 'y', x: -58, y: -60, z: 18, r: 18, h: 11, c: '#26282b' },
-        { k: 'cyl', axis: 'y', x: -58, y: -49, z: 18, r: 8, h: 1, c: '#b8bcc1' },
-        { k: 'cyl', axis: 'y', x: 58, y: -60, z: 18, r: 18, h: 11, c: '#26282b' },
-        { k: 'cyl', axis: 'y', x: 58, y: -49, z: 18, r: 8, h: 1, c: '#b8bcc1' },
+      { name: 'fuel', ez: 0, shapes: [
+        { k: 'cyl', z: 0, r: 9, h: 24, c: '#c8423a' },
+        { k: 'label', x: 9, y: 0, z: 10, text: 'Fuel tube (small PVC)', reach: 96 },
       ] },
-      { name: 'chassis', ez: 56, shapes: [
-        { k: 'box', z: 12, w: 192, d: 98, h: 6, c: '#3c424a' },
-        { k: 'label', x: 96, y: 0, z: 15, text: 'Chassis plate', reach: 34 },
+      { name: 'dfin-rear', ez: 22, shapes: [
+        { k: 'fin', z: 24, r: 17, span: 24, root: 34, tip: 14, sweep: -8, angle: 255, c: '#f2c418' },
       ] },
-      { name: 'motor', ez: 96, shapes: [
-        { k: 'box', x: -42, y: 0, z: 18, w: 36, d: 30, h: 22, c: '#b84a3a' },
-        { k: 'cyl', axis: 'y', x: -42, y: 15, z: 29, r: 3, h: 10, c: '#c4c9cf' },
-        { k: 'box', x: 0, y: 0, z: 18, w: 30, d: 44, h: 14, c: '#2a2f36' },
-        { k: 'label', x: -24, y: 0, z: 34, text: 'Drive + battery', reach: 150 },
+      { name: 'base', ez: 22, shapes: [
+        { k: 'cyl', z: 24, r: 17, h: 26, c: '#f2c418' },
+        { k: 'box', x: 12, y: 8, z: 32, w: 4, d: 8, h: 10, c: '#1c1d20' },
+        { k: 'label', x: 17, y: 0, z: 40, text: '3D-printed base', reach: 92 },
       ] },
-      { name: 'brackets', ez: 132, shapes: [
-        { k: 'box', x: 48, y: -26, z: 18, w: 22, d: 14, h: 16, c: '#ef7d3c' },
-        { k: 'box', x: 48, y: 26, z: 18, w: 22, d: 14, h: 16, c: '#ef7d3c' },
-        { k: 'box', x: 74, y: 0, z: 18, w: 12, d: 64, h: 8, c: '#ef7d3c' },
-        { k: 'label', x: 80, y: 0, z: 26, text: '3D-printed parts', reach: 50 },
+      { name: 'dfins', ez: 22, shapes: [
+        { k: 'fin', z: 24, r: 17, span: 24, root: 34, tip: 14, sweep: -8, angle: 135, c: '#f2c418' },
+        { k: 'fin', z: 24, r: 17, span: 24, root: 34, tip: 14, sweep: -8, angle: 15, c: '#f2c418' },
+        { k: 'label', x: 39, y: 10, z: 26, text: 'Dynamic fins ×3', reach: 60 },
       ] },
-      { name: 'body', ez: 182, shapes: [
-        { k: 'box', z: 24, w: 182, d: 94, h: 32, c: '#e8e5de' },
-        { k: 'box', x: 8, z: 56, w: 92, d: 78, h: 24, c: '#f1efe9' },
-        { k: 'box', x: 8, z: 80, w: 74, d: 62, h: 1, c: '#2b3440' },
-        { k: 'label', x: 91, y: 0, z: 40, text: 'Body shell', reach: 40 },
+      { name: 'servos', ez: 46, shapes: [
+        ...[255, 15, 135].map((a) => ({ k: 'box', x: Math.cos((a * Math.PI) / 180) * 9, y: Math.sin((a * Math.PI) / 180) * 9, z: 34, w: 8, d: 8, h: 10, c: '#2f6fd6' })),
+        { k: 'label', x: 13, y: 3, z: 40, text: 'MG90S servos ×3', reach: 84 },
       ] },
-      { name: 'wheels-front', ez: 0, shapes: [
-        { k: 'cyl', axis: 'y', x: -58, y: 49, z: 18, r: 18, h: 11, c: '#26282b' },
-        { k: 'cyl', axis: 'y', x: -58, y: 60, z: 18, r: 8, h: 1, c: '#b8bcc1' },
-        { k: 'cyl', axis: 'y', x: 58, y: 49, z: 18, r: 18, h: 11, c: '#26282b' },
-        { k: 'cyl', axis: 'y', x: 58, y: 60, z: 18, r: 8, h: 1, c: '#b8bcc1' },
+      { name: 'body', ez: 70, shapes: [
+        { k: 'cyl', z: 50, r: 16, h: 150, c: '#8f9399' },
+        { k: 'cyl', z: 50, r: 16.4, h: 8, c: '#c8423a' },
+        { k: 'box', x: 12, y: 12, z: 150, w: 2, d: 6, h: 8, c: '#1c1d20' },
+        { k: 'label', x: 16, y: 0, z: 120, text: 'PVC body · 70 × 6 cm', reach: 82 },
+      ] },
+      { name: 'sfins', ez: 70, shapes: [
+        { k: 'fin', z: 160, r: 16, span: 11, root: 24, tip: 10, sweep: 6, angle: 135, c: '#d4d7db' },
+        { k: 'fin', z: 160, r: 16, span: 11, root: 24, tip: 10, sweep: 6, angle: 315, c: '#d4d7db' },
+        { k: 'label', x: 19, y: -19, z: 170, text: 'Static fins ×2 (laser-cut)', reach: 54 },
+      ] },
+      { name: 'electronics', ez: 182, shapes: [
+        { k: 'box', z: 90, w: 10, d: 26, h: 44, c: '#1f6b3a', top: '#2c8a4d' },
+        { k: 'box', x: 6, y: 0, z: 118, w: 3, d: 12, h: 10, c: '#c9ccd1' },
+        { k: 'label', x: 6, y: 6, z: 110, text: 'Custom PCB · ATmega328P + MPU6050 + GPS', reach: 64 },
+      ] },
+      { name: 'hatch', ez: 162, shapes: [
+        { k: 'box', z: 160, w: 9, d: 12, h: 10, c: '#2f6fd6' },
+        { k: 'cyl', z: 170, r: 11, h: 10, c: '#f2efe8' },
+        { k: 'box', z: 180, w: 14, d: 14, h: 10, c: '#d7d3c8' },
+        { k: 'label', x: 7, y: 7, z: 185, text: 'Hatch servo · parachute · 250 g payload', reach: 70 },
+      ] },
+      { name: 'nose', ez: 158, shapes: [
+        { k: 'cone', z: 200, r: 16, r2: 3, h: 46, c: '#d98c4e' },
+        { k: 'cone', z: 246, r: 3, r2: 0, h: 4, c: '#d98c4e' },
+        { k: 'label', x: 10, y: 0, z: 214, text: '3D-printed nose', reach: 74 },
       ] },
     ],
-    assembled: ['wheels-back', 'chassis', 'body', 'wheels-front'],
+    assembled: ['fuel', 'dfin-rear', 'base', 'dfins', 'body', 'sfins', 'nose'],
     states: {
       'at-a-glance': asm(),
       'see-it-in-action': asm(),
-      'how-it-works': { mode: 'focus', primary: ['motor', 'chassis', 'wheels-back', 'wheels-front'], caption: 'Drive, chassis and wheels' },
-      process: { mode: 'focus', primary: ['brackets', 'body'], lift: ['brackets'], caption: 'Components designed in SolidWorks and 3D printed' },
-      reflection: asm(),
+      'how-it-works': { mode: 'focus', primary: ['electronics', 'servos', 'dfins', 'dfin-rear'], secondary: ['hatch'], caption: 'PCB, servos and the stabilising fins' },
+      process: { mode: 'focus', primary: ['nose', 'base', 'dfins', 'dfin-rear', 'sfins'], secondary: ['body'], caption: '3D-printed nose, base and fins; laser-cut static fins' },
+      reflection: { mode: 'focus', primary: ['hatch', 'fuel'], lift: ['hatch'], caption: 'Where it fought back: the hatch release and the fuel' },
       team: asm(),
     },
   },

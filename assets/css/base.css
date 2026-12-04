@@ -33,9 +33,6 @@
   color-scheme: light;
 }
 
-@media (min-width: 1024px) {
-  :root { --gutter: 64px; }   /* room for the side rail */
-}
 @media (max-width: 720px) {
   :root { --gutter: 16px; }
 }

@@ -16,15 +16,19 @@
   max-width: 1600px; margin: 0 auto;
 }
 
-/* ---------------- rail ---------------- */
+/* ---------------- rail ----------------
+   Pinned for the whole read (Amos's .archive-case-text is sticky at 112px):
+   only the right-hand column scrolls. The rail is exactly as tall as the
+   window above the dock; case.js sizes the exploded view to fill what is left,
+   and on very short windows the rail scrolls on its own instead of moving. */
 .case-rail {
-  /* sticky-bottom: taller than the window? it scrolls with the page until its
-     bottom meets the dock, then pins — so the section list and exploded view
-     stay in view while the title and meta scroll away. case.js sets --rail-top. */
-  position: sticky; top: var(--rail-top, 112px); align-self: start;
+  position: sticky; top: 112px; align-self: start;
+  height: calc(100vh - 112px - var(--rail-bottom, 24px));
   display: flex; flex-direction: column;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
   font-size: 18px; line-height: 1.3;
 }
+.case-rail::-webkit-scrollbar { display: none; }
 
 @keyframes case-rise { from { opacity: 0; transform: translateY(14px); } }
 .case-rail > * { animation: case-rise 0.8s var(--expo) both; animation-delay: calc(120ms + var(--n, 6) * 70ms); }
@@ -99,8 +103,21 @@
 .case-credit dd { margin: 0; }
 .case-credit dd span { display: block; }
 
+/* section list + exploded view: stacked, or side by side when the window is short */
+.case-rail.no-credits .case-credits { display: none; }
+.case-rail.compact .case-meta { margin-top: 26px; }
+.case-rail.compact .case-meta-row + .case-meta-row { display: none; }
+.case-rail.split .case-nav-row {
+  display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 0 16px; align-items: start;
+  border-bottom: 1px solid var(--rule);
+}
+.case-rail.split .case-toc { border-bottom: 0; }
+.case-rail.split .case-xv { margin-top: 12px; }
+.case-rail.split .case-xv figcaption { flex-direction: column; gap: 4px; font-size: 12.5px; }
+.case-rail.split .case-acc { font-size: 16px; padding-block: 9px; }
+
 /* ---------------- exploded view (in the rail) ---------------- */
-.case-xv { --xv-h: clamp(220px, 36vh, 400px); margin: 22px 0 0; }
+.case-xv { --xv-h: 300px; margin: 22px 0 0; }
 .case-xv .xv-stage { width: min(100%, calc(var(--xv-h) * var(--xv-ar, 0.8))); margin: 0 auto; }
 
 /* ---------------- body ---------------- */
@@ -207,6 +224,21 @@
 .case-table tbody th { font-weight: 500; white-space: nowrap; }
 @media (max-width: 560px) { .case-table tbody th { white-space: normal; } }
 
+/* Pugh charts: numeric columns centred, totals emphasised */
+.case-table.pugh td { text-align: center; font-variant-numeric: tabular-nums; padding-right: 8px; padding-left: 8px; }
+.case-table.pugh thead th:nth-child(n + 2) { text-align: center; padding-left: 8px; padding-right: 8px; }
+.case-table.pugh tr.total th, .case-table.pugh tr.total td { font-weight: 600; border-bottom: 0; border-top: 1.5px solid var(--ink); }
+.case-table.pugh { font-size: 15px; }
+
+/* code excerpt */
+.case-code { margin: 26px 0 10px; max-width: 760px; }
+.case-code pre {
+  margin: 0; padding: 20px 22px; overflow-x: auto;
+  border-radius: 12px; background: #16181c; color: #e8e6df;
+  font: 400 13.5px/1.6 var(--font-mono); tab-size: 2;
+}
+.case-code figcaption { padding: 10px 2px 0; font-size: 14px; color: var(--muted); }
+
 /* downloads + references */
 .case-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
 .case-links a {
@@ -253,7 +285,7 @@
 /* ---------------- responsive ---------------- */
 @media (max-width: 900px) {
   .case { grid-template-columns: 1fr; gap: 8px; padding-top: 96px; }
-  .case-rail { position: static; }
+  .case-rail { position: static; height: auto; overflow: visible; }
   .case-xv { --xv-h: 340px; }
 }
 @media (prefers-reduced-motion: reduce) { .case-rail > * { animation-duration: 0.01s; } }

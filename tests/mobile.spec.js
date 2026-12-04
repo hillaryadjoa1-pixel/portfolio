@@ -15,14 +15,16 @@ test('no horizontal scrolling and no script errors on any page', async ({ page }
   expect(errors).toEqual([]);
 });
 
-test('nav pill and theme toggle do not overlap', async ({ page }) => {
+test('nav pill, with the theme toggle inside, fits the screen', async ({ page }) => {
   await skipIntro(page);
   await page.goto('./');
   await settled(page);
   await page.waitForTimeout(900);
   const nav = await page.locator('.site-nav').boundingBox();
-  const btn = await page.locator('.theme-toggle').boundingBox();
-  expect(nav.x + nav.width).toBeLessThanOrEqual(btn.x);
+  const btn = await page.locator('.site-nav .theme-toggle').boundingBox();
+  expect(nav.x).toBeGreaterThanOrEqual(0);
+  expect(nav.x + nav.width).toBeLessThanOrEqual(page.viewportSize().width);
+  expect(btn.x + btn.width).toBeLessThanOrEqual(nav.x + nav.width);
 });
 
 test('headline stacks one word per line', async ({ page }) => {

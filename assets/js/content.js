@@ -3,8 +3,10 @@
  *
  * Edit this file to change text, add projects or swap in real images. Nothing
  * else needs to change. Sources: Hillary's CV and voice note, her hydrogel
- * research poster, the APE final presentation (The Eigen Team) and the CAD
- * final presentation "The Fast Rider!" (Group 6). Originals: source-docs/.
+ * research poster, the APE final presentation (The Eigen Team), the CAD
+ * final presentation "The Fast Rider!" (Group 6) and the AU Panther Shuttle
+ * report + Arduino code (Team 6). Originals: source-docs/ and the shuttle
+ * folder, both git-ignored.
  *
  * Images: wherever you see `art: '…'`, the site draws an illustration from the
  * project's model. To use a real photo instead, put the file in assets/img/
@@ -589,78 +591,172 @@ export const PROJECTS = [
     slug: 'shuttle',
     index: '06',
     featured: false,
-    title: 'Engineering Shuttle',
-    tagline: 'Designed in SolidWorks, printed to the millimetre, written up in full.',
-    kind: 'CAD · 3D printing',
-    tags: 'SolidWorks, 3D printing, Technical writing',
-    blurb: 'A team shuttle project: I designed key components in SolidWorks, 3D printed them with care for accurate measurements, and authored the team’s final report.',
+    title: 'African Union Panther Shuttle',
+    tagline: 'A rocket-style shuttle to carry a 250 g lab module, and bring it home by parachute.',
+    kind: 'CAD · Fabrication · Electronics',
+    tags: 'SolidWorks, 3D printing, PCB design, Arduino',
+    blurb: 'For ENGR112, Team 6 designed a rocket-style shuttle to deliver an African Union lab module: SolidWorks CAD, 3D-printed and laser-cut parts, a custom PCB, servo-driven stabilising fins and parachute recovery. I designed key components, 3D printed them, and authored the final report.',
     tint: ['#2a1c12', '#100a06'],
+    // Source: “African Union Project Shuttle Report”, Team 6, ENGR112 (19 April 2024), plus the team's Arduino sketches
+    cover: { src: 'assets/img/shuttle/cover.webp', alt: 'The low-fidelity prototype beside the built shuttle' },
     meta: {
-      context: 'Ashesi University',
+      context: 'Ashesi · ENGR112',
       year: 'Apr 2024',
-      discipline: 'Design + fabrication',
-      areas: ['CAD', '3D printing'],
-      role: ['Team Member', 'Final report author'],
+      discipline: 'Aerospace design',
+      areas: ['CAD + fabrication', 'Electronics + code'],
+      role: ['Team Member', 'CAD, 3D printing, report'],
     },
     credits: [
-      { k: 'Modelled in', v: ['SolidWorks'] },
-      { k: 'Made with', v: ['3D printing'] },
-      { k: 'Wrote', v: ['Final team report'] },
+      { k: 'Team', v: ['Team 6, Cohort B', '(five members)'] },
+      { k: 'Course', v: ['ENGR112: Intro to', 'Engineering'] },
+      { k: 'Report', v: ['19 April 2024'] },
     ],
-    hero: { art: 'exploded', caption: 'Shuttle, exploded: wheels, chassis, drive, printed parts, body.' },
+    hero: { src: 'assets/img/shuttle/hero-sketch-to-shuttle.webp', alt: 'From a hand sketch, to a bottle-and-cardboard prototype, to the built shuttle', caption: 'From sketch, to low-fidelity prototype, to the built shuttle.', fit: 'contain', bg: '#f6f5f1' },
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
-        summary: 'Key components designed, printed and documented.',
+        summary: 'A design-competition shuttle for an African Union ISS lab module.',
         body: [
-          'For our team’s shuttle I used SolidWorks to design key components, 3D printed them with attention to accurate measurements, and authored the team’s comprehensive final report.',
+          'At its 37th summit, the African Union proposed launching a lab module to the International Space Station to support Africa’s development. The AU asked Ashesi University for shuttle prototypes that could deliver it, so the first-year Introduction to Engineering class turned it into a competition. The shuttle would be called the African Union Panther Shuttle (AUPS).',
+          'Our team, Team 6 of Cohort B, took a shuttle from problem definition to a competition-day prototype through the seven stages of the design cycle. That meant SolidWorks models, 3D-printed and laser-cut parts, a custom PCB, Arduino code, and a lot of iteration. I designed key components in SolidWorks, 3D printed them with attention to accurate measurements, and authored the team’s final report.',
+        ],
+        stats: [
+          { v: '250 ft', k: 'target altitude' },
+          { v: '250 g', k: 'payload to deliver' },
+          { v: '70 × 6 cm', k: 'PVC body' },
+          { v: '7', k: 'design-cycle stages' },
         ],
       },
       {
         id: 'see-it-in-action', title: 'See it in Action',
-        summary: 'The shuttle, assembled and apart.',
+        summary: 'Sketch, prototype, PCB and the finished shuttle.',
         media: [
-          { art: 'assembled', caption: 'Assembled shuttle' },
-          { art: 'how-it-works', caption: 'Drive and chassis' },
-          { art: 'process', caption: 'Printed components' },
-          { art: 'exploded', caption: 'Full explode' },
+          { src: 'assets/img/shuttle/built.webp', alt: 'The built shuttle: orange 3D-printed nose, grey PVC body, yellow fins', caption: 'The built shuttle', fit: 'contain', bg: '#eceae4' },
+          { src: 'assets/img/shuttle/prototype.webp', alt: 'Low-fidelity prototype from a plastic bottle and cardboard', caption: 'Low-fidelity prototype: bottle, cardboard, glue' },
+          { src: 'assets/img/shuttle/sketch.webp', alt: 'Hand sketch of the parachute system', caption: 'Sketch of the parachute system', fit: 'contain' },
+          { src: 'assets/img/shuttle/pcb-layout.webp', alt: 'PCB layout with red and blue traces', caption: 'The custom PCB layout', fit: 'contain', bg: '#000' },
         ],
       },
       {
         id: 'how-it-works', title: 'How It Works',
-        summary: 'A chassis, a drive, and parts that hold it together.',
+        summary: 'Fins that steer, a hatch that opens, a board that senses.',
         body: [
-          'The shuttle comes down to a chassis, a drive, and the components that hold everything in place. The parts I designed had to fit the rest of the build exactly — which is where measurement and tolerance came in.',
+          'The shuttle has to take off, stabilise itself, reach at least 250 ft, deliver a 250 g payload for the ISS’s robotic arms to grab, and return safely, with the payload recovered using an onboard GPS and a parachute. The fuel is a sugar and potassium hydroxide mixture, chosen to keep costs down.',
+          'Stability comes from fins. Three dynamic fins, 3D printed and glued to the propellers of MG90S servo motors, sit roughly 120° apart at the base, around the smaller PVC fuel tube. Two static fins near the top of the main PVC body control the airflow.',
+          'Recovery is mechanical. Ropes from the parachute pass through holes in the nose and the PVC body and wrap around a gear. When the hatch servo’s propeller rotates, it releases them and the parachute and payload come free.',
+          'All of it runs from a custom PCB built around an ATmega328P-AU, with an MPU6050 accelerometer and gyroscope, a BMP280 pressure sensor, an ATGM336H GPS module and antenna, telemetry for the ground station, a CH340C USB bridge, MG90S servos, and a rocker switch and push button.',
         ],
-        figure: { art: 'how-it-works', caption: 'Drive, chassis and wheels.' },
+        code: {
+          caption: 'Stabilisation, from the team’s Arduino sketch: gyroscope angles (−90° to 90°) mapped onto the three fin servos (0° to 180°).',
+          text: `void stabilization(){
+  X=map(gyro.refresh('A', 'X'), -90, 90, 0, 180);
+  Y=map(gyro.refresh('A', 'Y'), -90, 90, 0, 180);
+  Z=map(gyro.refresh('A', 'Z'), -90, 90, 0, 180);
+   wing1.write(X);
+   delay(15);
+   wing2.write(Y);
+   delay(15);
+   wing3.write(Z);
+}`,
+        },
+        figure: { src: 'assets/img/shuttle/proteus-simulation.webp', alt: 'Proteus schematic simulation of the shuttle electronics', caption: 'The electronics, simulated in Proteus before the board was made.', fit: 'contain' },
       },
       {
-        id: 'process', title: 'Build Process',
-        summary: 'Design → print → measure → report.',
-        body: [
-          'I modelled the components in SolidWorks, then 3D printed them, checking measurements so printed parts matched their designs.',
-          'I then wrote the team’s final report, documenting the design and build from start to finish.',
+        id: 'process', title: 'Design Process',
+        summary: 'Seven stages, from problem to test, with Pugh charts.',
+        timeline: [
+          { when: 'Stage 1', what: 'Identify the problem: stakeholders, specifications, limitations and hazards' },
+          { when: 'Stage 2', what: 'Brainstorm: ten shapes from bird-like to bottle-like, grouped into rocket and non-rocket ideas' },
+          { when: 'Stage 3', what: 'Experiment: a detailed sketch, then a low-fidelity prototype from a bottle and cardboard' },
+          { when: 'Stage 4', what: 'Choose the best idea: a 3D model in SolidWorks, visualised in OpenRocket' },
+          { when: 'Stage 5', what: 'Work out details: a 70 cm × 6 cm body, plus static and dynamic fin dimensions' },
+          { when: 'Stage 6', what: 'Build: 3D print, laser cut, mill, drill, sand, assemble, and design and solder the PCB' },
+          { when: 'Stage 7', what: 'Test: hatch release, centre of mass vs centre of pressure, fin angles' },
         ],
-        gallery: [
-          { art: 'process', caption: 'Printed parts' },
-          { art: 'how-it-works', caption: 'Drive' },
-          { art: 'assembled', caption: 'Complete' },
+        body: [
+          'Fabrication used most of the lab. We 3D printed the dynamic fins, the bottom part that holds them, and the nose. We laser cut the static fins and the placeholders for the PCB, payload and parachute on the Boss Laser. The electric mill and drill cut holes and shapes for mounting components on the PVC pipe, and a belt sander and sandpaper smoothed the edges.',
+        ],
+        tablesIntro: 'We used Pugh charts to weigh the options for each subsystem against a baseline. Weights run from 1 to 3, and each option scores +1, 0 or −1 against the baseline.',
+        tables: [
+          { title: 'Pugh chart: hatch release system', head: ['Criterion', 'Weight', 'Manual (baseline)', 'Regulated mechanical', 'Electromagnetic', 'Pneumatic'], rows: [
+            ['Weight', '3', '0', '+1', '0', '−1'],
+            ['Ease of operation', '3', '0', '+1', '0', '+1'],
+            ['Reliability', '3', '0', '0', '+1', '0'],
+            ['Cost', '1', '0', '−1', '−1', '+1'],
+            ['Survives the environment', '2', '0', '+1', '0', '−1'],
+            ['Total', '', '0', '7', '2', '−1'],
+          ] },
+          { title: 'Pugh chart: pressure sensor', head: ['Criterion', 'Weight', 'BMP280 (baseline)', 'BME280', 'MPL3115A2', 'MS5611'], rows: [
+            ['Accuracy', '3', '0', '+1', '+1', '+1'],
+            ['Resolution', '2', '0', '+1', '+1', '+1'],
+            ['Power consumption', '1', '0', '−1', '0', '0'],
+            ['Size', '2', '0', '+1', '+1', '+1'],
+            ['Cost', '1', '0', '0', '−1', '0'],
+            ['Total', '', '0', '6', '6', '7'],
+          ] },
+          { title: 'Pugh chart: GPS module', head: ['Criterion', 'Weight', 'ATGM336H (baseline)', 'Telit SE868V3', 'Quectel L76-L', 'u-blox NEO-M8N'], rows: [
+            ['Accuracy', '3', '0', '+1', '0', '+1'],
+            ['Cost-effectiveness', '1', '0', '−1', '+1', '+1'],
+            ['Power consumption', '2', '0', '+1', '+1', '0'],
+            ['Size', '2', '0', '+1', '+1', '+1'],
+            ['Interface', '3', '0', '0', '−1', '+1'],
+            ['Total', '', '0', '6', '2', '9'],
+          ] },
+          { title: 'Pugh chart: microcontroller', head: ['Criterion', 'Weight', 'ATmega328P-AU (baseline)', 'ESP32', 'STM32F4', 'Raspberry Pi'], rows: [
+            ['Memory', '3', '0', '+1', '+1', '+1'],
+            ['Processing capability', '3', '0', '+1', '+1', '+1'],
+            ['Power consumption', '2', '0', '−1', '0', '−1'],
+            ['Size', '1', '0', '0', '0', '−1'],
+            ['Cost', '2', '0', '−1', '−1', '−1'],
+            ['Total', '', '0', '2', '4', '1'],
+          ] },
+          { title: 'Pugh chart: accelerometer', head: ['Criterion', 'Weight', 'MPU6050 (baseline)', 'LIS3DH', 'BMA180', 'ADXL345'], rows: [
+            ['Accuracy', '3', '0', '0', '0', '−1'],
+            ['Range', '3', '0', '−1', '+1', '0'],
+            ['Power consumption', '2', '0', '+1', '0', '+1'],
+            ['Cost', '3', '0', '+1', '0', '+1'],
+            ['Total', '', '0', '2', '3', '2'],
+          ] },
+        ],
+        after: [
+          'The winners for a future build: a mechanical hatch release, an STM32F4 microcontroller, a BMA180 accelerometer, a u-blox NEO-M8N GPS and an MS5611 pressure sensor.',
+        ],
+        gallery: {
+          cols: 2,
+          items: [
+            { src: 'assets/img/shuttle/pcb-layout.webp', alt: 'PCB layout', caption: 'PCB layout, designed in Fusion 360 and fabricated by a PCB service', fit: 'contain', bg: '#000' },
+            { src: 'assets/img/shuttle/proteus-simulation.webp', alt: 'Proteus simulation', caption: 'Circuit simulation in Proteus', fit: 'contain' },
+          ],
+        },
+      },
+      {
+        id: 'reflection', title: 'Challenges & Lessons',
+        summary: 'A fried PCB, a failed hatch, fuel that wouldn’t light, and what held up.',
+        body: [
+          'Not everything went to plan, and the report says so honestly.',
+        ],
+        list: [
+          'Too few 3D printers: there were only a few for the whole first-year class, and they had technical glitches, so we planned every print carefully rather than wait for promised extra printers.',
+          'Too close to the flame: the exhaust hole in the bottom part sat right next to the servos, where the ignited fuel would burn them. We printed an extra part with the same hole dimensions to move it.',
+          'The hatch release failed: after reworking the design at the last minute, we printed a new nose.',
+          'The PCB got fried: incorrectly placed wires burned out the board, and coding complexity slowed assembly further.',
+          'Missing parts: no BMP280 sensors were available, so altitude came from the GPS instead.',
+          'Competition day: the fuel would not ignite properly in the smaller PVC tube, so we fell back on the parachute system.',
+        ],
+        after: [
+          'What held up: balancing the shuttle on a string to locate its centre of mass and centre of pressure showed the design had real potential for stable flight.',
+          'Next time: use the components the Pugh charts picked, which are more efficient and cheaper; replace the PVC with a material the burning fuel can’t destroy; and add a communication link to the ground station.',
         ],
       },
       {
-        id: 'reflection', title: 'What I Learned',
-        summary: 'Printed is not the same as designed.',
-        body: [
-          'A 3D printer does not print exactly what you draw. Measuring printed parts against the model — and adjusting — was my first real lesson in tolerances.',
-        ],
-      },
-      {
-        id: 'team', title: 'Team & Tools',
-        summary: 'SolidWorks, a printer and a report.',
+        id: 'team', title: 'Team & Credits',
+        summary: 'Team 6, Cohort B, ENGR112.',
         facts: [
-          { k: 'My role', v: 'Component design, 3D printing, final report' },
-          { k: 'Tools', v: 'SolidWorks, 3D printing' },
-          { k: 'When', v: 'April 2024' },
+          { k: 'Team 6 · Cohort B', v: 'Hillary Ampong, Ayishatu Mohammed, Ruth Arhin, Moses Dayes, Jescaps Antwi' },
+          { k: 'My role', v: 'Key components in SolidWorks, 3D printing them accurately, and authoring the final report' },
+          { k: 'Course', v: 'ENGR112: Introduction to Engineering, Department of Engineering, Ashesi University' },
+          { k: 'Tools', v: 'SolidWorks, OpenRocket, Fusion 360, Proteus, Arduino IDE, 3D printers, Boss Laser cutter, mill and drill' },
+          { k: 'Report', v: '19 April 2024' },
         ],
       },
     ],
