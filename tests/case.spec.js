@@ -257,3 +257,22 @@ test.describe('AU Panther Shuttle (from the Team 6 report)', () => {
     await expect(fig.locator('[data-part="hatch"]')).toHaveAttribute('data-lift', '');
   });
 });
+
+test.describe('Project Film Revival (from the FDE final deck)', () => {
+  test('FilmFocus Marketing venture: canvas, Market Day, financials, team', async ({ page }) => {
+    await page.goto('work/film-revival.html');
+    await settled(page);
+    await expect(page.locator('.case-title')).toContainText('FilmFocus Marketing');
+    await expect(page.locator('#how-it-works .case-table tbody tr')).toHaveCount(9);   // Business Model Canvas
+    await expect(page.locator('#process .timeline')).toContainText('2 Aug 2024');
+    const fin = page.locator('#process .case-table tbody tr');
+    await expect(fin).toHaveCount(2);
+    await expect(fin.nth(1)).toContainText('₵802');
+    await expect(fin.nth(1)).toContainText('₵252');
+    await expect(page.locator('#team')).toContainText('Pearl Basmath');
+    // privacy: no phone number from the poster, and the persona's real name isn't attached to it
+    const text = await page.locator('body').innerText();
+    expect(text).not.toMatch(/\+?233[\s\d]{8,}/);
+    expect(await page.locator('#how-it-works').innerText()).not.toContain('Boafo');
+  });
+});

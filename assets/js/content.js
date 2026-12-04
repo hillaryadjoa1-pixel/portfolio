@@ -4,7 +4,8 @@
  * Edit this file to change text, add projects or swap in real images. Nothing
  * else needs to change. Sources: Hillary's CV and voice note, her hydrogel
  * research poster, the DE/NM final presentation (The Eigen Team), the CAD
- * final presentation "The Fast Rider!" (Group 6) and the AU Panther Shuttle
+ * final presentation "The Fast Rider!" (Group 6), the FDE final deck "Film Focus
+ * Marketing" (Project Film Revival) and the AU Panther Shuttle
  * report + Arduino code (Team 6). Originals: source-docs/ and the shuttle
  * folder, both git-ignored.
  *
@@ -241,78 +242,141 @@ export const PROJECTS = [
     index: '03',
     featured: true,
     title: 'Project Film Revival',
-    tagline: 'Leading a team from a problem worth solving to a minimum viable product.',
+    tagline: 'FilmFocus Marketing: guerrilla marketing for Ghanaian film creatives.',
     kind: 'Design · Entrepreneurship',
-    tags: 'Team lead, Human-centred design, MVP',
-    blurb: 'A Foundations of Design & Entrepreneurship project at Ashesi, where I led the team and helped design our minimum viable product.',
-    tint: ['#2b1712', '#120806'],
+    tags: 'Venture design, MVP website, Guerrilla marketing',
+    blurb: 'An FDE venture: FilmFocus Marketing, a service that helps Ghanaian film creatives market their work with tailored guerrilla techniques. I worked in product development on our MVP website, then we launched, ran a Market Day film screening and turned a profit.',
+    tint: ['#14243f', '#080e1a'],
+    // Source: FDE final presentation “Film Focus Marketing” (2024). People appear in many slides;
+    // only people-free images are used, and the customer persona is described without a name.
+    cover: { src: 'assets/img/film-revival/cover.webp', alt: 'The FilmFocus Marketing flyer and the poem-and-QR poster for the film RED' },
+    coverHover: { src: 'assets/img/film-revival/market-day-board.webp' },
     meta: {
       context: 'Ashesi · FDE course',
-      year: '',   // TODO(Hillary): add the semester
+      year: '2024',
       discipline: 'Design + entrepreneurship',
-      areas: ['Research', 'MVP design'],
-      role: ['Team Lead', 'MVP design'],
+      areas: ['Venture design', 'Marketing'],
+      role: ['Product Development', 'MVP website'],
     },
     credits: [
-      { k: 'Course', v: ['Foundations of Design', '& Entrepreneurship'] },
-      { k: 'My role', v: ['Team Lead'] },
-      { k: 'Output', v: ['Minimum viable product'] },
+      { k: 'Venture', v: ['FilmFocus Marketing'] },
+      { k: 'Team', v: ['Ten members'] },
+      { k: 'Market Day', v: ['2 August 2024'] },
     ],
-    hero: { art: 'exploded', caption: 'The project as a stack: empathise, define, ideate, prototype, and the MVP on top.' },
+    hero: { src: 'assets/img/film-revival/hero.webp', alt: 'The FilmFocus Marketing flyer, a poem-and-QR guerrilla poster, and the Market Day screening poster', caption: 'The brand, the guerrilla marketing, and the Market Day screening.', fit: 'contain', bg: '#f6f5f1' },
     sections: [
       {
         id: 'at-a-glance', title: 'At a Glance',
-        summary: 'I led the team and helped design the MVP.',
+        summary: 'A film-marketing venture, from problem to Market Day profit.',
         body: [
-          'Project Film Revival came out of my Foundations of Design and Entrepreneurship (FDE) course at Ashesi. I led the team through the course’s design process and helped design our minimum viable product: the smallest version of the idea we could put in front of real people to learn from.',
+          'Project Film Revival came out of my Foundations of Design and Entrepreneurship (FDE) course at Ashesi. Our team started from a problem: Ghanaian films get limited engagement because Ghanaian content is advertised inefficiently.',
+          'Our answer was FilmFocus Marketing, a service that lets Ghanaian creatives partner with us to market their content effectively. We provide customised marketing services using guerrilla marketing techniques, tailored to each creative’s preferences, target audience and desired brand perception.',
+          'I worked in product development, helping design our minimum viable product: the FilmFocus Marketing website, where creatives could find and book our services.',
+        ],
+        stats: [
+          { v: '₵30.68M', k: 'total addressable market' },
+          { v: '₵4.9M', k: 'serviceable obtainable market' },
+          { v: '₵252', k: 'profit on Market Day' },
+          { v: '10', k: 'team members' },
         ],
       },
       {
         id: 'see-it-in-action', title: 'See it in Action',
-        summary: 'From research to a working MVP.',
+        summary: 'Flyer, street marketing, and the Market Day screening.',
         media: [
-          { art: 'assembled', caption: 'The full process, stacked' },
-          { art: 'how-it-works', caption: 'Understand → define → ideate' },
-          { art: 'process', caption: 'Prototype and MVP' },
-          { art: 'exploded', caption: 'Every stage, pulled apart' },
+          { src: 'assets/img/film-revival/flyer.webp', alt: 'FilmFocus Marketing flyer: tailored marketing strategies for film creatives', caption: 'The FilmFocus Marketing flyer', fit: 'contain', bg: '#0f47a8' },
+          { src: 'assets/img/film-revival/market-day-board.webp', alt: 'Hand-lettered FilmFocus Marketing board at Market Day', caption: 'Our hand-lettered board at Market Day' },
+          { src: 'assets/img/film-revival/qr-poem-poster.webp', alt: 'A poem teaser for the film RED with a QR code', caption: 'Guerrilla marketing: a poem teaser and QR code for RED', fit: 'contain', bg: '#8a4a2a' },
+          { src: 'assets/img/film-revival/event-poster.webp', alt: 'Poster for the film screening of RED and a talk with Larry ‘KLM’ Boafo', caption: 'The Market Day screening of RED, with a talk from its filmmaker', fit: 'contain', bg: '#d9d9d9' },
         ],
       },
       {
-        id: 'how-it-works', title: 'The Approach',
-        summary: 'Human-centred design, stage by stage.',
+        id: 'how-it-works', title: 'The Venture',
+        summary: 'Who we served, what we offered, and how the business works.',
         body: [
-          'FDE teaches human-centred design: understand the people you are designing for, define the real problem, generate ideas, then prototype and test. Each stage narrows the idea until what is left is worth building.',
+          'We designed for a specific kind of customer: a small-time film creative, about 30, with a university degree in performing arts. They love what they do, have an audience of under 1,000 consistent viewers, and are interested in new and unique ways to market their work.',
         ],
-        figure: { art: 'how-it-works', caption: 'The early stages carry the most weight.' },
+        list: [
+          'Their pains: distribution hurdles, limited funding, and standing out in a crowded market.',
+          'Their goals: gain recognition, build a larger audience, and secure future funding.',
+          'Their traits: passionate, risk-taking, resourceful and tech-savvy.',
+        ],
+        after: [
+          'Value creation came from customised marketing strategies tailored to Ghanaian film creatives, to raise their visibility and success. Value delivery came through our online platform, which let creatives book our services seamlessly. To judge the MVP, we tracked three questions: how many people visited the site, what feedback they gave, and how many booked our services.',
+        ],
+        tableTitle: 'Business Model Canvas',
+        table: {
+          head: ['Block', 'FilmFocus Marketing'],
+          rows: [
+            ['Customer segments', 'Independent filmmakers; film production companies; film festivals and event organisers; actors, directors and other film creatives'],
+            ['Value propositions', 'Tailored marketing strategies that align with each creative’s vision and goals; expertise in reaching and engaging the desired audience; high-quality promotional content that stands out in a competitive market'],
+            ['Channels', 'Direct outreach through industry events, film festivals and networking; digital marketing through social media, email and a professional website; referrals and word of mouth from satisfied clients'],
+            ['Customer relationships', 'One-on-one consultations and strategy sessions; regular updates and performance reports; feedback loops to keep improving the marketing'],
+            ['Key activities', 'Market research to understand target audiences; managing social media campaigns and online presence; organising events'],
+            ['Key resources', 'Film industry networks and contacts; social media management tools; market research tools and databases'],
+            ['Key partners', 'Film production companies; film festivals; social media platforms and influencers'],
+            ['Cost structure', 'Market research and data analytics tools; advertising and promotional expenses; event organisation and participation fees'],
+            ['Revenue streams', 'Fees for customised marketing strategies; content creation services (social media content); commission from successful campaigns and events; sponsorship and partnership deals with industry players'],
+          ],
+        },
+        figure: { src: 'assets/img/film-revival/market-sizing.webp', alt: 'Market sizing: TAM GHC 30.68 million, SAM GHC 12.27 million, SOM GHC 4.9 million', caption: 'Market sizing: ₵30.68M total addressable, ₵12.27M serviceable available, ₵4.9M serviceable obtainable.', fit: 'contain' },
       },
       {
-        id: 'process', title: 'Building the MVP',
-        summary: 'Deciding what the MVP must include, and leave out.',
+        id: 'process', title: 'Launch & Market Day',
+        summary: 'Guerrilla tactics, a launch, and a screening that turned a profit.',
         body: [
-          'As team lead I kept the work moving between stages: dividing tasks, setting checkpoints and keeping decisions grounded in what we learned from the people we spoke to.',
-          'On the MVP, I helped decide what it had to include to test our core assumption, and just as importantly what it could leave out.',
+          'Our marketing plan used personalised outreach, street art, a social media challenge, and collaboration with local stores. In practice, that meant email marketing, door-to-door advertising, flyers and video ads, and posters with QR codes placed where people would stumble on them.',
         ],
-        gallery: [
-          { art: 'how-it-works', caption: 'Research' },
-          { art: 'process', caption: 'Prototype' },
-          { art: 'assembled', caption: 'Together' },
+        timeline: [
+          { when: 'Launch', what: 'Two people showed interest at the launch event alone; we followed up with personal outreach, and both stayed in active conversation with us' },
+          { when: '2 Aug 2024', what: 'Market Day: a screening of the film RED followed by a talk on filmmaking with its filmmaker, Larry ‘KLM’ Boafo, at Ashesi (RB 100)' },
         ],
+        tableTitle: 'Financials',
+        table: {
+          head: ['Event', 'Customers', 'Amount made', 'Expenses', 'Profit'],
+          rows: [
+            ['Launch', '2', '₵0', '₵70', '₵0'],
+            ['Market Day', '1', '₵802', '₵550 (popcorn)', '₵252'],
+          ],
+        },
+        gallery: {
+          cols: 2,
+          items: [
+            { src: 'assets/img/film-revival/financials.webp', alt: 'Chart of amount made, expenses and net profit at launch and Market Day', caption: 'Launch vs Market Day: amount made, expenses and net profit', fit: 'contain' },
+            { src: 'assets/img/film-revival/projections.webp', alt: 'Chart of projected revenue, cost and net profit over five months', caption: 'Five-month projections: revenue, cost and net profit', fit: 'contain' },
+            { src: 'assets/img/film-revival/qr-street-art.webp', alt: 'A QR code taped to a tiled floor', caption: 'Street art: QR codes where people would find them', fit: 'contain', bg: '#8a4a2a' },
+            { src: 'assets/img/film-revival/logo.webp', alt: 'The FilmFocus Marketing FF monogram', caption: 'The FilmFocus Marketing mark', fit: 'contain' },
+          ],
+        },
       },
       {
-        id: 'reflection', title: 'What I Learned',
-        summary: 'Leading people, not just a plan.',
+        id: 'reflection', title: 'Findings & Lessons',
+        summary: 'Viable, desirable, feasible, and kept going as a project.',
         body: [
-          'Leading peers is different from leading a plan. The plan is the easy part; keeping a team aligned, motivated and honest about what the evidence says is the real work, and the part I learned most from.',
+          'Market Day visitors told us three things:',
+        ],
+        list: [
+          'Broader use: the idea shouldn’t only focus on film creatives, because it applies in other areas too.',
+          'Worth keeping: it is an idea worth keeping.',
+          'Scale it: we should consider scaling the business.',
+        ],
+        after: [
+          'We judged the venture viable (a financially strong model driven by growing demand for Ghanaian film marketing), desirable (film creatives sought our services) and feasible (we had the expertise to develop creative marketing strategies). Our transition plan was to keep FilmFocus Marketing going as a project, starting by telling our current clients about the shift.',
+          'What I took away: communication is a tool in its own right, behind every successful business is a good team, and anyone can be an entrepreneur with the right tutoring and resources.',
         ],
       },
       {
-        id: 'team', title: 'Team & Tools',
-        summary: 'The course, the role, the output.',
+        id: 'team', title: 'Team & Credits',
+        summary: 'Ten people, one venture.',
         facts: [
-          { k: 'My role', v: 'Team lead; MVP design' },
-          { k: 'Course', v: 'Foundations of Design & Entrepreneurship, Ashesi' },
-          { k: 'Method', v: 'Human-centred design' },
-          { k: 'Output', v: 'Minimum viable product' },
+          { k: 'Leadership', v: 'Setumte Fumey-Baidoe (CEO), Emanuella Annan (COO), Austine Awiah (CMO), Bradley Nii Odartey Addy-Lamptey (CFO)' },
+          { k: 'Product development', v: 'Hillary Ampong, Pearl Basmath' },
+          { k: 'Marketing, sales and finance', v: 'Phebe Okwesie Arthur and Vigil Biaku (marketing), Moctar Salifou (sales), Deborah Agossou (finance)' },
+          { k: 'Course', v: 'Foundations of Design and Entrepreneurship (FDE), Ashesi University' },
+        ],
+        refs: [
+          'Africa No Filter. (n.d.). New report on Africa’s creative and cultural industries. Africa No Filter. Retrieved August 12, 2024.',
+          'Forbes Africa. (2022, April 1). Meet the future of Africa’s creative film and TV industry. Forbes Africa. https://www.forbesafrica.com/brand-voice/2022/04/01/meet-the-future-of-africas-creative-film-and-tv-industry/',
         ],
       },
     ],
@@ -780,7 +844,7 @@ export const ABOUT = {
     ['I study Mechanical Engineering at Ashesi University and expect to graduate in 2027. I learn best with my hands on the problem: modelling parts in SolidWorks, 3D printing them, testing materials, or working on an engine in a workshop.'],
     ['I’ve interned at J.A. Plant Pool, in the light-duty vehicle workshop, and in the Air Traffic Safety Department of the Ghana Civil Aviation Authority, where I learnt so many things.'],
     ['Outside class I serve as a peer coach and a student first responder, and I once moderated Engineering Chat and Chop for the Classes of ’28 and ’29.'],
-    ['Some projects I’m proud of: ', ['research on hydrogels', 'hydrogel'], ', leading ', ['Project Film Revival', 'film-revival'], ', and a ', ['MATLAB model of Type 2 diabetes', 't2d-model'], '.'],
+    ['Some projects I’m proud of: ', ['research on hydrogels', 'hydrogel'], ', building ', ['Project Film Revival', 'film-revival'], ', and a ', ['MATLAB model of Type 2 diabetes', 't2d-model'], '.'],
   ],
   // Portrait for the About collage (from the DE/NM team slide). Set to null to show the "HA" monogram instead.
   portrait: 'assets/img/hillary.webp',

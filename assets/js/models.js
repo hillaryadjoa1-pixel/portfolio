@@ -126,46 +126,48 @@ export const MODELS = {
   },
 
   /* --------------------------------------------------------- Film Revival */
+  // FilmFocus Marketing as a stack: problem → customer → value proposition →
+  // the MVP website → Market Day on top.
   'film-revival': {
     parts: [
-      { name: 'empathise', ez: 0, shapes: [
-        { k: 'box', w: 176, d: 120, h: 9, c: '#f0b48f' },
-        { k: 'topText', x: 0, y: 0, z: 9, text: 'EMPATHISE', c: '#5b2f1a', size: 11 },
-        { k: 'label', x: 88, y: 0, z: 4, text: 'Understand people', reach: 30 },
+      { name: 'problem', ez: 0, shapes: [
+        { k: 'box', w: 176, d: 120, h: 9, c: '#9fb4c4' },
+        { k: 'topText', x: 0, y: 0, z: 9, text: 'PROBLEM', c: '#14243f', size: 11 },
+        { k: 'label', x: 88, y: 0, z: 4, text: 'Under-advertised films', reach: 30 },
       ] },
-      { name: 'define', ez: 40, shapes: [
-        { k: 'box', z: 9, w: 176, d: 120, h: 9, c: '#e98b6d' },
-        { k: 'topText', x: 0, y: 0, z: 18, text: 'DEFINE', c: '#4a1f12', size: 11 },
-        { k: 'label', x: 88, y: 0, z: 13, text: 'Frame the problem', reach: 30 },
+      { name: 'customer', ez: 40, shapes: [
+        { k: 'box', z: 9, w: 176, d: 120, h: 9, c: '#e0a458' },
+        { k: 'topText', x: 0, y: 0, z: 18, text: 'CUSTOMER', c: '#4a2c07', size: 11 },
+        { k: 'label', x: 88, y: 0, z: 13, text: 'Film creatives', reach: 30 },
       ] },
-      { name: 'ideate', ez: 80, shapes: [
+      { name: 'value', ez: 80, shapes: [
         { k: 'box', z: 18, w: 176, d: 120, h: 9, c: '#d9653b' },
         { k: 'box', x: -50, y: -34, z: 27, w: 22, d: 22, h: 1.5, c: '#ffe48c' },
         { k: 'box', x: -20, y: -38, z: 27, w: 22, d: 22, h: 1.5, c: '#f6cabf' },
         { k: 'box', x: -48, y: -4, z: 27, w: 22, d: 22, h: 1.5, c: '#cfe8df' },
-        { k: 'topText', x: 22, y: 26, z: 27, text: 'IDEATE', c: '#3a140a', size: 11 },
-        { k: 'label', x: 88, y: 0, z: 22, text: 'Generate options', reach: 30 },
+        { k: 'topText', x: 22, y: 26, z: 27, text: 'VALUE PROP', c: '#3a140a', size: 11 },
+        { k: 'label', x: 88, y: 0, z: 22, text: 'Guerrilla marketing', reach: 30 },
       ] },
-      { name: 'prototype', ez: 122, shapes: [
-        { k: 'box', z: 27, w: 176, d: 120, h: 9, c: '#3d4a5c' },
-        { k: 'topText', x: -40, y: 30, z: 36, text: 'PROTOTYPE', c: '#e8edf3', size: 11 },
-        { k: 'label', x: 88, y: 0, z: 31, text: 'Build to learn', reach: 30 },
+      { name: 'platform', ez: 122, shapes: [
+        { k: 'box', z: 27, w: 176, d: 120, h: 9, c: '#0f47a8' },
+        { k: 'topText', x: -40, y: 30, z: 36, text: 'MVP', c: '#e8edf3', size: 11 },
+        { k: 'label', x: 88, y: 0, z: 31, text: 'Booking website', reach: 30 },
       ] },
-      { name: 'mvp', ez: 168, shapes: [
+      { name: 'site', ez: 168, shapes: [
         { k: 'box', x: 36, y: -10, z: 36, w: 48, d: 88, h: 7, c: '#16181c' },
-        { k: 'box', x: 36, y: -10, z: 43, w: 42, d: 80, h: 0.6, c: '#2a3442', top: '#7fb2e6' },
+        { k: 'box', x: 36, y: -10, z: 43, w: 42, d: 80, h: 0.6, c: '#2a3442', top: '#1b5fd1' },
         { k: 'box', x: 36, y: -30, z: 43.6, w: 30, d: 20, h: 0.6, c: '#f3f1ea' },
         { k: 'box', x: 36, y: 0, z: 43.6, w: 30, d: 8, h: 0.6, c: '#ffe48c' },
         { k: 'box', x: 36, y: 14, z: 43.6, w: 30, d: 8, h: 0.6, c: '#f3f1ea' },
-        { k: 'label', x: 60, y: -10, z: 43, text: 'The MVP', reach: 58 },
+        { k: 'label', x: 60, y: -10, z: 43, text: 'The website', reach: 58 },
       ] },
     ],
-    assembled: ['empathise', 'define', 'ideate', 'prototype', 'mvp'],
+    assembled: ['problem', 'customer', 'value', 'platform', 'site'],
     states: {
       'at-a-glance': asm(),
       'see-it-in-action': asm(),
-      'how-it-works': { mode: 'focus', primary: ['empathise', 'define', 'ideate'], caption: 'Human-centred design: understand, define, ideate' },
-      process: { mode: 'focus', primary: ['prototype', 'mvp'], lift: ['mvp'], caption: 'Prototyping the minimum viable product' },
+      'how-it-works': { mode: 'focus', primary: ['problem', 'customer', 'value'], caption: 'Problem, customer, value proposition' },
+      process: { mode: 'focus', primary: ['platform', 'site'], lift: ['site'], caption: 'The MVP website, then launch and Market Day' },
       reflection: asm(),
       team: asm(),
     },
