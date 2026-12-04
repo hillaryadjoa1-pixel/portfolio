@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Exploded view — ported from ryan01989.github.io/spotifyWheel
+   (media/exploded/exploded.css). The rig is identical: every part is its own
+   layer; exploded.js sets data-role (primary / secondary / dim / ghost) and a
+   translate per layer, and swaps to a single "assembled" picture with a
+   two-step dissolve. The difference: our layers are inline SVG drawn by
+   iso.js instead of pre-rendered PNGs.
+   ========================================================================== */
+.xv {
+  margin: 0;
+  --xv-speed: 700ms;
+  --xv-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --xv-asm-speed: 1200ms;
+  --xv-ghost-opacity: 0.18;
+  --xv-glow: rgb(0 0 0 / 0.25);
+  --xv-dim: grayscale(1) contrast(0.3) brightness(1.5) blur(1.2px);
+}
+:root[data-theme-resolved="dark"] .xv { --xv-dim: grayscale(1) brightness(0.32) contrast(0.9) blur(1.2px); --xv-glow: rgb(255 255 255 / 0.35); }
+
+.xv-stage { position: relative; width: 100%; }
+.xv-stage svg {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none; user-select: none;
+  will-change: transform, opacity;
+}
+
+.xv-layer { transition: transform var(--xv-speed) var(--xv-ease), filter 450ms ease, opacity 450ms ease; }
+.xv-layer[data-role="dim"] { filter: var(--xv-dim); }
+.xv-layer[data-role="secondary"], .xv-layer[data-role="primary"] { filter: none; }
+.xv-layer[data-role="ghost"] { filter: var(--xv-dim); opacity: var(--xv-ghost-opacity); }
+.xv-layer[data-lift] { filter: drop-shadow(0 0 8px var(--xv-glow)); }
+
+/* part labels only speak for highlighted parts */
+.xv-lbl { opacity: 0; transition: opacity 300ms ease; }
+.xv-lbl text { font: 500 9.5px var(--font-mono); letter-spacing: 0.04em; fill: var(--ink); text-transform: uppercase; }
+.xv-lbl line, .xv-lbl circle { stroke: var(--muted); stroke-width: 0.8; fill: var(--paper); }
+.xv-layer[data-role="primary"] .xv-lbl { opacity: 1; transition-delay: 250ms; }
+
+/* exploded <-> assembled: the whole exploded picture fades as one group while
+   drawing together, then the assembled device fades up (and the reverse). */
+.xv-parts { position: absolute; inset: 0; opacity: 1; }
+.xv-assembled { opacity: 0; transform: scale(0.97); transform-origin: 50% 50%; }
+
+.xv.is-assembled .xv-parts { opacity: 0; transition: opacity calc(var(--xv-asm-speed) * 0.45) ease-in calc(var(--xv-asm-speed) * 0.1); }
+.xv.is-assembled .xv-layer { filter: none; transition: transform calc(var(--xv-asm-speed) * 0.6) cubic-bezier(0.5, 0, 0.75, 0), filter 300ms ease; }
+.xv.is-assembled .xv-assembled {
+  opacity: 1; transform: none;
+  transition: opacity calc(var(--xv-asm-speed) * 0.45) ease-out calc(var(--xv-asm-speed) * 0.6),
+              transform calc(var(--xv-asm-speed) * 0.6) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--xv-asm-speed) * 0.6);
+}
+.xv:not(.is-assembled) .xv-assembled { transition: opacity calc(var(--xv-asm-speed) * 0.35) ease-in, transform calc(var(--xv-asm-speed) * 0.35) ease-in; }
+.xv:not(.is-assembled) .xv-parts { transition: opacity calc(var(--xv-asm-speed) * 0.5) ease-out calc(var(--xv-asm-speed) * 0.4); }
+.xv.xv-leaving .xv-layer {
+  transition: transform calc(var(--xv-asm-speed) * 0.8) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--xv-asm-speed) * 0.35),
+              filter 500ms ease calc(var(--xv-asm-speed) * 0.4), opacity 1ms;
+}
+
+.xv figcaption {
+  display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  min-height: 2.7em; padding-top: 8px;
+  font-size: 13.5px; line-height: 1.35; color: var(--muted); text-wrap: balance;
+}
+.xv figcaption .xv-tag { flex-shrink: 0; font: 500 10px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xv-stage svg, .xv.is-assembled .xv-layer, .xv.xv-leaving .xv-layer { transition: opacity 250ms ease, filter 250ms ease !important; transform: none !important; }
+  .xv-assembled, .xv.is-assembled .xv-assembled, .xv-parts, .xv.is-assembled .xv-parts, .xv:not(.is-assembled) .xv-parts { transition: opacity 300ms ease !important; transform: none !important; }
+}

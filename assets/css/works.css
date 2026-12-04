@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Selected work — replicated from slsh.studio's project rows (.slshwr).
+   Closed: the cover sits at 28cqw, its title printed over the image.
+   Open (after a short hover dwell, see works.js): the cover slides 7cqw left,
+   each title word flies to its measured spot in the left gutter (--dx/--dy),
+   the title turns ink, and the tags + description fade in on the right.
+   ========================================================================== */
+
+.works {
+  display: grid; gap: clamp(48px, 7vw, 110px);
+  margin: clamp(40px, 6vw, 80px) var(--gutter) 0;
+}
+
+.slshwr {
+  --cw: 44; --cl: 28; --sh: 7;          /* cover width, cover left, shift on open (cqw) */
+  --ca: 1.25; --r: 14px;
+  --ns: 2.8; --bs: 18;                   /* name size (cqw), body size (px) */
+  --tg: 14px; --dw: 38ch;
+  --cover: rgb(240 239 235);
+  --e: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; display: block; width: 100%;
+  aspect-ratio: 2.840909;
+  container-type: inline-size;
+  color: var(--ink); text-decoration: none; outline: none;
+}
+.slshwr * { box-sizing: border-box; }
+
+.slshwr .c {
+  position: absolute; top: 0; left: calc(var(--cl) * 1cqw);
+  width: calc(var(--cw) * 1cqw); height: 100%; z-index: 1;
+  transition: transform 0.6s var(--e) 0.08s;
+}
+.slshwr[data-open="1"] .c { transform: translateX(calc(var(--sh) * -1cqw)); transition: transform 0.75s var(--e) 0.14s; }
+
+.slshwr .m { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: var(--card); }
+.slshwr .m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* second image crossfades in when open (slsh plays a video here) */
+.slshwr .m img.alt { opacity: 0; transform: scale(1.04); transition: opacity 0.45s ease, transform 1.2s var(--e); }
+.slshwr[data-open="1"] .m img.alt { opacity: 1; transform: none; }
+/* legibility scrim behind the closed-state title; fades when the title leaves */
+.slshwr .m::after {
+  content: ""; position: absolute; inset: 45% 0 0 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.5), transparent);
+  transition: opacity 0.5s ease 0.1s;
+}
+.slshwr[data-open="1"] .m::after { opacity: 0; }
+
+.slshwr .n {
+  position: absolute; left: 4cqw; bottom: 0; z-index: 2; margin: 0;
+  max-width: calc(var(--cw) * 1cqw - 48px);
+  font-size: calc(var(--ns) * 1cqw); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em;
+  color: var(--cover);
+  pointer-events: none;
+  transform: translate(calc((var(--cl) - 4) * 1cqw + 24px), -22px);
+  transition: transform 0.6s var(--e) 0.05s, color 0.4s ease 0.1s;
+}
+.slshwr[data-open="1"] .n { transform: none; color: var(--ink); transition: transform 0.8s var(--e) 0.2s, color 0.5s ease 0.25s; }
+.slshwr .n .w { display: inline-block; transition: transform 0.6s var(--e) 0.05s; }
+.slshwr[data-open="1"] .n .w { transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform 0.8s var(--e) 0.2s; }
+/* invisible measuring copy: the same words wrapped to the open-state width */
+.slshwr .nm { visibility: hidden; transform: none !important; transition: none !important; max-width: calc((var(--cl) - var(--sh) - 6) * 1cqw); }
+.slshwr .nm .w { transform: none !important; transition: none !important; }
+
+.slshwr .k {
+  position: absolute; left: 4cqw; top: 0; z-index: 2;
+  font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+  opacity: 0; transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.3s ease;
+}
+.slshwr[data-open="1"] .k { opacity: 1; transform: none; transition: opacity 0.5s ease 0.35s, transform 0.7s var(--e) 0.35s; }
+
+.slshwr .d {
+  position: absolute; top: 0; bottom: 0; right: 4cqw;
+  left: calc((var(--cl) + var(--cw) - var(--sh) + 3) * 1cqw);
+  z-index: 2; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+}
+.slshwr .d > * { opacity: 0; transform: translateY(10px); transition: opacity 0.18s ease, transform 0.25s ease; }
+.slshwr[data-open="1"] .d > * { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.7s var(--e); }
+.slshwr[data-open="1"] .d .a { transition-delay: 0.42s; }
+.slshwr[data-open="1"] .d .l { transition-delay: 0.5s; }
+.slshwr .a { width: 20px; height: 20px; margin-top: 4px; }
+.slshwr .l { display: grid; gap: var(--tg); }
+.slshwr .t { margin: 0; color: var(--muted); font-size: calc(var(--bs) * 0.85px); }
+.slshwr .x { margin: 0; max-width: var(--dw); font-size: calc(var(--bs) * 1px); line-height: 1.42; }
+.slshwr .cta { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; }
+
+.slshwr:focus-visible .m { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+/* ---- stacked layout (tablet + phone), as slsh does below 1200px ---- */
+@media (max-width: 999px) {
+  .slshwr { display: grid; gap: 0; aspect-ratio: auto; --bs: 17; }
+  .slshwr .c { position: relative; left: 0; width: 100%; height: auto; aspect-ratio: var(--ca); transform: none !important; margin-bottom: 28px; }
+  .slshwr .m::after { display: none; }
+  .slshwr .n { position: static; transform: none !important; width: 100%; max-width: 100%; font-size: clamp(25px, 4vw, 30px); color: var(--ink); margin-bottom: 18px; }
+  .slshwr .n .w { transform: none !important; }
+  .slshwr .nm { display: none; }
+  .slshwr .k { position: static; opacity: 1; transform: none; margin-bottom: 10px; order: -1; }
+  .slshwr .d { position: static; display: grid; gap: 14px; width: 100%; }
+  .slshwr .d > * { opacity: 1 !important; transform: none !important; }
+  .slshwr .a { display: none; }
+  .slshwr .x { max-width: 62ch; }
+  .slshwr .m img.alt { display: none; }
+}
+@media (max-width: 720px) { .slshwr { --bs: 16; } .slshwr .c { --ca: 1.1; margin-bottom: 22px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .slshwr .c, .slshwr .n, .slshwr .n .w, .slshwr .d > *, .slshwr .k,
+  .slshwr[data-open="1"] .c, .slshwr[data-open="1"] .n, .slshwr[data-open="1"] .n .w, .slshwr[data-open="1"] .d > * {
+    transition-duration: 0.01s !important; transition-delay: 0s !important;
+  }
+}

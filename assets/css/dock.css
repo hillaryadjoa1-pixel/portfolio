@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Sunrise dock + footer — replicated from diabrowser.com
+   The dock is a huge ellipse (page-coloured) whose top cap sits sticky at the
+   bottom of the viewport, with a yellow halo rising behind it. dock.js drives
+   three variables exactly as Dia does:
+     --dock-t    0 at the top of the page and again at the very end, 1 between
+     --dock-arc  1 - 0.2 * t    (arc flattens to 80% while you read)
+     --dock-pill 1 - 0.15 * t   (the CTA pill shrinks and drops into the arc)
+   Below 800px the dock is a plain 200px block above the footer (as on Dia).
+   ========================================================================== */
+
+[data-sunrise-boundary] { position: relative; }
+
+.dock {
+  --dock-t: 0; --dock-arc: 1; --dock-pill: 1;
+  --halo-o: 0.7; --shadow-o: 0; --hx: 0%; --hy: 0px;
+  position: relative; z-index: 3;
+  height: 200px;
+  pointer-events: none;
+}
+@media (min-width: 800px) {
+  .dock {
+    --s: min(calc(100vw / 1440), calc(100svh / 854));
+    --tail: max(110px, calc(48px + 61 * var(--s)));
+    --dock-height: calc(42 * var(--s) + var(--tail));
+    position: sticky; bottom: 0; top: calc(100svh - var(--dock-height));
+    height: var(--dock-height);
+  }
+}
+
+.dock-arcwrap {
+  position: absolute; left: 0; right: 0; top: -200px; bottom: 0;
+  overflow: hidden; transform-origin: bottom; pointer-events: none;
+}
+@media (min-width: 800px) { .dock-arcwrap { bottom: -100px; transform: scaleY(var(--dock-arc)); } }
+
+.dock-ellipse {
+  position: absolute; left: 50%; top: 200px;
+  width: 220vw; aspect-ratio: 2034 / 978;
+  transform: translateX(-50%);
+}
+@media (min-width: 800px) { .dock-ellipse { width: max(154vw, calc(2200 * var(--s))); } }
+@media (min-width: 1000px) { .dock-ellipse { width: max(141vw, calc(2034 * var(--s))); } }
+
+@keyframes dock-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes halo-rise { from { transform: translateY(80px); } }
+@keyframes cta-in { from { opacity: 0; transform: translateY(12px); } }
+
+.dock-inner {
+  position: relative; width: 100%; height: 100%;
+  will-change: transform;
+  animation: dock-in 1.6s cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: var(--t0);
+}
+.dock-halo-pos {
+  position: absolute; left: 50%; top: -50px;
+  width: 70%; aspect-ratio: 5 / 1;
+  transform: translateX(-50%);
+}
+.dock-halo-rise { width: 100%; height: 100%; animation: halo-rise 1.6s cubic-bezier(0.19, 1, 0.22, 1) both; animation-delay: var(--t0); }
+.dock-halo {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--halo);
+  filter: blur(40px);
+  opacity: var(--halo-o);
+  transform: translate(var(--hx), var(--hy));
+  will-change: transform, opacity;
+}
+:root[data-theme-resolved="dark"] .dock-halo { opacity: calc(var(--halo-o) * 0.55); }
+
+.dock-shadow {
+  position: absolute; inset: 0; display: none;
+  border-radius: 50%;
+  box-shadow: 0 -1px 2px -1px rgb(45 35 24 / 0.09), 0 -7px 18px -8px rgb(73 54 34 / 0.09), 0 -20px 44px -20px rgb(101 76 47 / 0.10);
+  opacity: var(--shadow-o);
+}
+:root[data-theme-resolved="dark"] .dock-shadow {
+  box-shadow: 0 -1px 0 0 rgb(255 255 255 / 0.06), 0 -12px 30px -12px rgb(0 0 0 / 0.7);
+}
+@media (min-width: 800px) { .dock-shadow { display: block; } }
+.dock-fill { position: absolute; inset: 0; border-radius: 50%; background: var(--paper); transition: background-color 0.4s var(--expo); }
+
+/* ---- CTA ---- */
+.dock-cta {
+  position: absolute; left: 16px; right: 16px; bottom: 48px;
+  animation: cta-in 1.4s cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: calc(var(--t0) + 0.7s);
+}
+@media (min-width: 800px) { .dock-cta { left: 0; right: 0; bottom: auto; top: calc(42 * var(--s) + 10px); } }
+@media (min-width: 1000px) { .dock-cta { top: calc(42 * var(--s)); } }
+
+.dock-cta-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+@media (min-width: 800px) {
+  .dock-cta-inner {
+    transform-origin: top;
+    transform: translateY(calc((1 - var(--dock-arc)) * (var(--dock-height) + 90px - 42 * var(--s)))) scale(var(--dock-pill));
+  }
+}
+@media (min-width: 1000px) {
+  .dock-cta-inner { transform: translateY(calc((1 - var(--dock-arc)) * (var(--dock-height) + 100px - 42 * var(--s)))) scale(var(--dock-pill)); }
+}
+
+.dock-pill {
+  pointer-events: auto;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 443px; height: 48px;
+  padding: 0 22px 0 24px;
+  border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  font-size: 18px; font-weight: 400; line-height: 1.2; text-decoration: none;
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0), 0 2px 4px 0 rgb(0 0 0 / 0), 0 18px 40px -10px rgb(0 0 0 / 0);
+  transition: transform 0.3s var(--site-ease), box-shadow 0.3s var(--site-ease), background-color 0.4s var(--expo);
+}
+.dock-pill:hover {
+  transform: scale(1.02);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.18), 0 2px 4px 0 rgb(0 0 0 / 0.16), 0 18px 40px -10px rgb(0 0 0 / 0.34);
+}
+.dock-pill:active { transform: scale(0.98); }
+.dock-pill svg { width: 15px; height: 12px; opacity: 0.8; transition: transform 0.2s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.dock-pill:hover svg { transform: translateX(2px); }
+@media (min-width: 800px) { .dock-pill { width: 443px; height: 56px; font-size: 20px; } .dock-pill svg { width: 17px; height: 14px; } }
+
+.dock-note {
+  pointer-events: auto;
+  text-align: center; font-size: 12px; line-height: 1.2;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.dock-note a { text-decoration: none; }
+.dock-note a:hover { color: var(--ink); }
+@media (min-width: 800px) { .dock-note { font-size: 14px; opacity: calc(1 - var(--dock-t)); } }
+
+/* hold the dock back until the intro actually starts (see .st-hr in base.css) */
+:root[data-intro="play"]:has(.st-home[data-phase="idle"]) :is(.dock-inner, .dock-halo-rise, .dock-cta) { animation: none; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-inner, .dock-halo-rise, .dock-cta { animation-duration: 0.01s; }
+}
+
+/* ==========================================================================
+   Footer (Dia): mono, uppercase, link columns + a circle mark on the right,
+   a hairline, then copyright / credit / place. Children stagger in once the
+   footer is 25% visible (footer.js adds .in).
+   ========================================================================== */
+.site-footer {
+  position: relative; z-index: 1;
+  background: var(--paper);
+  padding: 40px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 13px; line-height: 16px; letter-spacing: 0.01em; text-transform: uppercase;
+  transition: background-color 0.4s var(--expo);
+}
+/* the arc's ellipse hangs 100px below the dock (as on Dia), so clear it */
+@media (min-width: 800px) { .site-footer { padding-top: 132px; } }
+
+/* closing line above the dock (Dia: "Ready for a better day?") */
+.closing {
+  max-width: 16ch; margin: 18vh auto 12vh; padding: 0 var(--gutter);
+  text-align: center; text-wrap: balance;
+  font-size: clamp(40px, 6.2vw, 96px); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em;
+}
+.closing span { color: var(--muted); }
+
+.footer-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px;
+  padding: 0 var(--gutter);
+  overflow-x: clip;
+}
+.footer-links {
+  grid-column: span 12;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+@media (min-width: 800px) { .footer-links { display: flex; justify-content: space-between; gap: 80px; } }
+@media (min-width: 1000px) { .footer-links { grid-column: 2 / span 10; justify-content: flex-start; } }
+
+.footer-links h3 { font: inherit; color: var(--ink); }
+.footer-links ul { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.footer-links a {
+  color: color-mix(in srgb, var(--ink) 50%, transparent); text-decoration: none;
+  transition: color 0.2s var(--site-ease);
+}
+@media (hover: hover) { .footer-links a:hover { color: var(--ink); } }
+
+.footer-mark { display: none; margin-left: auto; color: var(--ink); }
+@media (min-width: 1000px) { .footer-mark { display: block; } }
+.footer-mark svg { width: 102px; height: 102px; overflow: visible; }
+
+.footer-base {
+  grid-column: span 12;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 24px;
+  align-items: baseline; justify-content: center;
+  padding: 20px 0;
+}
+.footer-copy { display: none; grid-row: 1; grid-column: 2 / span 3; gap: 40px; align-self: end; }
+.footer-credit { grid-row: 1; grid-column: span 12; text-align: center; max-width: 60ch; margin: 0 auto; text-transform: none; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; letter-spacing: -0.005em; color: var(--muted); }
+.footer-credit strong { font-weight: 500; color: var(--ink); }
+.footer-place { display: none; grid-row: 1; grid-column: 9 / span 3; justify-content: flex-end; align-self: end; }
+.footer-mobile { grid-column: span 12; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 40px; }
+@media (min-width: 1000px) {
+  .footer-copy, .footer-place { display: flex; }
+  .footer-credit { grid-column: 5 / span 4; }
+  .footer-mobile { display: none; }
+}
+
+/* stagger reveal */
+:root[data-js] .site-footer:not(.in) .fr { opacity: 0; transform: translateY(10px); }
+.site-footer .fr { transition: opacity 0.9s var(--site-ease), transform 0.9s var(--site-ease); }
+:root .site-footer.in .fr {
+  opacity: 1; transform: none;
+  transition: opacity 0.9s var(--site-ease), transform 0.9s var(--site-ease);
+  transition-delay: calc(var(--n, 0) * 70ms);
+}
+
+/* ---- the circle mark "acting" ----
+   On reveal the rings draw themselves in, the tick ring keeps turning with
+   scroll, and the inner rings lean toward the pointer like an iris. */
+.mark-ring { fill: none; stroke: currentColor; stroke-width: 0.76; }
+.mark-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.site-footer.in .mark-draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(0.2s + var(--n, 0) * 0.18s); }
+.mark-ticks { transform-origin: 51px 51px; transform: rotate(var(--spin, 0deg)); }
+.mark-ticks line { stroke: currentColor; stroke-width: 0.76; opacity: 0.55; }
+.mark-iris { transform: translate(var(--ix, 0px), var(--iy, 0px)); transition: transform 0.6s var(--ez); }
+.mark-orbit { transform-origin: 51px 51px; animation: mark-orbit 14s linear infinite; }
+.mark-orbit circle { fill: var(--accent); }
+.mark-mono { font: 500 9px var(--font-sans); letter-spacing: 0.04em; fill: currentColor; text-anchor: middle; }
+@keyframes mark-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mark-orbit { animation: none; } .site-footer.in .mark-draw { transition-duration: 0.01s; } }

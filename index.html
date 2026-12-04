@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hillary Ampong — Mechanical Engineering, Ashesi University</title>
+  <meta name="description" content="Portfolio of Hillary Adjoa Serwaah Ampong, a Ghanaian mechanical engineering student at Ashesi University: CAD, sensors, materials research and modelling.">
+  <meta name="theme-color" content="#f4f4f2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hillary Ampong — Mechanical Engineering">
+  <meta property="og:description" content="Selected work in CAD, sensors, materials research and modelling.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <script>
+    /* before first paint: theme, JS flag, and whether the intro should play */
+    (function () {
+      var d = document.documentElement;
+      d.dataset.js = '';
+      try { var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t; } catch (e) {}
+      var seen = false;
+      try { seen = !!sessionStorage.getItem('intro'); } catch (e) {}
+      if (location.hash) d.dataset.navigated = '';
+      else if (!seen) d.dataset.intro = 'play';
+      /* failsafe: if the modules never start, show everything */
+      setTimeout(function () { if (d.dataset.js !== 'live') { delete d.dataset.js; delete d.dataset.intro; } }, 4000);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/works.css">
+  <link rel="stylesheet" href="assets/css/dock.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div data-render="nav"></div>
+
+  <div data-sunrise-boundary>
+    <main id="main" class="st-home" data-phase="idle" tabindex="-1">
+      <section class="hero" id="intro">
+        <h1 class="st-big" aria-label="Hillary Adjoa Serwaah Ampong">
+          <span class="st-wd" aria-hidden="true"><span class="st-ws"><span class="st-wi">Hillary</span></span></span>
+          <span class="st-wd" aria-hidden="true"><span class="st-ws"><span class="st-wi">Adjoa</span></span></span>
+          <span class="st-wd" aria-hidden="true"><span class="st-ws"><span class="st-wi">Serwaah</span></span></span>
+          <span class="st-wd" aria-hidden="true"><span class="st-ws"><span class="st-wi">Ampong</span></span></span>
+        </h1>
+        <div class="st-lede-row">
+          <p class="st-lede">Hillary Ampong is a Ghanaian <em>mechanical engineering</em> student at Ashesi University.</p>
+        </div>
+      </section>
+
+      <div class="st-sec st-io" id="work"><h2><b>Selected<br>work</b></h2><span>Projects &amp; research</span></div>
+      <ul class="works" data-render="works"></ul>
+
+      <div class="st-sec st-io" id="builds"><h2><b>Things I’ve built<br>on the side</b></h2><span>CAD &amp; fabrication</span></div>
+      <ul class="st-rows" data-render="side"></ul>
+
+      <div class="st-sec st-io" id="about"><h2><b>Experience</b></h2><span>Internships</span></div>
+      <ul class="st-rows" data-render="experience"></ul>
+
+      <div class="st-sec st-io tight"><h2><b>Leadership &amp;<br>community</b></h2><span>Ashesi University</span></div>
+      <ul class="st-rows" data-render="leadership"></ul>
+
+      <div class="st-sec st-io tight"><h2><b>Education</b></h2><span>Expected graduation 2027</span></div>
+      <ul class="st-rows" data-render="education"></ul>
+
+      <div class="st-sec st-io tight"><h2><b>Toolkit</b></h2><span>Skills</span></div>
+      <ul class="toolkit" data-render="toolkit"></ul>
+
+      <h2 class="closing st-io">Let’s build something <span>that works.</span></h2>
+    </main>
+    <div data-render="dock"></div>
+  </div>
+
+  <div data-render="footer"></div>
+</body>
+</html>
